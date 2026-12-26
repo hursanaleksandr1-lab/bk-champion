@@ -1,0 +1,631 @@
+/*
+  clubs.css — страницы клубов: первый экран, выбор клуба, описание и цены,
+  схема зала, галерея, кухня, карта, бронь.
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Первый экран ---------- */
+
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  height: round(44.8rem, 1px);
+  padding: round(15.6rem, 1px) var(--page-inset) 0;
+  text-align: center;
+}
+
+.page-hero__bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero__lead {
+  max-width: round(53.4rem, 1px);
+  margin: var(--space-title-text) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .page-hero {
+    height: 40rem;
+    padding-top: 15.9rem;
+  }
+
+  .page-hero__lead {
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    height: 33.3rem;
+    padding-top: 14.6rem;
+  }
+
+  .page-hero__lead {
+    max-width: 28rem;
+  }
+}
+
+/* ---------- Выбор клуба ---------- */
+
+.club {
+  padding: round(3.9rem, 1px) var(--page-inset) 0;
+}
+
+.club-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: round(2.5rem, 1px);
+}
+
+/* перенос нужен только на 320: два города не помещаются в ряд */
+.club-nav__cities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: round(2.5rem, 1px) round(1rem, 1px);
+}
+
+.club-nav__city-label {
+  margin-bottom: round(1.4rem, 1px);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.club-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: round(1rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .club {
+    padding-top: 4.4rem;
+  }
+
+  .club-nav {
+    gap: 2.4rem;
+  }
+
+  .club-nav__city-label {
+    margin-bottom: 1.3rem;
+  }
+
+  .club-nav__cities .club-nav__city-label {
+    margin-bottom: 0.8rem;
+  }
+}
+
+/* мобильный: ряд Краснодара листается от края до края */
+@media (max-width: 767px) {
+  .club {
+    padding-top: 2.4rem;
+  }
+
+  .club-nav__list {
+    position: relative;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-inline: calc(var(--page-inset) * -1);
+    padding-inline: var(--page-inset);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .club-nav__list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Описание и контакты ---------- */
+
+.club__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: round(7.5rem, 1px);
+}
+
+.club__info {
+  padding-right: round(7.4rem, 1px);
+}
+
+.club__about {
+  margin-top: var(--space-text);
+}
+
+.club__text {
+  display: grid;
+  gap: round(clamp(15px, calc(15px + 5 * (100vw - 1440px) / 480), 20px), 1px);
+}
+
+.club__contacts {
+  display: flex;
+  gap: round(8rem, 1px);
+  margin-top: round(2.9rem, 1px);
+}
+
+.club__address {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: round(1.4rem, 1px);
+}
+
+.club__link,
+.club__contact {
+  transition: color var(--duration-hover) var(--ease);
+}
+
+.club__link {
+  text-underline-offset: 0.2em;
+}
+
+.club__link:active,
+.club__contact:active {
+  color: var(--color-text-gold-hover);
+}
+
+@media (hover: hover) {
+  .club__link:hover,
+  .club__contact:hover {
+    color: var(--color-text-gold-hover);
+  }
+}
+
+@media (max-width: 1203px) {
+  .club__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    margin-top: 4.9rem;
+  }
+
+  .club__info {
+    padding-right: 0;
+  }
+
+  /* на планшете и мобильном заголовок клуба крупнее обычного h3 */
+  .club__title {
+    font-size: var(--font-h2);
+    line-height: var(--line-height-h2);
+    letter-spacing: -0.05em;
+  }
+
+  .club__about {
+    display: flex;
+    gap: 3.8rem;
+    margin-top: var(--space-title-text);
+  }
+
+  .club__text {
+    flex: 0 1 36.4rem;
+    gap: 1.5rem;
+  }
+
+  .club__contacts {
+    display: grid;
+    flex-shrink: 0;
+    align-content: start;
+    gap: 1.7rem;
+    margin-top: 0;
+  }
+
+  .club__address {
+    gap: 1.7rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .club__body {
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .club__about {
+    display: block;
+  }
+
+  .club__text {
+    max-width: 31.8rem;
+  }
+
+  .club__contacts {
+    margin-top: 2.7rem;
+  }
+}
+
+/* ---------- Цены ---------- */
+
+.price-table {
+  max-width: round(81.6rem, 1px);
+  margin-top: round(2.5rem, 1px);
+  border-top: 1px solid var(--color-line-grey);
+}
+
+.price-table__caption,
+.price-table__short {
+  display: none;
+}
+
+/* последняя колонка: на 1440 как остальные, на 1920 шире на 21,8 */
+.price-table__row {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr))
+    clamp(20%, calc(20% + 21.8 * (100vw - 1440px) / 480), calc(20% + 21.8px));
+  align-items: center;
+  height: round(4.2rem, 1px);
+  border-bottom: 1px solid var(--color-line-grey);
+}
+
+.price-table__row--head {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1203px) {
+  .price-table {
+    max-width: none;
+    margin-top: 2.3rem;
+  }
+
+  .price-table__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) 9rem;
+  }
+}
+
+/* мобильный: короткое время и только числа, единица вынесена в подпись */
+@media (max-width: 767px) {
+  .price-table__caption {
+    display: block;
+    margin-top: 2.3rem;
+    color: var(--color-text-secondary);
+  }
+
+  .price-table {
+    margin-top: 1.5rem;
+  }
+
+  .price-table__full {
+    display: none;
+  }
+
+  .price-table__short {
+    display: inline;
+  }
+
+  .price-table__row {
+    grid-template-columns: 5rem repeat(4, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  .price-table__row--head {
+    align-items: end;
+    height: 5.9rem;
+    padding-block: 1.6rem;
+  }
+}
+
+/* ---------- Схема зала ---------- */
+
+.club__scheme {
+  padding-top: round(4.5rem, 1px);
+  scroll-margin-top: 2rem;
+}
+
+.hall-scheme {
+  position: relative;
+  margin-top: round(1.4rem, 1px);
+}
+
+.hall-scheme__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 910 / 509;
+}
+
+.hall-scheme::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-line-gold-50);
+  pointer-events: none;
+}
+
+/* на 1204 и шире надписи есть на самой картинке */
+.hall-scheme__label {
+  display: none;
+}
+
+@media (max-width: 1203px) {
+  .club__scheme {
+    padding-top: 0;
+  }
+
+  .hall-scheme {
+    margin-top: 1.2rem;
+  }
+
+  .hall-scheme__image {
+    aspect-ratio: 727.4 / 406;
+  }
+
+  .hall-scheme__label {
+    position: absolute;
+    inset: var(--md);
+    display: block;
+    color: var(--color-text-dark);
+    pointer-events: none;
+  }
+
+  .hall-scheme__label--light {
+    color: var(--color-text-light);
+  }
+}
+
+@media (min-width: 768px) {
+  .hall-scheme__label--turn {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+}
+
+@media (max-width: 767px) {
+  .hall-scheme__image {
+    aspect-ratio: 330.4 / 592;
+  }
+
+  .hall-scheme__label {
+    inset: var(--sm);
+  }
+}
+
+/* ---------- Галерея: размеры фото ---------- */
+
+.gallery__item {
+  --photo-width: 69.9rem;
+
+  flex-shrink: 0;
+  width: round(var(--photo-width), 1px);
+  height: round(49.9rem, 1px);
+}
+
+.gallery__item:nth-child(4n + 2) {
+  --photo-width: 35.8rem;
+}
+
+.gallery__item:nth-child(4n + 3) {
+  --photo-width: 32.5rem;
+}
+
+@media (max-width: 1203px) {
+  .gallery__item {
+    --photo-width: 43.4rem;
+
+    height: 31rem;
+  }
+
+  .gallery__item:nth-child(4n + 2) {
+    --photo-width: 22.2rem;
+  }
+
+  .gallery__item:nth-child(4n + 3) {
+    --photo-width: 20.1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery__item {
+    --photo-width: 32.6rem;
+
+    height: 23.3rem;
+  }
+
+  .gallery__item:nth-child(4n + 2) {
+    --photo-width: 16.7rem;
+  }
+
+  .gallery__item:nth-child(4n + 3) {
+    --photo-width: 15.2rem;
+  }
+}
+
+/* ---------- Кухня ---------- */
+
+.kitchen {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+/* текст встаёт на линию половины экрана */
+.kitchen__plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: var(--space-plate-pad);
+  background-color: var(--color-background-dark);
+}
+
+.kitchen__media {
+  position: relative;
+  aspect-ratio: 832 / 454;
+  margin-right: round(4.8rem, 1px);
+  overflow: hidden;
+}
+
+.kitchen__slides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.kitchen__slides::-webkit-scrollbar {
+  display: none;
+}
+
+.kitchen__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.kitchen__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kitchen__content {
+  align-self: center;
+}
+
+.kitchen__lead {
+  max-width: round(49.8rem, 1px);
+  margin-top: var(--space-title-text);
+}
+
+.kitchen__button {
+  max-width: round(44rem, 1px);
+  width: 100%;
+  margin-top: var(--space-button);
+}
+
+@media (max-width: 1203px) {
+  .kitchen {
+    padding-inline: 0;
+  }
+
+  .kitchen__media {
+    aspect-ratio: auto;
+    min-height: 24rem;
+    margin-right: 0;
+  }
+
+  .kitchen__content {
+    padding-left: 2rem;
+  }
+
+  .kitchen__lead,
+  .kitchen__button {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .kitchen__plate {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .kitchen__media {
+    aspect-ratio: 330 / 184;
+    min-height: 0;
+  }
+
+  .kitchen__content {
+    padding-left: 0;
+  }
+}
+
+/* ---------- Карта ---------- */
+
+.map {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.map__link {
+  display: block;
+  margin-top: var(--space-title);
+}
+
+.map__image {
+  width: 100%;
+  height: round(58.2rem, 1px);
+  object-fit: cover;
+}
+
+@media (max-width: 1203px) {
+  .map__image {
+    height: 40.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .map .section-head {
+    padding-left: 0;
+  }
+
+  .map__image {
+    height: 29.8rem;
+  }
+}
+
+/* ---------- Бронь внизу страницы ---------- */
+
+.booking {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+  text-align: center;
+}
+
+.booking__mark {
+  margin-left: 0.13em;
+  color: var(--color-text-gold);
+}
+
+.booking__lead {
+  max-width: round(36.7rem, 1px);
+  margin: var(--space-title-text) auto 0;
+}
+
+.booking__buttons {
+  display: grid;
+  gap: round(1rem, 1px);
+  max-width: round(59rem, 1px);
+  margin: var(--space-button) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .booking__lead {
+    max-width: 30.3rem;
+  }
+
+  .booking__buttons {
+    max-width: 51.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .booking__lead {
+    max-width: 28.1rem;
+  }
+
+  .booking__buttons {
+    max-width: none;
+  }
+}
+
+/* ---------- Самые узкие экраны: 359 и меньше ----------
+   В макете их нет: длинная кнопка и шапка цен иначе не помещаются. */
+
+@media (max-width: 359px) {
+  .booking .button-main__body {
+    padding-inline: 1.8rem 0.6rem;
+  }
+
+  .price-table__row {
+    grid-template-columns: 4.2rem repeat(4, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+}

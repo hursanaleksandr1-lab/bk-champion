@@ -367,6 +367,34 @@
   }
 }
 
+/* ---------- Галерея ----------
+   Блок без полей, чтобы лента шла до краёв экрана; половина экрана —
+   та же линия, что у других заголовков. Размер фото задаёт страница. */
+
+.gallery {
+  margin-top: var(--space-block);
+}
+
+.gallery .section-head {
+  padding-right: var(--page-inset);
+}
+
+.gallery__view {
+  margin-top: var(--space-title);
+}
+
+.gallery__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px) {
+  .gallery .section-head {
+    padding-left: var(--page-inset);
+  }
+}
+
 /* ---------- ReviewCard ----------
    Фото наполовину выступает над карточкой, обводка сдвинута вправо и вниз. */
 
@@ -700,6 +728,28 @@
   }
 }
 
+.button--secondary {
+  box-shadow: inset 0 0 0 var(--size-button-line) var(--color-line-gold);
+  transition: background-color var(--duration-hover) var(--ease);
+  color: var(--color-text-light);
+}
+
+.button--secondary:active {
+  background-color: var(--color-button-white-10);
+}
+
+@media (hover: hover) {
+  .button--secondary:hover {
+    background-color: var(--color-button-white-10);
+  }
+}
+
+.button:disabled {
+  background-color: var(--color-button-gold);
+  opacity: 0.5;
+  cursor: default;
+}
+
 .button--compact {
   height: round(3rem, 1px);
   padding-inline: round(3rem, 1px);
@@ -783,6 +833,11 @@
   width: 100%;
   height: 100%;
   fill: var(--color-text-dark);
+}
+
+/* стрелка вверх: вернуться к месту выше на странице */
+.button-main--up .button-main__arrow {
+  transform: rotate(-90deg);
 }
 
 @media (max-width: 1203px) {
@@ -1154,5 +1209,798 @@
 
   .footer__docs {
     grid-column: 1 / 3;
+  }
+}
+
+/* ---------- FilterTab ---------- */
+
+.filter-tab {
+  display: flex;
+  align-items: center;
+  height: round(3rem, 1px);
+  padding-inline: calc(round(1.5rem, 1px) - 1px);
+  border: 1px solid var(--color-line-gold);
+  border-radius: 5px;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-hover) var(--ease),
+    border-color var(--duration-hover) var(--ease),
+    color var(--duration-hover) var(--ease);
+}
+
+.filter-tab[aria-current="page"],
+.filter-tab[aria-selected="true"] {
+  background-color: var(--color-button-gold);
+  color: var(--color-text-dark);
+}
+
+.filter-tab:active {
+  border-color: var(--color-button-gold-hover);
+  background-color: var(--color-button-gold-hover);
+  color: var(--color-text-dark);
+}
+
+@media (hover: hover) {
+  .filter-tab:hover {
+    border-color: var(--color-button-gold-hover);
+    background-color: var(--color-button-gold-hover);
+    color: var(--color-text-dark);
+  }
+}
+
+/* ---------- TableMarker ----------
+   Нажимается вся область стола, на виду только значок в её углу.
+   Рамка области — доли схемы, своя на каждой раскладке: --lg, --md, --sm. */
+
+.table-marker {
+  position: absolute;
+  inset: var(--lg);
+  text-align: left;
+}
+
+.table-marker__badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-table-badge);
+  height: var(--size-table-badge);
+  border-radius: 10rem;
+  background-color: var(--color-accent-gold);
+  color: var(--color-text-dark);
+  white-space: nowrap;
+  transition: background-color var(--duration-hover) var(--ease);
+}
+
+.table-marker__badge--label {
+  height: round(2.2rem, 1px);
+  padding-inline: round(0.8rem, 1px);
+}
+
+.table-marker:active .table-marker__badge {
+  background-color: var(--color-button-gold-hover);
+}
+
+@media (hover: hover) {
+  .table-marker:hover .table-marker__badge {
+    background-color: var(--color-button-gold-hover);
+  }
+}
+
+@media (max-width: 1203px) {
+  .table-marker {
+    inset: var(--md);
+  }
+
+  .table-marker__badge--label {
+    height: var(--size-table-badge);
+  }
+}
+
+@media (max-width: 767px) {
+  .table-marker {
+    inset: var(--sm);
+  }
+}
+
+/* ---------- Pagination: точки поверх фото ---------- */
+
+.pagination {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: round(8rem, 1px);
+  padding-bottom: round(1.2rem, 1px);
+  background-image: var(--color-overlay-gradient-50);
+  pointer-events: none;
+}
+
+/* нажимается вся кнопка, на виду точка внутри */
+.pagination__dot {
+  --dot-gap: round(1rem, 1px);
+
+  padding: var(--dot-gap) calc(var(--dot-gap) / 2);
+  margin-block: calc(var(--dot-gap) * -1);
+  pointer-events: auto;
+}
+
+.pagination__dot::before {
+  content: "";
+  display: block;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: 50%;
+  background-color: var(--color-accent-grey);
+  transition: background-color var(--duration-hover) var(--ease);
+}
+
+.pagination__dot[aria-current="true"]::before {
+  background-color: var(--color-accent-gold);
+}
+
+@media (max-width: 1203px) {
+  .pagination {
+    height: 1.7rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .pagination__dot {
+    --dot-gap: 0.6rem;
+
+    padding-block: 1.5rem;
+    margin-block: -1.5rem;
+  }
+}
+
+/* ---------- Chevron, CloseButton ---------- */
+
+.chevron {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+/* палец: область вокруг стрелки */
+.chevron::after {
+  content: "";
+  position: absolute;
+  inset: -7px -12px;
+}
+
+.chevron__icon {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-accent-gold);
+  transition: fill var(--duration-hover) var(--ease);
+}
+
+.chevron--right .chevron__icon {
+  transform: rotate(180deg);
+}
+
+.chevron--up .chevron__icon {
+  transform: rotate(90deg);
+}
+
+.chevron--down .chevron__icon {
+  transform: rotate(-90deg);
+}
+
+.chevron:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: round(4rem, 1px);
+  height: round(4rem, 1px);
+}
+
+.close-button__icon {
+  width: var(--size-close);
+  height: var(--size-close);
+  fill: var(--color-accent-gold);
+  transition: fill var(--duration-hover) var(--ease);
+}
+
+.chevron:active .chevron__icon,
+.close-button:active .close-button__icon {
+  fill: var(--color-button-gold-hover);
+}
+
+@media (hover: hover) {
+  .chevron:not(:disabled):hover .chevron__icon,
+  .close-button:hover .close-button__icon {
+    fill: var(--color-button-gold-hover);
+  }
+}
+
+/* ---------- InputField, Checkbox ---------- */
+
+.input-field {
+  display: block;
+}
+
+.input-field__control {
+  display: block;
+  width: 100%;
+  height: var(--size-field);
+  padding-inline: round(2rem, 1px);
+  border: 1px solid transparent;
+  border-radius: 2.5rem;
+  outline: 0;
+  background-color: var(--color-background-dark);
+  color: var(--color-text-light);
+  caret-color: var(--color-accent-gold);
+  font-size: var(--font-body);
+  letter-spacing: -0.04em;
+}
+
+.input-field__control::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.input-field__control:focus-visible {
+  border-color: var(--color-line-gold);
+}
+
+.input-field__control--comment {
+  height: round(9rem, 1px);
+  padding-block: round(1.9rem, 1px);
+  line-height: 1.2;
+  resize: none;
+}
+
+/* Safari на iPhone приближает страницу, если буквы в поле мельче 16 */
+@supports (-webkit-touch-callout: none) {
+  .input-field__control {
+    font-size: max(16px, var(--font-body));
+  }
+}
+
+.input-field__error {
+  display: none;
+  margin-top: 0.5rem;
+  color: var(--color-status-error);
+}
+
+.input-field.is-invalid .input-field__control {
+  border-color: var(--color-status-error);
+}
+
+.input-field.is-invalid .input-field__error {
+  display: block;
+}
+
+.checkbox {
+  position: relative;
+  flex-shrink: 0;
+  width: round(2rem, 1px);
+  height: round(2rem, 1px);
+  border: 2px solid var(--color-line-gold);
+  border-radius: 7px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.checkbox:checked::before {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 60%;
+  height: 32%;
+  border: solid var(--color-accent-gold);
+  border-width: 0 0 1.6px 1.6px;
+  transform: translate(-50%, -60%) rotate(-45deg);
+}
+
+@media (max-width: 1203px) {
+  .input-field__control--comment {
+    height: 10rem;
+    padding-block: 1.1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .input-field__control--comment {
+    height: 6rem;
+  }
+}
+
+/* ---------- Calendar ---------- */
+
+.calendar {
+  padding: round(2.5rem, 1px);
+  border-radius: 20px;
+  background-color: var(--color-background-dark);
+}
+
+.calendar__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: round(clamp(20px, calc(20px + 2 * (100vw - 1440px) / 480), 22px), 1px);
+}
+
+.calendar__month-label {
+  text-transform: capitalize;
+}
+
+.calendar__weekdays,
+.calendar__dates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  /* крайние круги встают по полям календаря */
+  margin: round(2rem, 1px) -4px 0;
+}
+
+.calendar__weekdays {
+  align-items: center;
+  height: 20px;
+  color: var(--color-text-light-50);
+}
+
+.calendar__dates {
+  row-gap: round(0.8rem, 1px);
+}
+
+.calendar__date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: background-color var(--duration-hover) var(--ease);
+}
+
+.calendar__date:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calendar__date[aria-pressed="true"] {
+  border-color: var(--color-line-gold);
+}
+
+@media (hover: hover) {
+  .calendar__date:not(:disabled, [aria-pressed="true"]):hover {
+    background-color: var(--color-accent-grey-dark);
+  }
+}
+
+@media (max-width: 1203px) {
+  .calendar {
+    padding-inline: clamp(1rem, calc(50% - 12.9rem), 3.6rem);
+  }
+
+  .calendar__month {
+    height: 2.2rem;
+  }
+}
+
+/* ---------- TimePicker ---------- */
+
+.time-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: round(1rem, 1px);
+  height: round(9rem, 1px);
+  border-radius: 25px;
+  background-color: var(--color-background-dark);
+}
+
+.time-picker__time {
+  display: flex;
+  align-items: center;
+}
+
+.time-picker__label {
+  color: var(--color-text-light-50);
+}
+
+.time-picker__colon {
+  width: 4px;
+}
+
+.time-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 39px;
+}
+
+.time-spinner__value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-block: round(0.7rem, 1px);
+}
+
+/* ---------- Popup ----------
+   Окно поверх страницы. Крестик стоит, содержимое под ним листается. */
+
+.popup {
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  width: calc(100% - 2 * var(--space-page));
+  max-width: 120rem;
+  height: fit-content;
+  max-height: calc(100dvh - 2 * var(--space-page));
+  min-height: min(77rem, calc(100dvh - 2 * var(--space-page)));
+  margin: auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2rem;
+  box-shadow: inset 0 0 0 1px var(--color-line-gold-40);
+  background-color: var(--color-background-page);
+  color: var(--color-text-light);
+  opacity: 0;
+  transition:
+    opacity var(--duration-menu) var(--ease),
+    overlay var(--duration-menu) allow-discrete,
+    display var(--duration-menu) allow-discrete;
+}
+
+/* при открытии фокус на самом окне: рамка вокруг крестика не мелькает */
+.popup:focus {
+  outline: 0;
+}
+
+.popup[open] {
+  display: flex;
+  opacity: 1;
+}
+
+.popup::backdrop {
+  background-color: var(--color-overlay-dark-70);
+  opacity: 0;
+  transition:
+    opacity var(--duration-menu) var(--ease),
+    overlay var(--duration-menu) allow-discrete,
+    display var(--duration-menu) allow-discrete;
+}
+
+.popup[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .popup[open],
+  .popup[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(.popup[open]) {
+  overflow: hidden;
+}
+
+.popup .close-button {
+  position: absolute;
+  z-index: 2;
+  top: round(1rem, 1px);
+  right: round(1rem, 1px);
+}
+
+.popup__content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+  max-width: calc(79.8rem + 2 * var(--space-page));
+  margin-inline: auto;
+  padding: round(9.3rem, 1px) var(--space-page) round(3rem, 1px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.popup__title {
+  text-align: center;
+}
+
+.popup__hint {
+  width: round(30.8rem, 1px);
+  margin-top: round(2.7rem, 1px);
+  text-align: center;
+}
+
+.popup__body {
+  display: grid;
+  grid-template-columns: round(30.8rem, 1px) minmax(0, 1fr);
+  gap: round(2.9rem, 1px);
+  margin-top: round(0.8rem, 1px);
+}
+
+.popup__schedule {
+  display: grid;
+  align-content: start;
+  gap: round(1.5rem, 1px);
+}
+
+.popup__inputs {
+  display: grid;
+  gap: round(1rem, 1px);
+}
+
+.popup__consent {
+  display: flex;
+  gap: round(1rem, 1px);
+  margin-top: round(1rem, 1px);
+  cursor: pointer;
+}
+
+.popup__consent-text {
+  color: var(--color-text-light-50);
+}
+
+.popup__consent-doc {
+  color: var(--color-text-light);
+  transition: color var(--duration-hover) var(--ease);
+}
+
+@media (hover: hover) {
+  .popup__consent-doc:hover {
+    color: var(--color-text-gold-hover);
+  }
+}
+
+.popup__submit {
+  margin-top: round(2rem, 1px);
+}
+
+.popup__submit .button {
+  width: 100%;
+}
+
+.popup__content--success {
+  align-items: center;
+  justify-content: center;
+  padding-block: round(3rem, 1px) round(5.2rem, 1px);
+}
+
+.popup__lead {
+  margin-top: round(3.7rem, 1px);
+  text-align: center;
+}
+
+.popup__back {
+  width: 100%;
+  max-width: round(55.9rem, 1px);
+  margin-top: round(9.4rem, 1px);
+}
+
+@media (min-width: 1204px) {
+  .popup__break {
+    display: none;
+  }
+}
+
+@media (max-width: 1203px) {
+  .popup {
+    max-width: 72rem;
+    min-height: min(60.4rem, calc(100dvh - 2 * var(--space-page)));
+  }
+
+  .popup .close-button {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .popup__content {
+    max-width: none;
+    padding: 4.5rem var(--space-page) 2rem;
+  }
+
+  .popup__content--success {
+    padding-block: 2rem;
+  }
+
+  .popup__hint {
+    width: auto;
+    margin-top: 2.6rem;
+  }
+
+  .popup__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    margin-top: 1.3rem;
+  }
+
+  .popup__schedule {
+    gap: 1rem;
+  }
+
+  .popup__consent {
+    margin-top: 1.7rem;
+  }
+
+  .popup__lead {
+    margin-top: 1.6rem;
+  }
+
+  .popup__back {
+    max-width: 42.2rem;
+    margin-top: 4.3rem;
+  }
+}
+
+/* мобильный: на весь экран, кнопка стоит у нижнего края */
+@media (max-width: 767px) {
+  .popup {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .popup .close-button {
+    top: 0.25rem;
+    right: 0.25rem;
+  }
+
+  .popup__content--form {
+    padding-top: 1.5rem;
+  }
+
+  .popup__content--form {
+    padding-bottom: 0;
+  }
+
+  .popup__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .popup__consent {
+    margin-top: 1.6rem;
+  }
+
+  .popup__submit {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    margin: auto calc(var(--space-page) * -1) 0;
+    padding: 2.2rem var(--space-page);
+    border-top: 1px solid var(--color-line-gold);
+    background-color: var(--color-background-page);
+  }
+
+  .popup__fields {
+    padding-bottom: 1.7rem;
+  }
+
+  .popup__back {
+    max-width: none;
+  }
+}
+
+/* ---------- Меню кухни и бара в окне ----------
+   Окна с меню в макете нет: рамка и заголовок от окна брони, вкладки FilterTab.
+   Заголовок и вкладки стоят, листается только список. */
+
+.popup--food {
+  height: 77rem;
+}
+
+.popup__content--food {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.popup__tabs {
+  display: flex;
+  justify-content: center;
+  gap: round(1rem, 1px);
+  margin-top: var(--space-title-text);
+}
+
+.food-menu {
+  flex-grow: 1;
+  min-height: 0;
+  /* запас сверху, чтобы край списка не срезал кратку у «Й» */
+  margin: calc(var(--space-title-text) - 1rem) calc(var(--space-page) * -1) 0;
+  padding: 1rem var(--space-page) var(--space-page);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-grey-dark) transparent;
+}
+
+.food-menu[hidden] {
+  display: none;
+}
+
+.food-menu:focus-visible {
+  outline: 1px solid var(--color-line-gold);
+  outline-offset: -1px;
+}
+
+.food-menu__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-title) round(5rem, 1px);
+}
+
+.food-menu__column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-title);
+}
+
+.food-menu__title {
+  color: var(--color-text-gold);
+}
+
+.food-menu__list {
+  display: grid;
+  gap: round(1.4rem, 1px);
+  margin-top: var(--space-text);
+}
+
+.food-menu__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: round(1.5rem, 1px);
+}
+
+.food-menu__size {
+  color: var(--color-text-secondary);
+}
+
+.food-menu__price {
+  grid-column: 3;
+  min-width: 3.4em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.food-menu__note {
+  display: block;
+  margin-top: round(1rem, 1px);
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 1203px) {
+  .popup--food {
+    height: calc(100dvh - 2 * var(--space-page));
+  }
+
+  .food-menu__columns {
+    column-gap: 3rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .popup--food {
+    height: 100dvh;
+  }
+
+  .popup__content--food {
+    padding-top: 1.5rem;
+  }
+
+  .food-menu__columns {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

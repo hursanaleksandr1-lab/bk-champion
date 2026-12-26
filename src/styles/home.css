@@ -3,11 +3,6 @@
   Дробные размеры на 1440 округляются до целых, как в макете: round(…, 1px).
 */
 
-/* отступ последнего блока до подвала */
-main {
-  padding-bottom: var(--space-block);
-}
-
 /* ---------- Первый экран ---------- */
 
 .hero {
@@ -751,30 +746,15 @@ main {
 
 /* ---------- Галерея ---------- */
 
-.gallery {
-  margin-top: var(--space-block);
-}
-
-/* блок без полей, чтобы лента шла до краёв экрана; половина экрана — та же линия, что у других заголовков */
-.gallery .section-head,
+/* общее галереи — в components.css, здесь только размеры фото главной */
 .reviews .section-head {
   padding-right: var(--page-inset);
-}
-
-.gallery__view {
-  margin-top: var(--space-title);
 }
 
 .gallery__item {
   flex-shrink: 0;
   width: round(77rem, 1px);
   height: round(51.2rem, 1px);
-}
-
-.gallery__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 @media (max-width: 1203px) {
@@ -785,7 +765,6 @@ main {
 }
 
 @media (max-width: 767px) {
-  .gallery .section-head,
   .reviews .section-head {
     padding-left: var(--page-inset);
   }

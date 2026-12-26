@@ -233,6 +233,7 @@ body {
 /* Короткая страница: подвал у нижнего края экрана. */
 main {
   flex-grow: 1;
+  padding-bottom: var(--space-block);
 }
 
 img,
