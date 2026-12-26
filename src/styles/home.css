@@ -7,8 +7,6 @@
 
 .hero {
   --hero-height: round(108.9rem, 1px);
-  /* доля прокрутки, на которую первый экран отстаёт: 0 — едет как все */
-  --hero-lag: 0.3;
 
   overflow: clip;
   height: var(--hero-height);
@@ -43,12 +41,6 @@
       animation-timeline: scroll(root block);
       animation-range: 0px var(--hero-height);
     }
-  }
-}
-
-@keyframes hero-lag {
-  to {
-    transform: translateY(calc(var(--hero-height) * var(--hero-lag)));
   }
 }
 

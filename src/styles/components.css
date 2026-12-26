@@ -90,6 +90,91 @@
   }
 }
 
+/* ---------- Первый экран уходит медленнее страницы ----------
+   Одна скорость для главной и внутренних страниц. */
+
+:root {
+  /* доля прокрутки, на которую первый экран отстаёт: 0 — едет как все */
+  --hero-lag: 0.3;
+}
+
+@keyframes hero-lag {
+  to {
+    transform: translateY(calc(var(--hero-height) * var(--hero-lag)));
+  }
+}
+
+/* ---------- Первый экран внутренней страницы ----------
+   Где стоит заголовок, задаёт страница: --page-hero-top. */
+
+.page-hero {
+  --hero-height: round(44.8rem, 1px);
+
+  position: relative;
+  isolation: isolate;
+  height: var(--hero-height);
+  padding: var(--page-hero-top) var(--page-inset) 0;
+  text-align: center;
+}
+
+.page-hero__bg {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.page-hero__lead {
+  max-width: round(53.4rem, 1px);
+  margin: var(--space-title-text) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .page-hero {
+    --hero-height: 40rem;
+  }
+
+  .page-hero__lead {
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    --hero-height: 33.3rem;
+  }
+
+  .page-hero__lead {
+    max-width: 28rem;
+  }
+}
+
+/* Отстаёт весь экран вместе с текстом, следующий блок закрывает его снизу.
+   Где браузер не умеет привязывать движение к прокрутке, это делает скрипт страницы. */
+.page-hero--lag {
+  overflow: clip;
+  padding: 0;
+}
+
+.page-hero__scene {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  padding: var(--page-hero-top) var(--page-inset) 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-hero__scene {
+      animation: hero-lag linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--hero-height);
+    }
+  }
+}
+
 /* ---------- NavLink ---------- */
 
 .nav-link {

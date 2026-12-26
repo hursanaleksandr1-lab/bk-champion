@@ -1,0 +1,325 @@
+/*
+  about.css — «О нас»: первый экран, история, «Кто мы сегодня», направления.
+*/
+
+/* ---------- Первый экран ---------- */
+
+.page-hero {
+  --page-hero-top: round(13.6rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .page-hero {
+    --page-hero-top: 16.7rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    --page-hero-top: 15.2rem;
+  }
+}
+
+/* ---------- История и «Кто мы сегодня» ----------
+   Заголовок и текст стоят по середине страницы, вводный текст левее. */
+
+.history {
+  padding: round(10rem, 1px) var(--page-inset) 0;
+}
+
+.today {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.history__title,
+.today__title,
+.history__text,
+.today__text {
+  margin-left: 50%;
+}
+
+.today__mark {
+  margin-left: 0.13em;
+  color: var(--color-text-gold);
+}
+
+.history__lead,
+.today__lead {
+  margin-top: var(--space-title-text);
+  margin-left: round(38.5rem, 1px);
+}
+
+.history__lead {
+  max-width: 40.8em;
+}
+
+.today__lead {
+  max-width: 39.52em;
+}
+
+.history__text,
+.today__text {
+  display: grid;
+  gap: var(--space-text);
+  max-width: 27.15em;
+  margin-top: var(--space-text);
+  font-size: var(--font-body);
+}
+
+.history__more {
+  display: none;
+  position: relative;
+  justify-self: start;
+  text-decoration-color: currentColor;
+  transition: text-decoration-color var(--duration-hover) var(--ease);
+}
+
+/* невидимое поле: строка высотой 10 px мала для пальца */
+.history__more::after {
+  content: "";
+  position: absolute;
+  inset: -1.2rem;
+}
+
+.history__more:active {
+  text-decoration-color: transparent;
+}
+
+@media (hover: hover) {
+  .history__more:hover {
+    text-decoration-color: transparent;
+  }
+}
+
+.history__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--space-title);
+  aspect-ratio: 1820 / 540;
+}
+
+.history__photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.history__photo:first-child {
+  width: calc(100% - round(2rem, 1px));
+}
+
+.today__photo {
+  width: 100%;
+  height: auto;
+  margin-top: var(--space-title);
+  aspect-ratio: 1820 / 685;
+  object-fit: cover;
+}
+
+@media (max-width: 1203px) {
+  .history {
+    padding-top: 4rem;
+  }
+
+  .history__lead,
+  .today__lead {
+    max-width: none;
+    margin-left: 50%;
+  }
+
+  .history__text,
+  .today__text {
+    max-width: none;
+  }
+
+  .today__mark {
+    margin-left: 0.167em;
+  }
+
+  .history__more {
+    display: block;
+  }
+
+  .history__text:not(.is-open) p:not(:first-child) {
+    display: none;
+  }
+
+  .history__photos {
+    gap: 1rem;
+    aspect-ratio: 728 / 218;
+  }
+
+  .history__photo:first-child {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .history {
+    padding-top: 2rem;
+  }
+
+  .history__title,
+  .today__title,
+  .history__lead,
+  .today__lead,
+  .history__text,
+  .today__text {
+    margin-left: 0;
+  }
+
+  .history__photos {
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: auto;
+  }
+
+  .history__photo {
+    height: auto;
+    aspect-ratio: 330 / 200;
+  }
+
+  .history__photo:last-child {
+    aspect-ratio: 330 / 196;
+  }
+
+  .today__photo {
+    aspect-ratio: 330 / 186;
+  }
+}
+
+/* ---------- Направления ----------
+   Треугольники заходят друг на друга. Уже 1204 ряд листается пальцем до края экрана. */
+
+.directions {
+  container-type: inline-size;
+  margin-top: var(--space-block);
+}
+
+.directions__title {
+  padding-inline: var(--page-inset);
+  text-align: center;
+}
+
+/* по центру стоит слово, точка сверх него */
+@media (min-width: 1204px) {
+  .directions__title .title__dot {
+    margin-right: calc(-1 * (round(1.8rem, 1px) + round(0.6rem, 1px) + 0.07em));
+  }
+}
+
+.directions__list {
+  position: relative;
+  display: flex;
+  justify-content: safe center;
+  margin-top: var(--space-title);
+  padding-inline: var(--page-inset);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.directions__list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Треугольники на 20% больше макета, чтобы тексту было свободнее. Там, где ряд
+   не помещается (уже 1370), сначала сближаются, потом уменьшаются по ширине экрана:
+   ряд = 4 треугольника с нахлёстом 0,4091 ширины + 3 просвета. */
+.direction-card {
+  --card-gap: clamp(2.7rem, 2.7rem + (100cqi - 160.5rem) * 0.115, 5.3rem);
+  --card-width: round(down, min(56.6rem, (100cqi - 2 * var(--page-inset) - 3 * var(--card-gap)) / 2.7727), 1px);
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--card-width);
+  aspect-ratio: 472 / 419;
+  text-align: center;
+}
+
+.direction-card + .direction-card {
+  margin-left: calc(var(--card-gap) - 0.4091 * var(--card-width));
+}
+
+.direction-card__shape {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-line-gold-50);
+}
+
+.direction-card--down .direction-card__shape {
+  transform: scaleY(-1);
+}
+
+/* середина текста: по широкой части треугольника */
+.direction-card__content {
+  position: absolute;
+  top: 74.5%;
+  left: 50%;
+  width: round(29.44rem, 1px);
+  transform: translate(-50%, -50%);
+}
+
+.direction-card--down .direction-card__content {
+  top: 28.9%;
+  width: round(25rem, 1px);
+}
+
+.direction-card__text {
+  margin-top: round(1.9rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .directions__title {
+    padding-left: 50%;
+    text-align: left;
+  }
+
+  .direction-card {
+    width: 39.6rem;
+    height: 34.8rem;
+  }
+
+  .direction-card + .direction-card {
+    margin-left: -14.7rem;
+  }
+
+  .direction-card__content {
+    top: 16.8rem;
+    width: 18rem;
+    transform: translateX(-50%);
+  }
+
+  .direction-card--down .direction-card__content {
+    top: 2.8rem;
+    width: 18.2rem;
+  }
+
+  .direction-card__text {
+    margin-top: 1.1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .directions__title {
+    padding-left: var(--page-inset);
+  }
+
+  /* на телефоне размер из макета: больше не поместится в экран */
+  .direction-card {
+    width: 33rem;
+    height: 29rem;
+  }
+
+  .direction-card + .direction-card {
+    margin-left: -10.6rem;
+  }
+
+  .direction-card__content {
+    top: 13.35rem;
+  }
+
+  .direction-card--down .direction-card__content {
+    top: 1.85rem;
+  }
+}

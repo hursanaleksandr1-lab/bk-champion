@@ -10,10 +10,11 @@
   if (!CSS.supports('animation-timeline: scroll()')) {
     const scene = document.querySelector('[data-hero-scene]');
     const hero = scene.parentElement;
-    const lag = parseFloat(getComputedStyle(hero).getPropertyValue('--hero-lag'));
     const background = scene.querySelector('.hero__bg');
     const mobile = window.matchMedia('(max-width: 767px)');
     const move = () => {
+      // Safari может запустить скрипт раньше стилей, поэтому долю читаем здесь
+      const lag = parseFloat(getComputedStyle(hero).getPropertyValue('--hero-lag')) || 0;
       const scrolled = Math.min(Math.max(window.scrollY, 0), hero.offsetHeight);
       const shift = `translateY(${scrolled * lag}px)`;
       // на мобильном отстаёт только фон, причина — в home.css
@@ -22,6 +23,7 @@
     };
     mobile.addEventListener('change', move);
     window.addEventListener('scroll', move, { passive: true });
+    window.addEventListener('load', move);
     move();
   }
 

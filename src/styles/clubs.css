@@ -12,46 +12,18 @@
 /* ---------- Первый экран ---------- */
 
 .page-hero {
-  position: relative;
-  isolation: isolate;
-  height: round(44.8rem, 1px);
-  padding: round(15.6rem, 1px) var(--page-inset) 0;
-  text-align: center;
-}
-
-.page-hero__bg {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.page-hero__lead {
-  max-width: round(53.4rem, 1px);
-  margin: var(--space-title-text) auto 0;
+  --page-hero-top: round(15.6rem, 1px);
 }
 
 @media (max-width: 1203px) {
   .page-hero {
-    height: 40rem;
-    padding-top: 15.9rem;
-  }
-
-  .page-hero__lead {
-    max-width: 36rem;
+    --page-hero-top: 15.9rem;
   }
 }
 
 @media (max-width: 767px) {
   .page-hero {
-    height: 33.3rem;
-    padding-top: 14.6rem;
-  }
-
-  .page-hero__lead {
-    max-width: 28rem;
+    --page-hero-top: 14.6rem;
   }
 }
 

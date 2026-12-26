@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>О нас | Чемпион</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-26-26">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-26-26">
+  <link rel="stylesheet" href="../styles/about.css?v=2026-12-26-26">
+  <script src="../scripts/global.js?v=2026-12-26-26" defer></script>
+  <script src="../scripts/about.js?v=2026-12-26-26" defer></script>
+  <script src="../scripts/footer-balls.js?v=2026-12-26-26" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="../" aria-label="Чемпион, на главную">
+      <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+    </a>
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="nav-link text-nav" href="about.html" aria-current="page">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="school.html">Школа</a>
+      </nav>
+      <a class="button button--primary button--compact text-button" href="clubs.html">Забронировать</a>
+    </div>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </header>
+
+  <div class="menu-popup" id="menu" data-menu>
+    <div class="menu">
+      <nav class="menu__nav" aria-label="Мобильное меню">
+        <a class="nav-link text-nav" href="about.html" aria-current="page">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="school.html">Школа</a>
+      </nav>
+      <div class="menu__bottom">
+        <a class="menu__button button button--primary text-button" href="clubs.html">Забронировать стол</a>
+        <div class="menu__contacts">
+          <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+          <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          <!-- Адресов соцсетей пока нет: без ссылок, наведение работает. -->
+          <ul class="menu__social">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero page-hero--lag">
+      <div class="page-hero__scene" data-hero-scene>
+        <picture>
+          <source media="(max-width: 767px)" srcset="../images/about-hero-sm.webp" width="1080" height="999">
+          <source media="(max-width: 1203px)" srcset="../images/about-hero-md.webp" width="1536" height="800">
+          <img class="page-hero__bg" src="../images/about-hero-lg.webp" width="2560" height="597" alt="" fetchpriority="high">
+        </picture>
+        <h1 class="page-hero__title text-h1">О нас</h1>
+        <p class="page-hero__lead text-body">Путь от первого клуба до большой сети.</p>
+      </div>
+    </section>
+
+    <section class="history">
+      <h2 class="history__title text-h2">Наша <span class="title__end">история<span class="title__dot" aria-hidden="true"></span></span></h2>
+      <p class="history__lead text-lead">История бильярдного клуба «Чемпион» неразрывно связана с успехом его основателя Ашота Абрамова и его сына Иосифа Абрамова, одного из самых успешных игроков в мире бильярда. Развитие клуба началось после значительных успехов Иосифа на международной арене, что вдохновило Ашота на создание места, где бы новые поколения могли развивать свои навыки и увлекаться этим видом спорта.</p>
+      <div class="history__text" data-more>
+        <p class="text-body">Первый клуб «Чемпион» был открыт в 2018 году в Архипо-Осиповке. Стартовый проект на пять столов был полностью создан с нуля. Этот первый клуб стал отправной точкой для целой сети, которая быстро начала расти. Следующим шагом стало открытие второго клуба в Краснодаре на улице Димитрова, 75. Успехи не заставили себя долго ждать, и за короткий срок появились еще четыре клуба: на улицах Заполярной, Уральской, Московской, а также в городе Аксае.</p>
+        <p class="text-body">Таким образом, за 2-2,5 года сеть клубов «Чемпион» расширилась до шести филиалов. Клубы быстро завоевали популярность среди любителей бильярда и профессионалов. В планах Ашота и его команды стоит не только проведение любительских турниров, но и организация большого количества матчевых встреч, а также разнообразие форматов турниров, что позволяет поддерживать интерес аудитории.</p>
+        <p class="text-body">Особое внимание уделяется открытию нового клуба, который будет нацелен на молодежь и не будет включать русский бильярд. Здесь будут представлены такие дисциплины, как китайский пул, американский пул и английский снукер. Это даст возможность привлечь новую аудиторию и расширить круг любителей бильярда в клубах «Чемпион».</p>
+        <p class="text-body">Таким образом, история клуба «Чемпион» стала историей успеха, целеустремленности и любви к бильярду, начавшейся с вдохновения успехами Иосифа Абрамова и переросшей в успешную сеть бильярдных клубов, которая продолжает развиваться и привлекать новых участников по сей день.</p>
+        <button class="history__more text-link" type="button" aria-expanded="false" data-more-button>Читать больше</button>
+      </div>
+      <div class="history__photos">
+        <img class="history__photo" src="../images/about-history-1.webp" width="1695" height="1028" alt="Мальчик и мужчина разговаривают у бильярдных столов" loading="lazy">
+        <img class="history__photo" src="../images/about-history-2.webp" width="864" height="513" alt="Игрок целится кием над столом" loading="lazy">
+      </div>
+    </section>
+
+    <section class="today">
+      <h2 class="today__title text-h2">Кто мы <span class="title__end">сегодня<span class="today__mark">?</span></span></h2>
+      <p class="today__lead text-lead">В бильярдном клубе «Чемпион» каждый может по-настоящему насладиться игрой на бильярде. В наших клубах представлено более 80 столов, качественное оборудование и VIP-залы. «Чемпион» насчитывает уже девять клубов, каждый из которых отличается не только отличными условиями для игры, но и вкуснейшей кухней и баром с широким выбором напитков.</p>
+      <div class="today__text">
+        <p class="text-body">Здесь каждый может развиваться в своем темпе, будь то новичок, осваивающий первые удары, или опытный игрок, стремящийся совершенствовать мастерство под руководством профессиональных тренеров.</p>
+        <p class="text-body">В «Чемпионе» теплая, дружелюбная атмосфера: здесь можно не только получить удовольствие от игры, но и приятно провести время в кругу друзей или организовать корпоративное мероприятие.</p>
+      </div>
+      <picture>
+        <source media="(max-width: 767px)" srcset="../images/about-today-sm.webp" width="1320" height="744">
+        <img class="today__photo" src="../images/about-today-lg.webp" width="2560" height="964" alt="Зал клуба с бильярдными столами под лампами" loading="lazy">
+      </picture>
+    </section>
+
+    <section class="directions" aria-labelledby="directions-title">
+      <h2 class="directions__title text-h2" id="directions-title"><span class="title__end">Направления<span class="title__dot" aria-hidden="true"></span></span></h2>
+      <ul class="directions__list">
+        <li class="direction-card direction-card--up">
+          <svg class="direction-card__shape" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-26#triangle"/></svg>
+          <div class="direction-card__content">
+            <h3 class="direction-card__title text-h4">Игра на бильярде</h3>
+            <p class="direction-card__text text-body">В Чемпионе можно просто прийти и поиграть на бильярде. Для этого у нас есть более 40 профессиональных столов, включая VIP-залы для особых гостей.</p>
+          </div>
+        </li>
+        <li class="direction-card direction-card--down">
+          <svg class="direction-card__shape" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-26#triangle"/></svg>
+          <div class="direction-card__content">
+            <h3 class="direction-card__title text-h4">Турниры</h3>
+            <p class="direction-card__text text-body">Чемпион регулярно проводит турниры, в которых могут принять участие все желающие. Это отличная возможность проверить свои силы и улучшить мастерство.</p>
+          </div>
+        </li>
+        <li class="direction-card direction-card--up">
+          <svg class="direction-card__shape" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-26#triangle"/></svg>
+          <div class="direction-card__content">
+            <h3 class="direction-card__title text-h4">Школа бильярда</h3>
+            <p class="direction-card__text text-body">Желающие могут записаться на обучение в нашу школу бильярда, где обучение проводят профессиональные тренеры.</p>
+          </div>
+        </li>
+        <li class="direction-card direction-card--down">
+          <svg class="direction-card__shape" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-26#triangle"/></svg>
+          <div class="direction-card__content">
+            <h3 class="direction-card__title text-h4">Корпоративы</h3>
+            <p class="direction-card__text text-body">Чемпион отлично подходит для корпоративных вечеров, где можно совместить работу с удовольствием от игры в бильярд.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a class="footer__logo" href="../" aria-label="Чемпион, на главную">
+          <picture>
+            <source media="(min-width: 1204px)" srcset="../images/logo-large.svg">
+            <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+          </picture>
+        </a>
+        <p class="footer__slogan text-slogan">Там, где точность становится привычкой.</p>
+        <a class="footer__button button-main text-button" href="clubs.html">
+          <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <svg class="button-main__cutout"><use href="../images/icons.svg#button-cutout"/></svg>
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+      <div class="footer__columns">
+        <nav class="footer__nav" aria-label="Меню в подвале">
+          <a class="footer-link text-footer" href="about.html">О нас</a>
+          <a class="footer-link text-footer" href="tournaments.html">Турниры</a>
+          <a class="footer-link text-footer" href="clubs.html">Клубы</a>
+          <a class="footer-link text-footer" href="school.html">Школа</a>
+        </nav>
+        <div class="footer__contacts">
+          <div class="footer__contact-list">
+            <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+            <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          </div>
+          <ul class="footer__socials">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+        <!-- Документы не нажимаются, наведение работает (журнал, 26.12.2026). -->
+        <div class="footer__docs">
+          <span class="footer-link footer-link--muted text-footer">Политика конфиденциальности</span>
+          <span class="footer-link footer-link--muted text-footer">Пользовательское соглашение</span>
+          <span class="footer-link footer-link--muted text-footer">Информация об организации</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__balls" data-balls aria-hidden="true"></div>
+  </footer>
+</body>
+</html>
