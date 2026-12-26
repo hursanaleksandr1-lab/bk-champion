@@ -1,8 +1,29 @@
-/* Главная: числа в «О нас» и шар, который следит восьмёркой за курсором. */
+/* Главная: уход первого экрана, числа в «О нас» и шар, который следит восьмёркой за курсором. */
 
 (() => {
   const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (isMotionReduced) return;
+
+  /* ---------- Первый экран уходит медленнее страницы ----------
+     Обычно это делает CSS (home.css, hero-lag); здесь запасной вариант. */
+
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const scene = document.querySelector('[data-hero-scene]');
+    const hero = scene.parentElement;
+    const lag = parseFloat(getComputedStyle(hero).getPropertyValue('--hero-lag'));
+    const background = scene.querySelector('.hero__bg');
+    const mobile = window.matchMedia('(max-width: 767px)');
+    const move = () => {
+      const scrolled = Math.min(Math.max(window.scrollY, 0), hero.offsetHeight);
+      const shift = `translateY(${scrolled * lag}px)`;
+      // на мобильном отстаёт только фон, причина — в home.css
+      scene.style.transform = mobile.matches ? '' : shift;
+      background.style.transform = mobile.matches ? shift : '';
+    };
+    mobile.addEventListener('change', move);
+    window.addEventListener('scroll', move, { passive: true });
+    move();
+  }
 
   /* ---------- Числа добегают от нуля ----------
      В разметке стоят итоговые значения: без скрипта они просто видны. */
@@ -140,3 +161,22 @@
   // Курсор ушёл со страницы — шар возвращается в исходное положение.
   document.documentElement.addEventListener('pointerleave', () => lookAt({ x: 0, y: 0 }));
 })();
+
+/* Отзывы: «Читать больше» раскрывает текст в самой карточке. */
+document.querySelectorAll('[data-review]').forEach((card) => {
+  const more = card.querySelector('[data-review-more]');
+  more.addEventListener('click', () => {
+    const isOpen = card.classList.toggle('is-open');
+    more.setAttribute('aria-expanded', String(isOpen));
+    more.textContent = isOpen ? 'Свернуть' : 'Читать больше';
+  });
+});
+
+/* Вопросы раскрываются независимо: открытый ответ не закрывается сам. */
+document.querySelectorAll('[data-faq]').forEach((item) => {
+  const question = item.querySelector('[data-faq-question]');
+  question.addEventListener('click', () => {
+    const isOpen = item.classList.toggle('is-open');
+    question.setAttribute('aria-expanded', String(isOpen));
+  });
+});

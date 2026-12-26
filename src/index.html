@@ -8,12 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-26q">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-26q">
-  <link rel="stylesheet" href="styles/home.css?v=2026-12-26q">
-  <script src="scripts/global.js?v=2026-12-26q" defer></script>
-  <script src="scripts/home.js?v=2026-12-26q" defer></script>
-  <script src="scripts/footer-balls.js?v=2026-12-26q" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-26-13">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-26-13">
+  <link rel="stylesheet" href="styles/home.css?v=2026-12-26-13">
+  <script src="scripts/global.js?v=2026-12-26-13" defer></script>
+  <script src="scripts/slider.js?v=2026-12-26-13" defer></script>
+  <script src="scripts/home.js?v=2026-12-26-13" defer></script>
+  <script src="scripts/footer-balls.js?v=2026-12-26-13" defer></script>
 </head>
 <body>
   <header class="header">
@@ -62,27 +63,29 @@
 
   <main>
     <section class="hero">
-      <picture>
-        <source media="(max-width: 767px)" srcset="images/hero-bg-sm.webp" width="720" height="1396">
-        <img class="hero__bg" src="images/hero-bg-lg.webp" width="2688" height="1525" alt="">
-      </picture>
-      <picture>
-        <source media="(max-width: 767px)" srcset="images/hero-man-sm.webp" width="862" height="1396">
-        <source media="(max-width: 1203px)" srcset="images/hero-man-md.webp" width="1056" height="1378">
-        <img class="hero__man" src="images/hero-man-lg.webp" width="1081" height="1352" alt="" fetchpriority="high">
-      </picture>
-      <div class="hero__inner">
-        <img class="hero__logo" src="images/hero-logo.svg" width="404" height="404" alt="Бильярдный клуб «Чемпион»">
-        <div class="hero__content">
-          <h1 class="hero__title title text-h2">Там, где точность становится <span class="title__end">привычкой<span class="title__dot"></span></span></h1>
-          <p class="hero__lead text-body">Предоставляем всё необходимое для комфортной игры в бильярд, включая оборудование и удобные условия.</p>
-          <a class="hero__button button-main text-button" href="pages/clubs.html">
-            <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
-            <span class="button-main__cap" aria-hidden="true">
-              <svg class="button-main__cutout"><use href="images/icons.svg#button-cutout"/></svg>
-              <span class="button-main__circle"><svg class="button-main__arrow"><use href="images/icons.svg#button-arrow"/></svg></span>
-            </span>
-          </a>
+      <div class="hero__scene" data-hero-scene>
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/hero-bg-sm.webp" width="720" height="1396">
+          <img class="hero__bg" src="images/hero-bg-lg.webp" width="2688" height="1525" alt="">
+        </picture>
+        <picture>
+          <source media="(max-width: 767px)" srcset="images/hero-man-sm.webp" width="862" height="1396">
+          <source media="(max-width: 1203px)" srcset="images/hero-man-md.webp" width="1056" height="1378">
+          <img class="hero__man" src="images/hero-man-lg.webp" width="1081" height="1352" alt="" fetchpriority="high">
+        </picture>
+        <div class="hero__inner">
+          <img class="hero__logo" src="images/hero-logo.svg" width="404" height="404" alt="Бильярдный клуб «Чемпион»">
+          <div class="hero__content">
+            <h1 class="hero__title title text-h2">Там, где точность становится <span class="title__end">привычкой<span class="title__dot"></span></span></h1>
+            <p class="hero__lead text-body">Предоставляем всё необходимое для комфортной игры в бильярд, включая оборудование и удобные условия.</p>
+            <a class="hero__button button-main text-button" href="pages/clubs.html">
+              <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+              <span class="button-main__cap" aria-hidden="true">
+                <svg class="button-main__cutout"><use href="images/icons.svg#button-cutout"/></svg>
+                <span class="button-main__circle"><svg class="button-main__arrow"><use href="images/icons.svg#button-arrow"/></svg></span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -125,6 +128,417 @@
           </li>
         </ul>
       </div>
+    </section>
+
+    <section class="tariffs">
+      <div class="section-head">
+        <h2 class="section-head__title title text-h2">Тарифы<span class="title__dot"></span></h2>
+        <p class="section-head__lead text-body">Почасовая стоимость аренды стола может варьироваться в зависимости от выбранного клуба и времени вашего визита.</p>
+      </div>
+      <ul class="tariffs__list">
+        <li class="tariff-card">
+          <div class="tariff-card__stripe" aria-hidden="true">
+            <svg class="tariff-card__stripe-bg"><use href="images/icons.svg?v=2026-12-26-13#ticket-stripe"/></svg>
+            <svg class="tariff-card__ball"><use href="images/icons.svg?v=2026-12-26-13#ticket-ball"/></svg>
+          </div>
+          <div class="tariff-card__body">
+            <svg class="tariff-card__body-bg" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#ticket-body"/></svg>
+            <h3 class="tariff-card__time text-title">до 18:00</h3>
+            <ul class="tariff-card__list">
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Стол</span></li>
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Оборудование</span></li>
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Приятная атмосфера</span></li>
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Бар и кухня</span></li>
+            </ul>
+            <p class="tariff-card__price">
+              <span class="tariff-card__price-value text-accent-m">от 250₽</span>
+              <span class="tariff-card__price-unit text-title">/ час</span>
+            </p>
+            <a class="tariff-card__button button button--primary text-button" href="pages/clubs.html">Выбрать клуб</a>
+          </div>
+        </li>
+        <li class="tariff-card">
+          <div class="tariff-card__stripe" aria-hidden="true">
+            <svg class="tariff-card__stripe-bg"><use href="images/icons.svg?v=2026-12-26-13#ticket-stripe"/></svg>
+            <svg class="tariff-card__ball"><use href="images/icons.svg?v=2026-12-26-13#ticket-ball"/></svg>
+          </div>
+          <div class="tariff-card__body">
+            <svg class="tariff-card__body-bg" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#ticket-body"/></svg>
+            <h3 class="tariff-card__time text-title">после 18:00</h3>
+            <ul class="tariff-card__list">
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Стол</span></li>
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Оборудование</span></li>
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Приятная атмосфера</span></li>
+              <li class="tariff-card__item"><span class="tariff-card__item-text text-body">Бар и кухня</span></li>
+            </ul>
+            <p class="tariff-card__price">
+              <span class="tariff-card__price-value text-accent-m">от 450₽</span>
+              <span class="tariff-card__price-unit text-title">/ час</span>
+            </p>
+            <a class="tariff-card__button button button--primary text-button" href="pages/clubs.html">Выбрать клуб</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="shop">
+      <div class="shop__plate">
+        <img class="shop__photo" src="images/shop.webp" width="1154" height="702" alt="" loading="lazy">
+        <div class="shop__content">
+          <h2 class="shop__title title text-h2">Заходите в наш <span class="title__end">интернет-магазин<span class="title__dot"></span></span></h2>
+          <p class="shop__lead text-body">Откройте для себя всё для бильярда в одном месте: кии, шары, сукно, аксессуары и многое другое. Подберите качественные товары для игры, тренировок и профессионального оснащения бильярдной зоны.</p>
+          <!-- адреса магазина пока нет: кнопка без ссылки -->
+          <a class="shop__button button-main text-button">
+            <span class="button-main__body"><span class="button-main__label">Посетить магазин</span></span>
+            <span class="button-main__cap" aria-hidden="true">
+              <svg class="button-main__cutout"><use href="images/icons.svg#button-cutout"/></svg>
+              <span class="button-main__circle"><svg class="button-main__arrow"><use href="images/icons.svg#button-arrow"/></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="clubs">
+      <div class="section-head">
+        <h2 class="clubs__title title text-h2">Наши клубы <span class="title__highlight">в Краснодаре</span><span class="title__gap"> </span>и других <span class="title__end">городах<span class="title__dot"></span></span></h2>
+      </div>
+      <ul class="clubs__grid">
+        <li>
+          <a class="address-card" href="pages/dimitrova.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Димитрова, 75</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">7 столов, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (993) 309 37-47</span>
+                  <span class="address-card__phone text-body">+7 (918) 440 00-03</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="address-card" href="pages/moskovskaya.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Московская, 122</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">8 столов, две VIP-комнаты, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (964) 902 32-25</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="address-card" href="pages/uralskaya.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Уральская, 156А</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">9 столов «пирамида», один пул-стол, два VIP-зала, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (928) 295 50-89</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="address-card" href="pages/zapolyarnaya.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Заполярная, 39 ст 3</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">9 столов, VIP-комната, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (961) 525 95-51</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="address-card" href="pages/stavropolskaya.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Ставропольская, 109/2</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">Пул-бар! 4 стола для американского пула и бар</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (903) 457 38-42</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="address-card" href="pages/zipovskaya.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Зиповская, 36к1</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">12 столов, VIP-комната, 2 полу-VIP комнаты, 2 пул-стола, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (961) 525 95-51</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="address-card" href="pages/shosse-neftyanikov.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Шоссе Нефтяников, 40</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">14 столов, VIP-зал, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (967) 666 89-98</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </li>
+      </ul>
+      <div class="clubs__cities">
+        <div class="city">
+          <h3 class="city__name text-label">Ростов-на-Дону</h3>
+          <a class="address-card" href="pages/malinovskogo.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Малиновского 50б/92</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">12 столов для русского бильярда, 2 пул-стола, 2 VIP-комнаты, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (986) 001 07-43</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </div>
+        <div class="city">
+          <h3 class="city__name text-label">Аксай</h3>
+          <a class="address-card" href="pages/gulaeva.html">
+            <span class="address-card__content">
+              <span class="address-card__title text-h4">Гулаева, 81</span>
+              <span class="address-card__info">
+                <span class="address-card__description text-body">8 столов, бар и кухня</span>
+                <span class="address-card__phones">
+                  <span class="address-card__phone text-body">+7 (938) 112 81-81</span>
+                </span>
+              </span>
+            </span>
+            <svg class="address-card__arrow" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="section-head">
+        <h2 class="title text-h2">Атмосфера <span class="title__end">клубов<span class="title__dot"></span></span></h2>
+      </div>
+      <div class="gallery__view slider" data-slider>
+        <ul class="gallery__list slider__list" data-slider-list>
+          <li class="gallery__item">
+            <picture>
+              <source media="(max-width: 767px)" srcset="images/gallery-1-sm.webp" width="813" height="540">
+              <img class="gallery__photo" src="images/gallery-1-lg.webp" width="1500" height="997" alt="Зал с бильярдными столами под длинными лампами" loading="lazy">
+            </picture>
+          </li>
+          <li class="gallery__item">
+            <picture>
+              <source media="(max-width: 767px)" srcset="images/gallery-2-sm.webp" width="813" height="540">
+              <img class="gallery__photo" src="images/gallery-2-lg.webp" width="1500" height="997" alt="Барная стойка с эмблемой клуба «Чемпион»" loading="lazy">
+            </picture>
+          </li>
+          <li class="gallery__item">
+            <picture>
+              <source media="(max-width: 767px)" srcset="images/gallery-3-sm.webp" width="813" height="540">
+              <img class="gallery__photo" src="images/gallery-3-lg.webp" width="1500" height="997" alt="Зал с зелёными стенами и бильярдными столами" loading="lazy">
+            </picture>
+          </li>
+        </ul>
+        <div class="slider__arrows">
+          <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Назад" data-slider-prev disabled><svg class="slider-arrow__icon" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#slider-arrow"/></svg></button>
+          <button class="slider-arrow" type="button" aria-label="Вперёд" data-slider-next><svg class="slider-arrow__icon" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#slider-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="section-head">
+        <h2 class="title text-h2">Наши <span class="title__end">клиенты<span class="title__dot"></span></span></h2>
+      </div>
+      <div class="reviews__view slider" data-slider>
+        <!-- Имя, дата и текст у всех трёх одинаковые, как в макете: заменить настоящими отзывами. -->
+        <ul class="reviews__list slider__list" data-slider-list>
+          <li class="review-card" data-review>
+            <div class="review-card__body">
+              <div class="review-card__head">
+                <h3 class="review-card__author text-body-strong">Armos1984</h3>
+                <div class="review-card__rating" role="img" aria-label="Оценка: 5 из 5"><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg></div>
+                <p class="review-card__date text-body">03/05/2026</p>
+              </div>
+              <p class="review-card__text text-body" id="review-1">Хорошая бильярдная, последнее время бываю в ней чаще всего. Вполне нормальные столы, есть VIP-зал, шары без изъянов. Нормальный набор напитков и снеков, также можно заказать ужин из кафе, которое расположено над бильярдной. Все всегда вкусно, особенно мангал. Стол лучше заказать заранее, я делаю это за сутки, тогда без проблем, на выходные лучше еще раньше)</p>
+              <button class="review-card__more text-link" type="button" aria-expanded="false" aria-controls="review-1" data-review-more>Читать больше</button>
+            </div>
+            <img class="review-card__avatar" src="images/review-1.webp" width="176" height="176" alt="" loading="lazy">
+          </li>
+          <li class="review-card" data-review>
+            <div class="review-card__body">
+              <div class="review-card__head">
+                <h3 class="review-card__author text-body-strong">Armos1984</h3>
+                <div class="review-card__rating" role="img" aria-label="Оценка: 5 из 5"><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg></div>
+                <p class="review-card__date text-body">03/05/2026</p>
+              </div>
+              <p class="review-card__text text-body" id="review-2">Хорошая бильярдная, последнее время бываю в ней чаще всего. Вполне нормальные столы, есть VIP-зал, шары без изъянов. Нормальный набор напитков и снеков, также можно заказать ужин из кафе, которое расположено над бильярдной. Все всегда вкусно, особенно мангал. Стол лучше заказать заранее, я делаю это за сутки, тогда без проблем, на выходные лучше еще раньше)</p>
+              <button class="review-card__more text-link" type="button" aria-expanded="false" aria-controls="review-2" data-review-more>Читать больше</button>
+            </div>
+            <img class="review-card__avatar" src="images/review-2.webp" width="176" height="176" alt="" loading="lazy">
+          </li>
+          <li class="review-card" data-review>
+            <div class="review-card__body">
+              <div class="review-card__head">
+                <h3 class="review-card__author text-body-strong">Armos1984</h3>
+                <div class="review-card__rating" role="img" aria-label="Оценка: 5 из 5"><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg><svg class="review-card__star" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#star"/></svg></div>
+                <p class="review-card__date text-body">03/05/2026</p>
+              </div>
+              <p class="review-card__text text-body" id="review-3">Хорошая бильярдная, последнее время бываю в ней чаще всего. Вполне нормальные столы, есть VIP-зал, шары без изъянов. Нормальный набор напитков и снеков, также можно заказать ужин из кафе, которое расположено над бильярдной. Все всегда вкусно, особенно мангал. Стол лучше заказать заранее, я делаю это за сутки, тогда без проблем, на выходные лучше еще раньше)</p>
+              <button class="review-card__more text-link" type="button" aria-expanded="false" aria-controls="review-3" data-review-more>Читать больше</button>
+            </div>
+            <img class="review-card__avatar" src="images/review-3.webp" width="176" height="176" alt="" loading="lazy">
+          </li>
+        </ul>
+        <div class="slider__arrows">
+          <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Назад" data-slider-prev disabled><svg class="slider-arrow__icon" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#slider-arrow"/></svg></button>
+          <button class="slider-arrow" type="button" aria-label="Вперёд" data-slider-next><svg class="slider-arrow__icon" aria-hidden="true"><use href="images/icons.svg?v=2026-12-26-13#slider-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2 class="title text-h2">Частые <span class="title__end">вопросы<span class="title__dot"></span></span></h2>
+      <ul class="faq__list">
+          <li class="faq-item is-open" data-faq>
+            <h3 class="faq-item__heading">
+              <button class="faq-item__question" type="button" id="faq-question-1" aria-expanded="true" aria-controls="faq-answer-1" data-faq-question>
+                <span class="faq-item__title text-title">Где расположены клубы?</span>
+                <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__reveal" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
+              <div class="faq-item__clip">
+                <div class="faq-item__answer">
+                  <div class="faq-item__group">
+                    <p class="text-body">В Краснодаре сеть клубов «Чемпион» включает семь клубов:</p>
+                    <ul class="faq-item__list">
+                      <li class="faq-item__item text-body">ул. Димитрова, 75</li>
+                      <li class="faq-item__item text-body">ул. Зиповская, 36, корп. 1</li>
+                      <li class="faq-item__item text-body">ул. Московская, 122</li>
+                      <li class="faq-item__item text-body">ул. Уральская, 156А</li>
+                      <li class="faq-item__item text-body">ул. Заполярная, 39, корп. 3</li>
+                      <li class="faq-item__item text-body">ул. Ставропольская, 109/2</li>
+                      <li class="faq-item__item text-body">Шоссе Нефтяников, 40</li>
+                    </ul>
+                  </div>
+                  <div class="faq-item__group">
+                    <p class="text-body">Также есть клубы в городе Ростов-на-Дону</p>
+                    <ul class="faq-item__list">
+                      <li class="faq-item__item text-body">Малиновского 50б/92</li>
+                    </ul>
+                  </div>
+                  <div class="faq-item__group">
+                    <p class="text-body">И в городе Аксай</p>
+                    <ul class="faq-item__list">
+                      <li class="faq-item__item text-body">Гулаева, 81</li>
+                    </ul>
+                  </div>
+                  <p class="text-body">Более подробную информацию о каждом клубе можно найти на странице <a class="faq-item__link text-link" href="pages/clubs.html">«Клубы»</a>.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item" data-faq>
+            <h3 class="faq-item__heading">
+              <button class="faq-item__question" type="button" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2" data-faq-question>
+                <span class="faq-item__title text-title">Сколько стоит игра в бильярд?</span>
+                <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__reveal" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+              <div class="faq-item__clip">
+                <div class="faq-item__answer">
+                  <p class="text-body">Стоимость аренды стола зависит от клуба и времени визита: до 18:00 от 250&nbsp;₽ в час, после 18:00 от 450&nbsp;₽ в час. В стоимость входит стол, оборудование и доступ к бару.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item" data-faq>
+            <h3 class="faq-item__heading">
+              <button class="faq-item__question" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3" data-faq-question>
+                <span class="faq-item__title text-title">Когда будут проходить турниры?</span>
+                <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__reveal" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+              <div class="faq-item__clip">
+                <div class="faq-item__answer">
+                  <p class="text-body">Мы проводим до 45 турниров в год. Расписание ближайших турниров и анонсы публикуются на странице «Турниры».</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item" data-faq>
+            <h3 class="faq-item__heading">
+              <button class="faq-item__question" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4" data-faq-question>
+                <span class="faq-item__title text-title">Как можно принять участие в турнире?</span>
+                <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__reveal" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+              <div class="faq-item__clip">
+                <div class="faq-item__answer">
+                  <p class="text-body">Достаточно записаться в списки участников на странице турнира или по телефону выбранного клуба. Для открытых турниров ограничений по уровню игры нет.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item" data-faq>
+            <h3 class="faq-item__heading">
+              <button class="faq-item__question" type="button" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5" data-faq-question>
+                <span class="faq-item__title text-title">Как записаться на тренировку?</span>
+                <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__reveal" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
+              <div class="faq-item__clip">
+                <div class="faq-item__answer">
+                  <p class="text-body">Позвоните в удобный для вас клуб или оставьте заявку на странице «Школа». Администратор подберёт тренера и свободное время.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="faq-item" data-faq>
+            <h3 class="faq-item__heading">
+              <button class="faq-item__question" type="button" id="faq-question-6" aria-expanded="false" aria-controls="faq-answer-6" data-faq-question>
+                <span class="faq-item__title text-title">Каковы часы работы клубов?</span>
+                <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+              </button>
+            </h3>
+            <div class="faq-item__reveal" id="faq-answer-6" role="region" aria-labelledby="faq-question-6">
+              <div class="faq-item__clip">
+                <div class="faq-item__answer">
+                  <p class="text-body">Клубы работают круглосуточно. Тарифы по времени смотрите на странице клуба.</p>
+                </div>
+              </div>
+            </div>
+          </li>
+      </ul>
     </section>
   </main>
 

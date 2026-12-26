@@ -11,10 +11,50 @@ main {
 /* ---------- Первый экран ---------- */
 
 .hero {
+  --hero-height: round(108.9rem, 1px);
+  /* доля прокрутки, на которую первый экран отстаёт: 0 — едет как все */
+  --hero-lag: 0.3;
+
+  overflow: clip;
+  height: var(--hero-height);
+}
+
+.hero__scene {
   position: relative;
   isolation: isolate;
-  overflow: clip;
-  height: round(108.9rem, 1px);
+  height: 100%;
+}
+
+/* Первый экран уходит медленнее страницы, следующий блок закрывает его снизу.
+   Где браузер не умеет привязывать движение к прокрутке, это делает home.js. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__scene {
+      animation: hero-lag linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--hero-height);
+    }
+  }
+
+  /* На мобильном кнопка стоит у самого низа, и блок закрыл бы её раньше, чем
+     её увидят: отстаёт только фон, мужчина едет вместе с логотипом и текстом. */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+    .hero__scene {
+      animation: none;
+    }
+
+    .hero__bg {
+      animation: hero-lag linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--hero-height);
+    }
+  }
+}
+
+@keyframes hero-lag {
+  to {
+    transform: translateY(calc(var(--hero-height) * var(--hero-lag)));
+  }
 }
 
 .hero__bg {
@@ -75,7 +115,7 @@ main {
 /* 768: мужчина, логотип и начало текста закреплены слева. */
 @media (max-width: 1203px) {
   .hero {
-    height: 51rem;
+    --hero-height: 51rem;
   }
 
   .hero__man {
@@ -113,6 +153,8 @@ main {
 
 @media (max-width: 767px) {
   .hero {
+    --hero-height: 70.8rem;
+
     height: auto;
   }
 
@@ -126,13 +168,15 @@ main {
   }
 
   /* Затемнение поверх мужчины, под логотипом и текстом. */
-  .hero::after {
+  .hero__scene::after {
     content: "";
     position: absolute;
     z-index: -1;
     inset: 0 0 auto;
     height: 69.8rem;
     background-image: linear-gradient(to top, var(--color-background-page) 17.8%, transparent 39.9%);
+    /* ниже затемнения — сплошной чёрный: фон при прокрутке съезжает вниз */
+    box-shadow: 0 10rem 0 var(--color-background-page);
   }
 
   /* Текст прижат к низу блока. */
@@ -141,7 +185,7 @@ main {
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-end;
-    min-height: 70.8rem;
+    min-height: var(--hero-height);
     padding: 53.1rem var(--space-page) 0;
   }
 
@@ -372,5 +416,427 @@ main {
   .stat__value {
     direction: ltr;
     text-align: left;
+  }
+}
+
+/* ---------- Тарифы ---------- */
+
+.tariffs {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.tariffs__list {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-card-gap);
+  margin-top: var(--space-title);
+}
+
+/* Билет: серая полоса и светлая часть — две фигуры друг под другом, вырезы сквозные. */
+.tariff-card {
+  isolation: isolate;
+  flex-shrink: 0;
+  width: round(46rem, 1px);
+}
+
+.tariff-card__stripe {
+  position: relative;
+  z-index: 1;
+  height: round(3.6rem, 1px);
+  padding-top: 2px;
+}
+
+.tariff-card__stripe-bg,
+.tariff-card__body-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tariff-card__stripe-bg {
+  fill: var(--color-accent-grey-dark);
+}
+
+.tariff-card__body-bg {
+  z-index: -1;
+  fill: var(--color-background-light);
+}
+
+.tariff-card__ball {
+  position: relative;
+  /* на 2 px меньше макета: снизу остаётся просвет, как сверху */
+  width: calc(round(down, 3.4rem, 1px) - 2px);
+  height: calc(round(down, 3.4rem, 1px) - 2px);
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.tariff-card__body {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: round(59.4rem, 1px);
+  padding-block: round(3.8rem, 1px) round(4.4rem, 1px);
+  color: var(--color-text-dark);
+}
+
+.tariff-card__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: round(2.9rem, 1px);
+  margin-top: round(9.2rem, 1px);
+}
+
+.tariff-card__item {
+  display: flex;
+  align-items: center;
+  gap: round(1rem, 1px);
+}
+
+.tariff-card__item::before {
+  content: "";
+  width: round(0.9rem, 1px);
+  height: round(0.9rem, 1px);
+  border-radius: 50%;
+  background-color: var(--color-text-dark);
+}
+
+/* цена и кнопка прижаты к низу билета */
+.tariff-card__price {
+  display: flex;
+  align-items: flex-end;
+  gap: round(0.2rem, 1px);
+  margin-top: auto;
+  white-space: nowrap;
+}
+
+.tariff-card__button {
+  width: round(37rem, 1px);
+  margin-top: round(3.3rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .tariff-card {
+    width: 24.6rem;
+  }
+
+  /* полоса на 1 px заходит на светлую часть, как в макете */
+  .tariff-card__stripe {
+    height: 1.8rem;
+    padding-top: 1px;
+  }
+
+  .tariff-card__stripe-bg {
+    height: 1.9rem;
+  }
+
+  .tariff-card__ball {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .tariff-card__body {
+    height: 31.9rem;
+    padding-block: 2.2rem;
+  }
+
+  .tariff-card__list {
+    gap: 1.8rem;
+    margin-top: 5.1rem;
+  }
+
+  .tariff-card__item {
+    gap: 0.5rem;
+  }
+
+  .tariff-card__item::before {
+    width: 0.54rem;
+    height: 0.54rem;
+  }
+
+  .tariff-card__price {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tariff-card__button {
+    width: 19.8rem;
+    margin-top: 1.8rem;
+  }
+}
+
+/* Билеты не помещаются в ряд: лента от края до края экрана, листается пальцем. */
+@media (max-width: 767px) {
+  .tariffs__list {
+    justify-content: flex-start;
+    margin-inline: calc(var(--page-inset) * -1);
+    padding-inline: var(--page-inset);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tariffs__list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Магазин ---------- */
+
+.shop {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.shop__plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space-plate-pad);
+  background-color: var(--color-background-dark);
+}
+
+.shop__photo {
+  width: calc(100% - round(4.8rem, 1px));
+  height: auto;
+  aspect-ratio: 832 / 506;
+  object-fit: cover;
+}
+
+.shop__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.shop__title {
+  max-width: 10.4em;
+}
+
+.shop__lead {
+  max-width: 34.8em;
+  margin-top: var(--space-title-text);
+}
+
+.shop__button {
+  /* по ширине заголовка вместе с точкой; в макете 352 */
+  width: round(53.4rem, 1px);
+  margin-top: var(--space-button);
+}
+
+@media (max-width: 1203px) {
+  /* плашка от края до края экрана */
+  .shop {
+    padding-inline: 0;
+  }
+
+  /* фото занимает всю высоту плашки, но само её не растягивает */
+  .shop__photo {
+    contain: size;
+    align-self: stretch;
+    width: 100%;
+    height: auto;
+    min-height: 22.2rem;
+    aspect-ratio: auto;
+  }
+
+  .shop__content {
+    padding-left: 2rem;
+  }
+
+  .shop__title {
+    max-width: 23.5rem;
+  }
+
+  .shop__lead {
+    max-width: 33rem;
+  }
+
+  .shop__button {
+    width: 100%;
+    max-width: 33rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .shop__plate {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .shop__photo {
+    contain: none;
+    min-height: 0;
+    aspect-ratio: 330 / 184;
+  }
+
+  .shop__content {
+    padding-left: 0;
+  }
+
+  .shop__lead,
+  .shop__button {
+    max-width: none;
+  }
+}
+
+/* ---------- Клубы ---------- */
+
+.clubs {
+  margin-top: var(--space-block);
+  /* нижнее поле держит обводку последних карточек */
+  padding: 0 var(--page-inset) round(1rem, 1px);
+}
+
+.clubs__title {
+  max-width: 11.35em;
+}
+
+.clubs__grid,
+.clubs__cities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-card-gap);
+}
+
+.clubs__grid {
+  margin-top: var(--space-title);
+}
+
+.clubs__cities {
+  margin-top: round(4.5rem, 1px);
+}
+
+.city {
+  display: flex;
+  flex-direction: column;
+  gap: round(1.5rem, 1px);
+}
+
+.city .address-card {
+  flex-grow: 1;
+  height: auto;
+}
+
+@media (max-width: 1203px) {
+  .clubs {
+    padding-bottom: 0.5rem;
+  }
+
+  .clubs__cities {
+    margin-top: 2.9rem;
+  }
+
+  .city {
+    gap: 1.3rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .clubs__grid,
+  .clubs__cities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clubs__cities {
+    row-gap: 2.9rem;
+  }
+}
+
+/* ---------- Галерея ---------- */
+
+.gallery {
+  margin-top: var(--space-block);
+}
+
+/* блок без полей, чтобы лента шла до краёв экрана; половина экрана — та же линия, что у других заголовков */
+.gallery .section-head,
+.reviews .section-head {
+  padding-right: var(--page-inset);
+}
+
+.gallery__view {
+  margin-top: var(--space-title);
+}
+
+.gallery__item {
+  flex-shrink: 0;
+  width: round(77rem, 1px);
+  height: round(51.2rem, 1px);
+}
+
+.gallery__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1203px) {
+  .gallery__item {
+    width: 63.5rem;
+    height: 42.2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .gallery .section-head,
+  .reviews .section-head {
+    padding-left: var(--page-inset);
+  }
+
+  .gallery__item {
+    width: 27.1rem;
+    height: 18rem;
+  }
+}
+
+/* ---------- Отзывы ---------- */
+
+.reviews {
+  margin-top: var(--space-block);
+}
+
+.reviews__view {
+  margin-top: var(--space-title);
+}
+
+/* нижнее поле под обводку карточек, она выходит за их размер */
+.reviews__list {
+  align-items: flex-start;
+  padding-bottom: round(0.5rem, 1px);
+}
+
+/* ---------- Вопросы ---------- */
+
+.faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.faq__list {
+  position: relative;
+}
+
+.faq__list::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 1px;
+  background-color: var(--color-line-grey);
+}
+
+@media (max-width: 767px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-title);
   }
 }
