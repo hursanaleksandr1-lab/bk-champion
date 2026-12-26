@@ -1,0 +1,337 @@
+/*
+  tournaments.css — «Турниры»: первый экран, анонсы, правила, трансляции, запись.
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Первый экран ---------- */
+
+.page-hero {
+  --hero-height: round(65.7rem, 1px);
+  --page-hero-top: round(16.8rem, 1px);
+}
+
+.hero-lead {
+  max-width: round(37rem, 1px);
+}
+
+.hero-lead__invite {
+  margin-top: var(--space-text);
+}
+
+.page-hero__button {
+  width: round(37.5rem, 1px);
+  margin: var(--space-button) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .page-hero {
+    --hero-height: 40rem;
+    --page-hero-top: 11.7rem;
+  }
+
+  .hero-lead {
+    max-width: 39.6rem;
+  }
+
+  .page-hero__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    --hero-height: 33.3rem;
+    --page-hero-top: 10.2rem;
+  }
+
+  .hero-lead {
+    max-width: 29rem;
+  }
+
+  .page-hero__button {
+    width: auto;
+    max-width: 41.8rem;
+  }
+}
+
+/* ---------- Анонсы ---------- */
+
+.announce {
+  margin-top: round(10rem, 1px);
+}
+
+.announce .section-head {
+  padding-right: var(--page-inset);
+}
+
+.announce__title {
+  max-width: 11em;
+}
+
+.announce__list {
+  display: flex;
+  gap: var(--space-card-gap);
+  margin-top: var(--space-title);
+  padding-inline: var(--page-inset);
+}
+
+.announce__item {
+  flex: 1;
+}
+
+/* пропорция из макета, рамка есть в самой картинке */
+.tournament-poster {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 593 / 789;
+}
+
+.announce__button {
+  width: round(59rem, 1px);
+  margin: round(3rem, 1px) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .announce {
+    margin-top: 4rem;
+  }
+
+  /* лента от края до края экрана; где афиши помещаются, они делят ширину поровну */
+  .announce__list {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .announce__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .announce__item {
+    flex: 1 0 26.6rem;
+  }
+
+  .announce__button {
+    width: 33rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .announce {
+    margin-top: 2rem;
+  }
+
+  .announce .section-head {
+    padding-inline: var(--page-inset);
+  }
+
+  .announce__button {
+    width: auto;
+    max-width: 41.8rem;
+    margin-inline: max(var(--page-inset), calc(50% - 20.9rem));
+  }
+}
+
+/* ---------- О турнирах ---------- */
+
+.rules {
+  margin-top: var(--space-block);
+  padding-inline: 50% var(--page-inset);
+}
+
+.rules__tabs {
+  display: flex;
+  gap: round(1rem, 1px);
+  margin-block: var(--space-title) round(3rem, 1px);
+}
+
+.rules__tabs .filter-tab {
+  flex: 0 1 round(28.6rem, 1px);
+  justify-content: center;
+}
+
+@media (max-width: 1203px) {
+  .rules__tabs {
+    display: grid;
+    grid-template-columns: 212fr 142fr;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .rules {
+    padding-inline: var(--page-inset);
+  }
+
+  .rules__tabs {
+    grid-template-columns: 212fr 108fr;
+  }
+}
+
+/* ---------- Трансляции ---------- */
+
+.stream {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.stream__plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space-plate-pad);
+  background-color: var(--color-background-dark);
+}
+
+.stream__media {
+  padding-right: var(--space-page);
+}
+
+.stream__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 830 / 506;
+  object-fit: cover;
+}
+
+.stream__text {
+  display: grid;
+  gap: round(1.4rem, 1px);
+  max-width: 38.3em;
+  margin-top: var(--space-title-text);
+  font-size: var(--font-body);
+}
+
+.stream__button {
+  /* как у кнопки магазина на главной; в макете 329 */
+  width: round(53.4rem, 1px);
+  margin-top: var(--space-button);
+}
+
+@media (max-width: 1203px) {
+  /* плашка от края до края экрана */
+  .stream {
+    padding-inline: 0;
+  }
+
+  /* фото занимает всю высоту плашки, но само её не растягивает */
+  .stream__media {
+    contain: size;
+    align-self: stretch;
+    min-height: 22.2rem;
+    padding-right: 0;
+  }
+
+  .stream__photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .stream__content {
+    padding-left: 2rem;
+  }
+
+  .stream__text {
+    gap: var(--space-text);
+    max-width: 33rem;
+  }
+
+  .stream__button {
+    width: 100%;
+    max-width: 33rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .stream__plate {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .stream__media {
+    contain: none;
+    min-height: 0;
+  }
+
+  .stream__photo {
+    height: auto;
+    aspect-ratio: 330 / 184;
+  }
+
+  .stream__content {
+    padding-left: 0;
+  }
+
+  .stream__text,
+  .stream__button {
+    max-width: none;
+  }
+}
+
+/* ---------- Запись ---------- */
+
+.register {
+  margin-top: var(--space-block);
+  /* после перехода с первого экрана заголовок не прижат к верху */
+  scroll-margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+  text-align: center;
+}
+
+.register__title {
+  max-width: 11.3em;
+  margin-inline: auto;
+}
+
+.register__mark {
+  margin-left: 0.13em;
+  color: var(--color-text-gold);
+}
+
+.register__lead {
+  max-width: round(36.7rem, 1px);
+  margin: var(--space-title-text) auto 0;
+}
+
+.register__buttons {
+  display: grid;
+  gap: round(1rem, 1px);
+  max-width: round(59rem, 1px);
+  margin: var(--space-button) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .register__title {
+    max-width: 9.6em;
+  }
+
+  .register__lead {
+    max-width: 32.9rem;
+  }
+
+  .register__buttons {
+    max-width: 42.2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .register__lead {
+    max-width: 28.1rem;
+  }
+}
+
+/* ---------- Самые узкие экраны: 359 и меньше ----------
+   В макете их нет: вкладки иначе не помещаются в ряд. */
+
+@media (max-width: 359px) {
+  .rules__tabs .filter-tab {
+    padding-inline: 0.8rem;
+  }
+}

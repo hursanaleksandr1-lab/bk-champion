@@ -152,7 +152,7 @@
 }
 
 /* Отстаёт весь экран вместе с текстом, следующий блок закрывает его снизу.
-   Где браузер не умеет привязывать движение к прокрутке, это делает скрипт страницы. */
+   Где браузер не умеет привязывать движение к прокрутке, это делает global.js. */
 .page-hero--lag {
   overflow: clip;
   padding: 0;
@@ -785,6 +785,18 @@
   }
 }
 
+.faq__list {
+  position: relative;
+}
+
+.faq__list::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 1px;
+  background-color: var(--color-line-grey);
+}
+
 /* ---------- Button ---------- */
 
 .button {
@@ -863,14 +875,40 @@
 }
 
 .button-main__body {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-grow: 1;
   align-items: center;
   justify-content: center;
   padding-inline: round(6rem, 1px) round(3.4rem, 1px);
+  /* заходит под круг: там кончается вырез */
+  margin-right: calc(var(--size-button) * -1);
   border-radius: 10rem 0 0 10rem;
-  background-color: var(--button-color);
-  transition: background-color var(--duration-hover) var(--ease);
+  overflow: hidden;
+}
+
+.button-main__label {
+  margin-right: var(--size-button);
+}
+
+/* Плашка с вырезом под круг, одной фигурой: из двух частей на айфоне выходила
+   ступенька, а край маски в Safari зубчатый. Вырез — прозрачный круг, плашка — его
+   широкая тень, обрезанная по форме кнопки. */
+.button-main__body::before {
+  /* радиус выреза 32 при высоте кнопки 50 */
+  --cutout-radius: calc(var(--size-button) * 0.64);
+
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(50% - var(--cutout-radius));
+  right: calc(var(--cutout-radius) * -1);
+  width: calc(var(--cutout-radius) * 2);
+  height: calc(var(--cutout-radius) * 2);
+  border-radius: 50%;
+  box-shadow: 0 0 0 100rem var(--button-color);
+  transition: box-shadow var(--duration-hover) var(--ease);
 }
 
 .button-main__cap {
@@ -878,17 +916,6 @@
   flex-shrink: 0;
   width: calc(var(--size-button) * 1.5);
   height: 100%;
-}
-
-.button-main__cutout {
-  position: absolute;
-  top: 0;
-  /* заходит на тело кнопки, чтобы на стыке не было щели */
-  left: calc(var(--size-button) * -0.04);
-  width: calc(var(--size-button) * 0.68);
-  height: 100%;
-  fill: var(--button-color);
-  transition: fill var(--duration-hover) var(--ease);
 }
 
 .button-main__circle {
@@ -931,6 +958,67 @@
   }
 }
 
+/* ---------- ToTop ----------
+   Возврат в начало страницы, только на десктопе. Показывает global.js после первого экрана. */
+
+.to-top {
+  display: none;
+}
+
+@media (min-width: 1204px) {
+  .to-top {
+    position: fixed;
+    z-index: 5;
+    right: round(3rem, 1px);
+    bottom: round(3rem, 1px);
+    display: block;
+    width: round(4.2rem, 1px);
+    height: round(4.2rem, 1px);
+    border: var(--size-button-line) solid var(--color-line-gold);
+    border-radius: 50%;
+    background-color: var(--color-background-page);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(round(1rem, 1px));
+  }
+
+  /* плавность включается с первым показом, иначе в Safari кнопка мелькает при загрузке */
+  .to-top.is-animated {
+    transition:
+      background-color var(--duration-hover) var(--ease),
+      opacity var(--duration-menu) var(--ease),
+      transform var(--duration-menu) var(--ease),
+      visibility 0s var(--duration-menu);
+  }
+
+  .to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .to-top.is-animated.is-visible {
+    transition-delay: 0s;
+  }
+
+  .to-top:active {
+    background-color: var(--color-background-dark-hover);
+  }
+}
+
+@media (min-width: 1204px) and (hover: hover) {
+  .to-top:hover {
+    background-color: var(--color-background-dark-hover);
+  }
+}
+
+.to-top__arrow {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-accent-gold);
+  transform: rotate(-90deg);
+}
+
 /* ---------- Burger ---------- */
 
 .burger {
@@ -947,6 +1035,8 @@
   inset: -1rem;
 }
 
+/* Полоски съезжаются в одну и раскрываются в крестик, закрытие в обратном порядке.
+   Доли от --duration-menu: движение идёт вместе с выездом меню. */
 .burger__line {
   position: absolute;
   top: 1.245rem;
@@ -954,30 +1044,39 @@
   width: 100%;
   height: 0.51rem;
   background-color: var(--color-accent-gold);
+  transition:
+    rotate calc(var(--duration-menu) * 0.6) ease-in,
+    scale calc(var(--duration-menu) * 0.6) ease-in,
+    translate calc(var(--duration-menu) * 0.5) var(--ease) calc(var(--duration-menu) * 0.6),
+    opacity 0s calc(var(--duration-menu) * 0.6);
 }
 
 .burger__line:first-child {
-  top: 0.234rem;
+  translate: 0 -1.011rem;
 }
 
 .burger__line:last-child {
-  top: 2.255rem;
+  translate: 0 1.01rem;
 }
 
 .burger[aria-expanded="true"] .burger__line {
-  top: 1.3045rem;
-  left: 0.033rem;
-  width: 2.934rem;
-  height: 0.391rem;
-  transform: rotate(45deg);
+  translate: 0 0;
+  rotate: 45deg;
+  scale: 0.978 0.767;
+  transition:
+    translate calc(var(--duration-menu) * 0.5) ease-in,
+    rotate calc(var(--duration-menu) * 0.65) var(--ease) calc(var(--duration-menu) * 0.5),
+    scale calc(var(--duration-menu) * 0.65) var(--ease) calc(var(--duration-menu) * 0.5),
+    opacity 0s calc(var(--duration-menu) * 0.5);
 }
 
 .burger[aria-expanded="true"] .burger__line:nth-child(2) {
-  display: none;
+  rotate: none;
+  opacity: 0;
 }
 
 .burger[aria-expanded="true"] .burger__line:last-child {
-  transform: rotate(-45deg);
+  rotate: -45deg;
 }
 
 /* ---------- Header ---------- */
@@ -1380,6 +1479,16 @@
   color: var(--color-text-dark);
   white-space: nowrap;
   transition: background-color var(--duration-hover) var(--ease);
+}
+
+/* Номер стола контуром шрифта text-scheme: рисунок каждой цифры стоит ровно
+   в центре круга. Текст браузеры ставили со сдвигом до 1px. */
+.table-marker__number {
+  flex-shrink: 0;
+  width: calc(1.6 * var(--font-scheme));
+  height: calc(1.6 * var(--font-scheme));
+  margin: calc(-0.8 * var(--font-scheme));
+  fill: currentColor;
 }
 
 .table-marker__badge--label {
@@ -1799,6 +1908,14 @@
   opacity: 1;
 }
 
+/* на мобильном окно закрывает весь экран, размывать нечего */
+@media (min-width: 768px) {
+  .popup::backdrop {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
 @starting-style {
   .popup[open],
   .popup[open]::backdrop {
@@ -1832,6 +1949,21 @@ html:has(.popup[open]) {
 /* колонки формы на 20% шире макета: 370 + 29 + 553 */
 .popup__content--form {
   max-width: calc(95.2rem + 2 * var(--space-page));
+}
+
+/* сверху и снизу поровну: свободная высота окна делится пополам */
+@media (min-width: 1204px) {
+  .popup__content--form {
+    padding-block: var(--space-page);
+  }
+
+  .popup__content--form .popup__title {
+    margin-top: auto;
+  }
+
+  .popup__content--form .popup__submit {
+    margin-bottom: auto;
+  }
 }
 
 .popup__title {
@@ -2036,6 +2168,12 @@ html:has(.popup[open]) {
     padding: 2.2rem var(--space-page);
     border-top: 1px solid var(--color-line-gold);
     background-color: var(--color-background-page);
+    transition: border-color var(--duration-hover) var(--ease);
+  }
+
+  /* под кнопкой ничего не скрыто: линия не нужна (clubs.js) */
+  .popup__submit.is-settled {
+    border-color: transparent;
   }
 
   .popup__fields {

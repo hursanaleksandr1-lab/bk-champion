@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Школа | Чемпион</title>
+  <link rel="preload" href="../fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-27-11">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-27-8">
+  <link rel="stylesheet" href="../styles/school.css?v=2026-12-27-10">
+  <script src="../scripts/global.js?v=2026-12-26-50" defer></script>
+  <script src="../scripts/school.js?v=2026-12-27-10" defer></script>
+  <script src="../scripts/looking-ball.js?v=2026-12-27-5" defer></script>
+  <script src="../scripts/footer-balls.js?v=2026-12-26-42" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="../" aria-label="Чемпион, на главную">
+      <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+    </a>
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="nav-link text-nav" href="about.html">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="school.html" aria-current="page">Школа</a>
+      </nav>
+      <a class="button button--primary button--compact text-button" href="clubs.html">Забронировать</a>
+    </div>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </header>
+
+  <div class="menu-popup" id="menu" data-menu>
+    <div class="menu">
+      <nav class="menu__nav" aria-label="Мобильное меню">
+        <a class="nav-link text-nav" href="about.html">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="school.html" aria-current="page">Школа</a>
+      </nav>
+      <div class="menu__bottom">
+        <a class="menu__button button button--primary text-button" href="clubs.html">Забронировать стол</a>
+        <div class="menu__contacts">
+          <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+          <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          <!-- Адресов соцсетей пока нет: без ссылок, наведение работает. -->
+          <ul class="menu__social">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="school">
+    <section class="page-hero page-hero--lag">
+      <div class="page-hero__scene" data-hero-scene>
+        <picture>
+          <source media="(max-width: 767px)" srcset="../images/school-hero-sm.webp" width="1080" height="999">
+          <source media="(max-width: 1203px)" srcset="../images/school-hero-md.webp" width="1536" height="800">
+          <img class="page-hero__bg" src="../images/school-hero-lg.webp" width="2560" height="876" alt="" fetchpriority="high">
+        </picture>
+        <h1 class="page-hero__title text-h1">Школа</h1>
+        <p class="page-hero__lead school-lead text-body">Бильярд больше, чем просто игра. Это танец точности и мастерства, где каждый удар приближает к совершенству.</p>
+        <a class="page-hero__button button button--primary text-button" href="tel:+79649053522">Позвонить сейчас</a>
+      </div>
+    </section>
+
+    <section class="training">
+      <div class="section-head">
+        <h2 class="training__title title text-h2">Комплексное обучение <span class="title__end">бильярду<span class="title__dot"></span></span></h2>
+        <p class="training__lead text-body">Наша школа предлагает уникальные возможности для обучения бильярду вне зависимости от вашего текущего уровня подготовки. Мы принимаем учеников всех возрастов, от детей до взрослых, и помогаем развивать игровые навыки вплоть до профессионального уровня. Занятия ведут настоящие эксперты в своей области, включая мастеров спорта и профессиональных игроков, которые готовы делиться своим опытом и знаниями.</p>
+      </div>
+      <ul class="training__list">
+          <li class="school-card">
+            <h3 class="school-card__title text-h4">Профессиональные тренеры</h3>
+            <p class="school-card__text text-body">У нас работают только высококвалифицированные специалисты, мастера спорта и профессиональные игроки, готовые передавать свои знания и опыт.</p>
+            <svg class="school-card__ball" viewBox="0 0 50 50" aria-hidden="true" data-ball="25 25 25" data-ball-reach="200">
+              <circle cx="25" cy="25" r="25"/>
+              <path class="school-card__badge" d="M34.6 25C34.6 30.302 30.302 34.6 25 34.6C19.698 34.6 15.4 30.302 15.4 25C15.4 19.698 19.698 15.4 25 15.4C30.302 15.4 34.6 19.698 34.6 25Z" data-ball-face/>
+              <path d="M25.046 21.581L22.931 21.59L22.931 20.139C23.508 20.136 23.967 20.085 24.31 19.985C24.666 19.885 24.948 19.722 25.156 19.499C25.365 19.262 25.549 18.927 25.708 18.492L27.069 18.488L27.068 31.505L25.045 31.512L25.046 21.581Z" data-ball-face/>
+            </svg>
+          </li>
+          <li class="school-card">
+            <h3 class="school-card__title text-h4">Современное оборудование</h3>
+            <p class="school-card__text text-body">Мы предоставляем всё необходимое, включая качественное оборудование, для эффективного обучения и комфортной игры.</p>
+            <svg class="school-card__ball" viewBox="0 0 50 50" aria-hidden="true" data-ball="25 25 25" data-ball-reach="200">
+              <circle cx="25" cy="25" r="25"/>
+              <path class="school-card__badge" d="M34.6 25C34.6 30.302 30.302 34.6 25 34.6C19.698 34.6 15.4 30.302 15.4 25C15.4 19.698 19.698 15.4 25 15.4C30.302 15.4 34.6 19.698 34.6 25Z" data-ball-face/>
+              <path d="M21.985 30.129C21.985 29.21 22.132 28.425 22.426 27.776C22.721 27.114 23.247 26.385 24.007 25.588C24.755 24.792 25.27 24.112 25.551 23.548C25.846 22.984 25.993 22.396 25.993 21.783C25.993 21.232 25.901 20.852 25.717 20.644C25.545 20.423 25.288 20.313 24.945 20.313C24.246 20.313 23.897 20.735 23.897 21.581L23.897 22.96L21.985 22.96L21.985 21.71C21.985 20.668 22.243 19.872 22.757 19.32C23.272 18.756 24.02 18.474 25 18.474C25.98 18.474 26.728 18.756 27.243 19.32C27.757 19.872 28.015 20.668 28.015 21.71C28.015 22.494 27.825 23.26 27.445 24.008C27.077 24.755 26.434 25.613 25.515 26.581C24.914 27.218 24.51 27.739 24.301 28.144C24.093 28.536 23.989 28.959 23.989 29.412L23.989 29.688L27.831 29.688L27.831 31.526L21.985 31.526L21.985 30.129Z" data-ball-face/>
+            </svg>
+          </li>
+          <li class="school-card">
+            <h3 class="school-card__title text-h4">Индивидуальный подход</h3>
+            <p class="school-card__text text-body">Мы предлагаем персонализированные программы обучения, адаптированные под уровень и цели каждого ученика.</p>
+            <svg class="school-card__ball" viewBox="0 0 50 50" aria-hidden="true" data-ball="25 25 25" data-ball-reach="200">
+              <circle cx="25" cy="25" r="25"/>
+              <path class="school-card__badge" d="M34.6 25C34.6 30.302 30.302 34.6 25 34.6C19.698 34.6 15.4 30.302 15.4 25C15.4 19.698 19.698 15.4 25 15.4C30.302 15.4 34.6 19.698 34.6 25Z" data-ball-face/>
+              <path d="M24.999 31.618C24.006 31.617 23.253 31.342 22.738 30.79C22.236 30.239 21.985 29.448 21.985 28.419L21.985 27.371L23.897 27.371L23.897 28.512C23.897 29.357 24.246 29.78 24.944 29.78C25.287 29.779 25.544 29.676 25.716 29.467C25.9 29.247 25.992 28.867 25.993 28.328L25.992 27.28C25.993 26.691 25.888 26.275 25.68 26.029C25.472 25.772 25.135 25.644 24.67 25.644L23.99 25.644L23.989 23.805L24.725 23.806C25.129 23.805 25.43 23.701 25.626 23.493C25.833 23.285 25.938 22.936 25.938 22.446L25.938 21.508C25.939 21.067 25.847 20.742 25.663 20.534C25.479 20.325 25.234 20.221 24.928 20.221C24.278 20.221 23.953 20.619 23.953 21.416L23.953 22.261L22.041 22.261L22.041 21.581C22.041 20.552 22.293 19.761 22.795 19.21C23.31 18.658 24.046 18.382 25.002 18.382C25.969 18.383 26.705 18.659 27.207 19.21C27.71 19.749 27.961 20.534 27.961 21.563L27.96 22.023C27.96 22.721 27.844 23.285 27.611 23.714C27.378 24.131 27.017 24.431 26.526 24.615L26.526 24.652C27.054 24.848 27.433 25.166 27.665 25.607C27.899 26.048 28.015 26.612 28.015 27.299L28.015 28.438C28.014 29.468 27.757 30.258 27.242 30.81C26.74 31.349 25.992 31.618 24.999 31.618Z" data-ball-face/>
+            </svg>
+          </li>
+          <li class="school-card">
+            <h3 class="school-card__title text-h4">Удобное расписание</h3>
+            <p class="school-card__text text-body">Вы можете выбрать удобное время для занятий, что позволяет легко совмещать тренировки с другими делами.</p>
+            <svg class="school-card__ball" viewBox="0 0 50 50" aria-hidden="true" data-ball="25 25 25" data-ball-reach="200">
+              <circle cx="25" cy="25" r="25"/>
+              <path class="school-card__badge" d="M34.6 25C34.6 30.302 30.302 34.6 25 34.6C19.698 34.6 15.4 30.302 15.4 25C15.4 19.698 19.698 15.4 25 15.4C30.302 15.4 34.6 19.698 34.6 25Z" data-ball-face/>
+              <path d="M25.446 29.132L21.552 29.136L21.553 27.282L25.261 18.514L27.48 18.518L27.482 27.281L28.448 27.279L28.447 29.133L27.481 29.134L27.488 31.481L25.446 31.486L25.446 29.132ZM25.447 27.278L25.443 22.223L25.41 22.219L23.404 27.283L25.447 27.278Z" data-ball-face/>
+            </svg>
+          </li>
+      </ul>
+    </section>
+
+    <section class="lessons">
+      <div class="lessons__plate">
+        <picture class="lessons__media">
+          <source media="(min-width: 768px) and (max-width: 1203px)" srcset="../images/lesson-md.webp" width="1092" height="717">
+          <img class="lessons__photo" src="../images/lesson-lg.webp" width="1594" height="908" alt="" loading="lazy">
+        </picture>
+        <div class="lessons__content">
+          <h2 class="lessons__title title text-h2">Индивидуальные <span class="title__end">занятия<span class="title__dot"></span></span></h2>
+          <p class="lessons__lead text-body">Индивидуальные занятия подходят для новичков, которые хотят научиться играть в бильярд с нуля, для любителей, стремящихся улучшить технику и стабильность игры, а также для опытных игроков, желающих отрабатывать сложные элементы, повышать точность и уверенность за столом.</p>
+          <p class="lessons__price text-h3">5000&nbsp;₽&nbsp;/ 2&nbsp;часа</p>
+          <a class="lessons__button button button--primary text-button" href="tel:+79649053522">Позвонить сейчас</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="people">
+      <div class="section-head">
+        <h2 class="title text-h2">Наши <span class="title__end">тренеры<span class="title__dot"></span></span></h2>
+      </div>
+      <!-- По нажатию вместо фото показываются достижения. -->
+      <ul class="people__list">
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame">
+                  <img class="person-card__photo" src="../images/trainer-ashot.webp" width="1106" height="864" alt="" loading="lazy">
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Ашот Абрамов</h3>
+                    <p class="person-card__description text-body">Заслуженный тренер России, отец чемпиона мира Иосифа Абрамова</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Ашот Абрамов</p>
+                <p class="person-card__description text-body">Заслуженный тренер России, отец чемпиона мира Иосифа Абрамова</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">Заслуженный тренер России (ЗТР)</li>
+                    <li class="person-card__item">Кандидат в мастера спорта (КМС) по бильярдному спорту</li>
+                    <li class="person-card__item">Победитель множества национальных турниров</li>
+                    <li class="person-card__item">Основатель сети бильярдных клубов «Чемпион»</li>
+                </ul>
+                  <p class="person-card__note text-body">Его достижения и вклад в развитие бильярда сделали нашу школу одной из лучших в стране.</p>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Ашот Абрамов" data-person-toggle></button>
+          </li>
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame">
+                  <img class="person-card__photo" src="../images/trainer-iosif.webp" width="1106" height="864" alt="" loading="lazy">
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Иосиф Абрамов</h3>
+                    <p class="person-card__description text-body">Заслуженный мастер спорта международного класса (ЗМСМК)</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Иосиф Абрамов</p>
+                <p class="person-card__description text-body">Заслуженный мастер спорта международного класса (ЗМСМК)</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">6-кратный чемпион мира</li>
+                    <li class="person-card__item">6-кратный чемпион России среди юношей</li>
+                    <li class="person-card__item">Многократный обладатель кубка мира</li>
+                    <li class="person-card__item">Двукратный обладатель кубка Кремля</li>
+                    <li class="person-card__item">Чемпион мира в парном зачёте</li>
+                    <li class="person-card__item">Обладатель и призёр многочисленных коммерческих и официальных турниров</li>
+                </ul>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Иосиф Абрамов" data-person-toggle></button>
+          </li>
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame">
+                  <img class="person-card__photo" src="../images/trainer-konstantin.webp" width="1106" height="864" alt="" loading="lazy">
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Константин Абрамов</h3>
+                    <p class="person-card__description text-body">Многократный призёр и чемпион Краснодарского края</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Константин Абрамов</p>
+                <p class="person-card__description text-body">Многократный призёр и чемпион Краснодарского края</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">Двукратный чемпион края</li>
+                    <li class="person-card__item person-card__item--plain">Победитель и призёр многих коммерческих турниров, в числе которых:</li>
+                    <li class="person-card__item">Турнир города Кропоткин с призовым фондом 1&nbsp;000&nbsp;000&nbsp;₽</li>
+                    <li class="person-card__item">Двукратный обладатель Кубка БК «Чемпион»</li>
+                    <li class="person-card__item">Входил в восьмёрку сильнейших на Турнире имени Г.&nbsp;И.&nbsp;Анфимиади</li>
+                    <li class="person-card__item">Входил в восьмёрку на турнире в Южном федеральном округе</li>
+                </ul>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Константин Абрамов" data-person-toggle></button>
+          </li>
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame">
+                  <img class="person-card__photo" src="../images/trainer-sergey.webp" width="1106" height="864" alt="" loading="lazy">
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Сергей Арутюнян</h3>
+                    <p class="person-card__description text-body">Мастер спорта (МС) по бильярду, многократный чемпион России</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Сергей Арутюнян</p>
+                <p class="person-card__description text-body">Мастер спорта (МС) по бильярду, многократный чемпион России</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">Чемпион командного кубка России 2010 года в составе команды с Евгением Назаренко и Юрием Фёдоровым</li>
+                    <li class="person-card__item">Один из победителей командного кубка России по троеборью в 2013 году</li>
+                    <li class="person-card__item">Вошёл в топ-32 из 350 лучших игроков на турнире «St.-Petersburg Open» в 2013 году</li>
+                    <li class="person-card__item">В 2018 году занял место в восьмёрке лучших на турнире Саввиди в Ростове-на-Дону</li>
+                </ul>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Сергей Арутюнян" data-person-toggle></button>
+          </li>
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame">
+                  <img class="person-card__photo" src="../images/trainer-vladimir.webp" width="1106" height="864" alt="" loading="lazy">
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Владимир Скворцов</h3>
+                    <p class="person-card__description text-body">Кандидат в мастера спорта (КМС) по бильярду и опытный тренер</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Владимир Скворцов</p>
+                <p class="person-card__description text-body">Кандидат в мастера спорта (КМС) по бильярду и опытный тренер</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">Многократный победитель и призёр чемпионатов Луганской области</li>
+                    <li class="person-card__item">Многократный победитель коммерческих турниров Ростовской области и Краснодарского края</li>
+                </ul>
+                  <p class="person-card__note text-body">Более 24 лет тренерского опыта, воспитал несколько профессиональных игроков уровня МС и КМС</p>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Владимир Скворцов" data-person-toggle></button>
+          </li>
+      </ul>
+    </section>
+
+    <section class="people">
+      <div class="section-head">
+        <h2 class="title text-h2">Выдающиеся <span class="title__end">ученики<span class="title__dot"></span></span></h2>
+      </div>
+      <ul class="people__list">
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame person-card__frame--wide">
+                  <picture>
+                    <source media="(max-width: 1203px)" srcset="../images/student-iosif-sm.webp" width="810" height="632">
+                    <img class="person-card__photo" src="../images/student-iosif-lg.webp" width="1106" height="704" alt="" loading="lazy">
+                  </picture>
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Иосиф Абрамов</h3>
+                    <p class="person-card__description text-body">Один из самых известных учеников нашей школы «Чемпион»</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Иосиф Абрамов</p>
+                <p class="person-card__description text-body">Один из самых известных учеников нашей школы «Чемпион»</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">6-кратный чемпион мира</li>
+                    <li class="person-card__item">6-кратный чемпион России среди юношей</li>
+                    <li class="person-card__item">Многократный обладатель кубка мира</li>
+                    <li class="person-card__item">Двукратный обладатель кубка Кремля</li>
+                    <li class="person-card__item">Чемпион мира в парном зачёте</li>
+                    <li class="person-card__item">Обладатель и призёр многочисленных коммерческих и официальных турниров</li>
+                </ul>
+                  <p class="person-card__note text-body">Его достижения служат ярким примером возможностей, которые открывает наша школа.</p>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Иосиф Абрамов" data-person-toggle></button>
+          </li>
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame person-card__frame--wide">
+                  <picture>
+                    <source media="(max-width: 1203px)" srcset="../images/student-mark-sm.webp" width="810" height="632">
+                    <img class="person-card__photo" src="../images/student-mark-lg.webp" width="1106" height="704" alt="" loading="lazy">
+                  </picture>
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Марк Абрамов</h3>
+                    <p class="person-card__description text-body">Победитель межрегиональных, всероссийских и международных соревнований.</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Марк Абрамов</p>
+                <p class="person-card__description text-body">Победитель межрегиональных, всероссийских и международных соревнований.</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">Чемпион Ростовской области</li>
+                    <li class="person-card__item">Победитель первенств Южного федерального округа</li>
+                    <li class="person-card__item">Участник чемпионатов и первенств России по пирамиде</li>
+                    <li class="person-card__item">Победитель чемпионатов и первенств России по пирамиде</li>
+                </ul>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Марк Абрамов" data-person-toggle></button>
+          </li>
+          <li class="person-card" data-person>
+            <div class="person-card__body">
+              <div class="person-card__side person-card__side--front">
+                <div class="person-card__frame person-card__frame--wide">
+                  <picture>
+                    <source media="(max-width: 1203px)" srcset="../images/student-mihail-sm.webp" width="810" height="632">
+                    <img class="person-card__photo" src="../images/student-mihail-lg.webp" width="1106" height="704" alt="" loading="lazy">
+                  </picture>
+                </div>
+                <div class="person-card__info">
+                  <div class="person-card__caption">
+                    <h3 class="text-h3">Михаил Спилатов</h3>
+                    <p class="person-card__description text-body">Победитель и призёр региональных, межрегиональных и всероссийских соревнований.</p>
+                  </div>
+                  <svg class="person-card__arrow" aria-hidden="true"><use href="../images/icons.svg#arrow"/></svg>
+                </div>
+              </div>
+              <div class="person-card__side person-card__side--back">
+                <p class="text-h3">Михаил Спилатов</p>
+                <p class="person-card__description text-body">Победитель и призёр региональных, межрегиональных и всероссийских соревнований.</p>
+                <ul class="person-card__achievements text-body">
+                    <li class="person-card__item">Чемпион Ростовской области</li>
+                    <li class="person-card__item">Победитель первенств Южного федерального округа и Республики Крым</li>
+                    <li class="person-card__item">Участник чемпионатов и первенств России по пирамиде</li>
+                    <li class="person-card__item">Регулярно выступает на крупных рейтинговых турнирах с призовыми фондами до 1&nbsp;000&nbsp;000&nbsp;₽</li>
+                </ul>
+              </div>
+            </div>
+            <button class="person-card__toggle" type="button" aria-pressed="false" aria-label="Достижения: Михаил Спилатов" data-person-toggle></button>
+          </li>
+      </ul>
+    </section>
+
+    <section class="join">
+      <div class="join__cues join__cues--start" aria-hidden="true">
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+      </div>
+      <h2 class="join__title title text-h2">Присоединяйтесь к нашей школе бильярда и начните свой путь от новичка до <span class="title__end">чемпиона<span class="title__dot"></span></span></h2>
+      <p class="join__lead text-body">Мы поможем вам достичь новых высот в игре. Ждём вас!</p>
+      <a class="join__button button button--primary text-button" href="tel:+79649053522">Позвонить сейчас</a>
+      <div class="join__cues join__cues--end" aria-hidden="true">
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#diamonds"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#bands"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#chevron"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#grey"/></svg>
+        <svg class="join__cue"><use href="../images/cues.svg#arrow"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a class="footer__logo" href="../" aria-label="Чемпион, на главную">
+          <picture>
+            <source media="(min-width: 1204px)" srcset="../images/logo-large.svg">
+            <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+          </picture>
+        </a>
+        <p class="footer__slogan text-slogan">Там, где точность становится привычкой.</p>
+        <a class="footer__button button-main text-button" href="clubs.html">
+          <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+      <div class="footer__columns">
+        <nav class="footer__nav" aria-label="Меню в подвале">
+          <a class="footer-link text-footer" href="about.html">О нас</a>
+          <a class="footer-link text-footer" href="tournaments.html">Турниры</a>
+          <a class="footer-link text-footer" href="clubs.html">Клубы</a>
+          <a class="footer-link text-footer" href="school.html">Школа</a>
+        </nav>
+        <div class="footer__contacts">
+          <div class="footer__contact-list">
+            <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+            <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          </div>
+          <ul class="footer__socials">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+        <!-- Документы не нажимаются, наведение работает (журнал, 26.12.2026). -->
+        <div class="footer__docs">
+          <span class="footer-link footer-link--muted text-footer">Политика конфиденциальности</span>
+          <span class="footer-link footer-link--muted text-footer">Пользовательское соглашение</span>
+          <span class="footer-link footer-link--muted text-footer">Информация об организации</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__balls" data-balls aria-hidden="true"></div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Наверх" data-to-top>
+    <svg class="to-top__arrow" aria-hidden="true"><use href="../images/icons.svg#button-arrow"/></svg>
+  </button>
+</body>
+</html>

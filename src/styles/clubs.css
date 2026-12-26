@@ -628,19 +628,81 @@
   padding-inline: var(--page-inset);
 }
 
-.map__link {
-  display: block;
+/* Картинка лежит в своём размере, её положение и положение метки задаёт map.js.
+   Без скрипта клуб и метка посередине. */
+.map__view {
+  position: relative;
+  isolation: isolate;
+  height: round(58.2rem, 1px);
   margin-top: var(--space-title);
+  background-color: var(--color-background-dark);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.map__view.is-dragging {
+  cursor: grabbing;
+}
+
+.map__view:focus-visible {
+  outline: 2px solid var(--color-line-gold);
+  outline-offset: -2px;
 }
 
 .map__image {
-  width: 100%;
-  height: round(58.2rem, 1px);
-  object-fit: cover;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.map__marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--size-button) * 0.8);
+  height: var(--size-button);
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.map__view.is-ready .map__image,
+.map__view.is-ready .map__marker {
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.map__marker-pin {
+  fill: var(--color-accent-gold);
+  stroke: var(--color-background-page);
+  stroke-width: 2;
+}
+
+.map__marker-dot {
+  fill: var(--color-background-page);
+}
+
+.map__credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 0.8rem;
+  background-color: var(--color-overlay-dark-70);
+  color: var(--color-text-light-50);
+  cursor: auto;
 }
 
 @media (max-width: 1203px) {
-  .map__image {
+  .map__view {
     height: 40.8rem;
   }
 }
@@ -650,7 +712,7 @@
     padding-left: 0;
   }
 
-  .map__image {
+  .map__view {
     height: 29.8rem;
   }
 }

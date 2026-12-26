@@ -105,6 +105,13 @@
       node.setAttribute('class', 'ball');
       node.append(use);
       node.addEventListener('pointerdown', (event) => grab(event, ball));
+      // На айфоне touch-action у рисунка не срабатывает, и вместе с шаром ехала
+      // страница: пока палец на шаре, прокрутку отменяем сами.
+      ['touchstart', 'touchmove'].forEach((type) => {
+        node.addEventListener(type, (event) => {
+          if (event.cancelable) event.preventDefault();
+        }, { passive: false });
+      });
       ball.node = node;
       // Обрезанный краем шар не выталкивается рывком: его граница
       // подтягивается к краю экрана по мере того, как он заходит внутрь.

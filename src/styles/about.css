@@ -212,7 +212,6 @@
 .directions__list {
   position: relative;
   display: flex;
-  justify-content: safe center;
   margin-top: var(--space-title);
   padding-inline: var(--page-inset);
   overflow-x: auto;
@@ -239,6 +238,16 @@
 
 .direction-card + .direction-card {
   margin-left: calc(var(--card-gap) - 0.4091 * var(--card-width));
+}
+
+/* Ряд, который помещается, стоит по центру. Именно полями: с justify-content
+   Safari на айфоне открывает ленту с середины. */
+.direction-card:first-child {
+  margin-left: auto;
+}
+
+.direction-card:last-child {
+  margin-right: auto;
 }
 
 .direction-card__shape {

@@ -1,0 +1,242 @@
+/* Страница 404: цифры с шаром вместо нуля и орбиты вокруг него. */
+
+/* Подвала на странице нет, отступ перед ним не нужен. */
+main {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.error {
+  --error-above: 319;
+  --error-below: 195;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding-inline: var(--page-inset);
+  overflow: hidden;
+}
+
+/* Свободная высота делится сверху и снизу в той же доле, что в макете. */
+.error::before,
+.error::after {
+  content: "";
+  flex: var(--error-above) 0 0;
+  min-height: round(9rem, 1px);
+}
+
+.error::after {
+  flex-grow: var(--error-below);
+  min-height: var(--space-page);
+}
+
+.error__code {
+  --ball: round(27.8rem, 1px);
+  --ball-shift: round(1.2rem, 1px);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: round(4.5rem, 1px);
+  width: max-content;
+  color: var(--color-text-light);
+}
+
+/* Ширина знака из макета: по ней шар стоит ровно посередине. */
+.error__digit {
+  flex-shrink: 0;
+  width: round(23.4rem, 1px);
+}
+
+.error__ball {
+  width: var(--ball);
+  height: var(--ball);
+  margin-block: calc(var(--ball-shift) * 2) 0;
+}
+
+.error__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: round(1.5rem, 1px);
+  width: 100%;
+  margin-top: round(7.5rem, 1px);
+}
+
+/* Чёрная подложка прерывает линии орбит под заголовком. */
+.error__title {
+  padding: round(1.1rem, 1px) round(0.5rem, 1px) round(0.7rem, 1px);
+  background-color: var(--color-background-page);
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.error__button {
+  width: round(59rem, 1px);
+}
+
+/* ---------- Orbits ----------
+   Линии стоят, движутся только точки: круглой линии вращение не видно,
+   а крупные слои на телефоне заняли бы лишнюю память. */
+
+.orbits {
+  --orbits-size: 189.6rem;
+  --orbits-line: 2px;
+
+  position: absolute;
+  z-index: -1;
+  top: calc(50% + var(--ball-shift));
+  left: 50%;
+}
+
+.orbit {
+  --size: calc(var(--orbits-size) * var(--diameter) / 1896);
+
+  position: absolute;
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border: var(--orbits-line) solid var(--color-line-gold);
+  border-radius: 50%;
+}
+
+.orbit__dot {
+  --dot-size: calc(var(--orbits-size) * var(--dot) / 1896);
+  --radius: calc((var(--size) - var(--orbits-line)) / 2);
+
+  position: absolute;
+  top: calc(50% - var(--dot-size) / 2);
+  left: calc(50% - var(--dot-size) / 2);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background-color: var(--color-accent-gold);
+  transform: rotate(var(--angle)) translateX(var(--radius));
+  animation: orbit-turn var(--turn) linear infinite;
+}
+
+/* Соседние орбиты идут навстречу друг другу. */
+.orbit:nth-child(even) .orbit__dot {
+  animation-direction: reverse;
+}
+
+/* Полный оборот: внешняя орбита самая медленная. */
+.orbit:nth-child(1) { --turn: 240s; }
+.orbit:nth-child(2) { --turn: 220s; }
+.orbit:nth-child(3) { --turn: 200s; }
+.orbit:nth-child(4) { --turn: 180s; }
+.orbit:nth-child(5) { --turn: 160s; }
+.orbit:nth-child(6) { --turn: 140s; }
+.orbit:nth-child(7) { --turn: 120s; }
+.orbit:nth-child(8) { --turn: 100s; }
+
+@keyframes orbit-turn {
+  from {
+    transform: rotate(var(--angle)) translateX(var(--radius));
+  }
+
+  to {
+    transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--radius));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit__dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 1203px) {
+  .error {
+    --error-above: 372;
+    --error-below: 299;
+  }
+
+  .error__code {
+    --ball: 15.9rem;
+    --ball-shift: 0.9rem;
+
+    gap: 2.15rem;
+  }
+
+  .error__digit {
+    width: 12.6rem;
+  }
+
+  .error__text {
+    gap: 2rem;
+    margin-top: 5.2rem;
+  }
+
+  .error__title {
+    padding: 0.9rem 0.2rem 0.5rem;
+  }
+
+  .error__button {
+    width: 41.8rem;
+  }
+
+  .orbits {
+    --orbits-size: 120.3rem;
+    --orbits-line: 1px;
+  }
+
+  .orbit:nth-child(7) {
+    --diameter: 592 !important;
+  }
+
+  .orbit__dot {
+    --angle: var(--angle-sm) !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .error {
+    --error-above: 299;
+    --error-below: 221;
+  }
+
+  .error__code {
+    --ball: 9.3rem;
+    --ball-shift: 1.15rem;
+
+    gap: 2.1rem;
+  }
+
+  .error__digit {
+    width: 10.1rem;
+  }
+
+  .error__text {
+    margin-top: 5.1rem;
+  }
+
+  .error__button {
+    width: 100%;
+    max-width: 41.8rem;
+  }
+
+  .orbits {
+    --orbits-size: 92.5rem;
+  }
+}
+
+/* Уже 360 цифры, шар и промежутки уменьшаются вместе, поля остаются 15. */
+@media (max-width: 359px) {
+  .error__code {
+    --scale: calc((100vw - 3rem) / 33.7);
+    --ball: calc(var(--scale) * 9.3);
+    --ball-shift: calc(var(--scale) * 1.15);
+
+    gap: calc(var(--scale) * 2.1);
+  }
+
+  .error__digit {
+    width: calc(var(--scale) * 10.1);
+    font-size: calc(var(--scale) * 20);
+  }
+}

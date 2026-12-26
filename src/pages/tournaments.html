@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Турниры | Чемпион</title>
+  <link rel="preload" href="../fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-27-11">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-27-8">
+  <link rel="stylesheet" href="../styles/tournaments.css?v=2026-12-26-44">
+  <script src="../scripts/global.js?v=2026-12-26-50" defer></script>
+  <script src="../scripts/faq.js?v=2026-12-26-42" defer></script>
+  <script src="../scripts/tournaments.js?v=2026-12-26-42" defer></script>
+  <script src="../scripts/footer-balls.js?v=2026-12-26-42" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="../" aria-label="Чемпион, на главную">
+      <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+    </a>
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="nav-link text-nav" href="about.html">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html" aria-current="page">Турниры</a>
+        <a class="nav-link text-nav" href="school.html">Школа</a>
+      </nav>
+      <a class="button button--primary button--compact text-button" href="clubs.html">Забронировать</a>
+    </div>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </header>
+
+  <div class="menu-popup" id="menu" data-menu>
+    <div class="menu">
+      <nav class="menu__nav" aria-label="Мобильное меню">
+        <a class="nav-link text-nav" href="about.html">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html" aria-current="page">Турниры</a>
+        <a class="nav-link text-nav" href="school.html">Школа</a>
+      </nav>
+      <div class="menu__bottom">
+        <a class="menu__button button button--primary text-button" href="clubs.html">Забронировать стол</a>
+        <div class="menu__contacts">
+          <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+          <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          <!-- Адресов соцсетей пока нет: без ссылок, наведение работает. -->
+          <ul class="menu__social">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero page-hero--lag">
+      <div class="page-hero__scene" data-hero-scene>
+        <picture>
+          <source media="(max-width: 767px)" srcset="../images/tournaments-hero-sm.webp" width="1080" height="999">
+          <source media="(max-width: 1203px)" srcset="../images/tournaments-hero-md.webp" width="1536" height="800">
+          <img class="page-hero__bg" src="../images/tournaments-hero-lg.webp" width="2560" height="876" alt="" fetchpriority="high">
+        </picture>
+        <h1 class="page-hero__title text-h1">Турниры</h1>
+        <div class="page-hero__lead hero-lead">
+          <p class="text-body">Регулярные турниры по различным дисциплинам бильярда. Привлекательные призы и незабываемые эмоции.</p>
+          <p class="hero-lead__invite text-body">Примите участие и покажите свой талант!</p>
+        </div>
+        <a class="page-hero__button button-main text-button" href="#register">
+          <span class="button-main__body"><span class="button-main__label">Зарегистрироваться</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section class="announce">
+      <div class="section-head">
+        <h2 class="announce__title title text-h2">Анонсы предстоящих <span class="title__end">турниров<span class="title__dot"></span></span></h2>
+      </div>
+      <!-- Афиша: готовая картинка в рамке 593×789. Новая добавляется такой же строкой. -->
+      <ul class="announce__list">
+          <li class="announce__item"><img class="tournament-poster" src="../images/poster-1.webp" width="1186" height="1578" alt="Турнир «Московская пирамида»: Краснодар, Московская, 122, 28 и 29 марта. Призовой фонд 150&nbsp;000&nbsp;₽, входной взнос 3000&nbsp;₽, для участников 60+ 1500&nbsp;₽. Формат до 3 побед, с гандикапом, одна группа." loading="lazy"></li>
+          <li class="announce__item"><img class="tournament-poster" src="../images/poster-2.webp" width="1186" height="1578" alt="Турнир «Весенний колхоз»: Краснодар, Московская, 122, 31 марта. Призовой фонд 60&nbsp;000&nbsp;₽, входной взнос 2500&nbsp;₽, дополнительный взнос 500&nbsp;₽. Формат 5 этапов по 50 минут, с форой, без цветных шаров." loading="lazy"></li>
+          <li class="announce__item"><img class="tournament-poster" src="../images/poster-3.webp" width="1186" height="1578" alt="Турнир «Свободная пирамида»: Аксай, Гулаева, 81, 11 и 12 апреля. Призовой фонд 100&nbsp;000&nbsp;₽, входной взнос 2000&nbsp;₽, для участников 60+ 1000&nbsp;₽. Формат до 5 побед, без гандикапа, две группы." loading="lazy"></li>
+      </ul>
+      <!-- адреса записи на сайте пока нет: кнопка без ссылки -->
+      <a class="announce__button button button--primary text-button">Зарегистрироваться на сайте</a>
+    </section>
+
+    <section class="rules">
+      <h2 class="title text-h2">О <span class="title__end">турнирах<span class="title__dot"></span></span></h2>
+      <div class="rules__tabs" role="tablist" aria-label="Турнир" data-tabs>
+        <button class="filter-tab text-button" type="button" role="tab" id="pyramid-tab" aria-controls="pyramid" aria-selected="false" tabindex="-1">Московская пирамида</button>
+        <button class="filter-tab text-button" type="button" role="tab" id="kolkhoz-tab" aria-controls="kolkhoz" aria-selected="true">Колхоз</button>
+      </div>
+          <div class="rules__panel" id="pyramid" role="tabpanel" aria-labelledby="pyramid-tab" hidden>
+            <ul class="faq__list">
+              <li class="faq-item is-open" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="pyramid-question-1" aria-expanded="true" aria-controls="pyramid-answer-1" data-faq-question>
+                    <span class="faq-item__title text-title">Расписание</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="pyramid-answer-1" role="region" aria-labelledby="pyramid-question-1">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Проводится каждые выходные, в субботу или воскресенье</p>
+                        <p>Начало регистрации в 11:00</p>
+                        <p>Начало турнира в 12:00</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="pyramid-question-2" aria-expanded="false" aria-controls="pyramid-answer-2" data-faq-question>
+                    <span class="faq-item__title text-title">Формат турнира</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="pyramid-answer-2" role="region" aria-labelledby="pyramid-question-2">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Формат встреч: до двух побед</p>
+                        <p>Иногда игры проводятся в формате до трёх побед</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="pyramid-question-3" aria-expanded="false" aria-controls="pyramid-answer-3" data-faq-question>
+                    <span class="faq-item__title text-title">Вступительный взнос</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="pyramid-answer-3" role="region" aria-labelledby="pyramid-question-3">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Стоимость участия от 1&nbsp;500 до 2&nbsp;000&nbsp;рублей</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="pyramid-question-4" aria-expanded="false" aria-controls="pyramid-answer-4" data-faq-question>
+                    <span class="faq-item__title text-title">Условия участия</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="pyramid-answer-4" role="region" aria-labelledby="pyramid-question-4">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>К участию допускаются все игроки, не имеющие званий:</p>
+                        <p>МС</p>
+                        <p>КМС</p>
+                        <p>МСМК</p>
+                        <p>Заслуженный мастер спорта</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="rules__panel" id="kolkhoz" role="tabpanel" aria-labelledby="kolkhoz-tab">
+            <ul class="faq__list">
+              <li class="faq-item is-open" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-1" aria-expanded="true" aria-controls="kolkhoz-answer-1" data-faq-question>
+                    <span class="faq-item__title text-title">Общая информация</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-1" role="region" aria-labelledby="kolkhoz-question-1">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Проводится каждый вторник в клубе на Московской</p>
+                        <p>Турнир «Колхоз» с форой и без цветных шаров</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-2" aria-expanded="false" aria-controls="kolkhoz-answer-2" data-faq-question>
+                    <span class="faq-item__title text-title">Условия участия</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-2" role="region" aria-labelledby="kolkhoz-question-2">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>К участию допускаются все желающие, кроме КМС, МС, МСМК и заслуженных мастеров спорта</p>
+                        <p>Максимальное количество участников: 24&nbsp;человека</p>
+                        <p>На каждом этапе за одним столом играют 4&nbsp;участника</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-3" aria-expanded="false" aria-controls="kolkhoz-answer-3" data-faq-question>
+                    <span class="faq-item__title text-title">Фора</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-3" role="region" aria-labelledby="kolkhoz-question-3">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Фора определяется на месте в присутствии всех участников</p>
+                        <p>Минимальная фора: 1&nbsp;шар</p>
+                        <p>Максимальная фора: 2&nbsp;шара</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-4" aria-expanded="false" aria-controls="kolkhoz-answer-4" data-faq-question>
+                    <span class="faq-item__title text-title">Участие</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-4" role="region" aria-labelledby="kolkhoz-question-4">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Вступительный взнос: 2500&nbsp;рублей за 10&nbsp;фишек</p>
+                        <p>Стоимость одной фишки на весь турнир: 200&nbsp;рублей</p>
+                        <p>Дополнительный взнос: 500&nbsp;рублей за игровое время и организационные расходы</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-5" aria-expanded="false" aria-controls="kolkhoz-answer-5" data-faq-question>
+                    <span class="faq-item__title text-title">Докупка фишек</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-5" role="region" aria-labelledby="kolkhoz-question-5">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Разрешена докупка фишек</p>
+                        <p>Минимальная докупка: 10&nbsp;фишек</p>
+                        <p>Стоимость докупки: 2000&nbsp;рублей</p>
+                        <p>Стоимость одной фишки при докупке: 200&nbsp;рублей</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-6" aria-expanded="false" aria-controls="kolkhoz-answer-6" data-faq-question>
+                    <span class="faq-item__title text-title">Формат турнира</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-6" role="region" aria-labelledby="kolkhoz-question-6">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Турнир состоит из 5&nbsp;этапов</p>
+                        <p>Каждый этап проводится после жеребьёвки</p>
+                        <p>Продолжительность каждого этапа: 50&nbsp;минут игрового времени + 10&nbsp;минут перерыв</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-7" aria-expanded="false" aria-controls="kolkhoz-answer-7" data-faq-question>
+                    <span class="faq-item__title text-title">Стоимость фишек по этапам</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-7" role="region" aria-labelledby="kolkhoz-question-7">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>1&nbsp;этап: 200&nbsp;рублей за фишку</p>
+                        <p>2&nbsp;этап: 300&nbsp;рублей за фишку</p>
+                        <p>3&nbsp;этап: 400&nbsp;рублей за фишку</p>
+                        <p>4&nbsp;этап: 500&nbsp;рублей за фишку</p>
+                        <p>5&nbsp;этап: 600&nbsp;рублей за фишку</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="faq-item" data-faq>
+                <h3 class="faq-item__heading">
+                  <button class="faq-item__question" type="button" id="kolkhoz-question-8" aria-expanded="false" aria-controls="kolkhoz-answer-8" data-faq-question>
+                    <span class="faq-item__title text-title">Расписание</span>
+                    <svg class="faq-trigger" viewBox="0 0 30 30" aria-hidden="true"><circle class="faq-trigger__circle" cx="15" cy="15" r="15"/><path class="faq-trigger__sign" d="M7.04 15H22.96"/><path class="faq-trigger__sign faq-trigger__sign--vertical" d="M15 7.04V22.96"/></svg>
+                  </button>
+                </h3>
+                <div class="faq-item__reveal" id="kolkhoz-answer-8" role="region" aria-labelledby="kolkhoz-question-8">
+                  <div class="faq-item__clip">
+                    <div class="faq-item__answer">
+                      <div class="text-body">
+                        <p>Начало регистрации и жеребьёвки: 12:00</p>
+                        <p>Начало турнира: 13:00</p>
+                        <p>Окончание турнира: 18:00</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+    </section>
+
+    <section class="stream">
+      <div class="stream__plate">
+        <picture class="stream__media">
+          <source media="(max-width: 767px)" srcset="../images/stream-sm.webp" width="990" height="552">
+          <img class="stream__photo" src="../images/stream-lg.webp" width="1660" height="1012" alt="" loading="lazy">
+        </picture>
+        <div class="stream__content">
+          <h2 class="title text-h2">Следите за <span class="title__end">трансляциями<span class="title__dot"></span></span></h2>
+          <div class="stream__text">
+            <p class="text-body">На нашем YouTube-канале БК Champion вы можете смотреть прямые трансляции международных турниров по бильярду.</p>
+            <p class="text-body">Присоединяйтесь к нашим турнирам и наслаждайтесь игрой!</p>
+            <p class="text-body">Спасибо за внимание!</p>
+          </div>
+          <!-- адреса канала пока нет: кнопка без ссылки -->
+          <a class="stream__button button-main text-button">
+          <span class="button-main__body"><span class="button-main__label">Перейти в канал</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="register" id="register">
+      <h2 class="register__title text-h2">Участвуйте и проявите свой <span class="title__end">талант<span class="register__mark">!</span></span></h2>
+      <p class="register__lead text-body">Чтобы зарегистрироваться на турнир, позвоните нам или запишитесь самостоятельно через сайт.</p>
+      <div class="register__buttons">
+        <!-- адреса записи на сайте пока нет: кнопка без ссылки -->
+        <a class="button button--primary text-button">Зарегистрироваться на сайте</a>
+        <a class="button button--secondary text-button" href="tel:+79649053522">Позвонить сейчас</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a class="footer__logo" href="../" aria-label="Чемпион, на главную">
+          <picture>
+            <source media="(min-width: 1204px)" srcset="../images/logo-large.svg">
+            <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+          </picture>
+        </a>
+        <p class="footer__slogan text-slogan">Там, где точность становится привычкой.</p>
+        <a class="footer__button button-main text-button" href="clubs.html">
+          <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+      <div class="footer__columns">
+        <nav class="footer__nav" aria-label="Меню в подвале">
+          <a class="footer-link text-footer" href="about.html">О нас</a>
+          <a class="footer-link text-footer" href="tournaments.html">Турниры</a>
+          <a class="footer-link text-footer" href="clubs.html">Клубы</a>
+          <a class="footer-link text-footer" href="school.html">Школа</a>
+        </nav>
+        <div class="footer__contacts">
+          <div class="footer__contact-list">
+            <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+            <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          </div>
+          <ul class="footer__socials">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+        <!-- Документы не нажимаются, наведение работает (журнал, 26.12.2026). -->
+        <div class="footer__docs">
+          <span class="footer-link footer-link--muted text-footer">Политика конфиденциальности</span>
+          <span class="footer-link footer-link--muted text-footer">Пользовательское соглашение</span>
+          <span class="footer-link footer-link--muted text-footer">Информация об организации</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__balls" data-balls aria-hidden="true"></div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Наверх" data-to-top>
+    <svg class="to-top__arrow" aria-hidden="true"><use href="../images/icons.svg#button-arrow"/></svg>
+  </button>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Страница открывается по любому несуществующему адресу, поэтому пути считаются
+       от корня сайта: на GitHub Pages это /bk-champion/, локально /. -->
+  <base href="/bk-champion/">
+  <script>
+    if (!location.pathname.startsWith('/bk-champion/')) document.querySelector('base').href = '/';
+  </script>
+  <title>Страница не найдена | Чемпион</title>
+  <link rel="preload" href="fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-27-11">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-27-8">
+  <link rel="stylesheet" href="styles/404.css?v=2026-12-26-42">
+  <script src="scripts/global.js?v=2026-12-26-50" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="./" aria-label="Чемпион, на главную">
+      <img class="logo" src="images/logo.svg" width="62" height="47" alt="">
+    </a>
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="nav-link text-nav" href="pages/about.html">О нас</a>
+        <a class="nav-link text-nav" href="pages/clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="pages/tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="pages/school.html">Школа</a>
+      </nav>
+      <a class="button button--primary button--compact text-button" href="pages/clubs.html">Забронировать</a>
+    </div>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </header>
+
+  <div class="menu-popup" id="menu" data-menu>
+    <div class="menu">
+      <nav class="menu__nav" aria-label="Мобильное меню">
+        <a class="nav-link text-nav" href="pages/about.html">О нас</a>
+        <a class="nav-link text-nav" href="pages/clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="pages/tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="pages/school.html">Школа</a>
+      </nav>
+      <div class="menu__bottom">
+        <a class="menu__button button button--primary text-button" href="pages/clubs.html">Забронировать стол</a>
+        <div class="menu__contacts">
+          <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+          <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          <!-- Адресов соцсетей пока нет: без ссылок, наведение работает. -->
+          <ul class="menu__social">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="error">
+      <div class="error__code">
+        <div class="orbits" aria-hidden="true">
+          <div class="orbit" style="--diameter: 1896; --dot: 47">
+            <span class="orbit__dot" style="--angle: 191.8deg; --angle-sm: 191.9deg"></span>
+            <span class="orbit__dot" style="--angle: 337.6deg; --angle-sm: 337.7deg"></span>
+            <span class="orbit__dot" style="--angle: 20.0deg; --angle-sm: 77.9deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 1590; --dot: 35">
+            <span class="orbit__dot" style="--angle: 209.7deg; --angle-sm: 209.8deg"></span>
+            <span class="orbit__dot" style="--angle: 351.9deg; --angle-sm: 65.3deg"></span>
+            <span class="orbit__dot" style="--angle: 164.8deg; --angle-sm: 164.8deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 1320; --dot: 26">
+            <span class="orbit__dot" style="--angle: 196.5deg; --angle-sm: 291.5deg"></span>
+            <span class="orbit__dot" style="--angle: 332.0deg; --angle-sm: 332.0deg"></span>
+            <span class="orbit__dot" style="--angle: 27.4deg; --angle-sm: 105.5deg"></span>
+            <span class="orbit__dot" style="--angle: 148.9deg; --angle-sm: 148.9deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 1086; --dot: 21">
+            <span class="orbit__dot" style="--angle: 210.8deg; --angle-sm: 262.7deg"></span>
+            <span class="orbit__dot" style="--angle: 309.6deg; --angle-sm: 310.0deg"></span>
+            <span class="orbit__dot" style="--angle: 9.3deg; --angle-sm: 81.1deg"></span>
+            <span class="orbit__dot" style="--angle: 123.8deg; --angle-sm: 123.8deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 912; --dot: 17">
+            <span class="orbit__dot" style="--angle: 236.0deg; --angle-sm: 236.2deg"></span>
+            <span class="orbit__dot" style="--angle: 336.5deg; --angle-sm: 336.6deg"></span>
+            <span class="orbit__dot" style="--angle: 42.8deg; --angle-sm: 42.8deg"></span>
+            <span class="orbit__dot" style="--angle: 155.3deg; --angle-sm: 155.2deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 734; --dot: 14">
+            <span class="orbit__dot" style="--angle: 250.1deg; --angle-sm: 250.3deg"></span>
+            <span class="orbit__dot" style="--angle: 317.8deg; --angle-sm: 317.9deg"></span>
+            <span class="orbit__dot" style="--angle: 358.8deg; --angle-sm: 358.8deg"></span>
+            <span class="orbit__dot" style="--angle: 68.8deg; --angle-sm: 68.8deg"></span>
+            <span class="orbit__dot" style="--angle: 173.4deg; --angle-sm: 173.4deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 602; --dot: 11">
+            <span class="orbit__dot" style="--angle: 198.3deg; --angle-sm: 198.4deg"></span>
+            <span class="orbit__dot" style="--angle: 280.5deg; --angle-sm: 280.3deg"></span>
+            <span class="orbit__dot" style="--angle: 20.2deg; --angle-sm: 20.1deg"></span>
+          </div>
+          <div class="orbit" style="--diameter: 430; --dot: 9">
+            <span class="orbit__dot" style="--angle: 205.0deg; --angle-sm: 205.1deg"></span>
+            <span class="orbit__dot" style="--angle: 268.8deg; --angle-sm: 269.1deg"></span>
+            <span class="orbit__dot" style="--angle: 332.5deg; --angle-sm: 332.7deg"></span>
+            <span class="orbit__dot" style="--angle: 35.7deg; --angle-sm: 35.5deg"></span>
+            <span class="orbit__dot" style="--angle: 122.0deg; --angle-sm: 121.7deg"></span>
+          </div>
+        </div>
+        <span class="error__digit text-404" aria-hidden="true">4</span>
+        <img class="error__ball" src="images/nine-ball.svg" width="278" height="278" alt="">
+        <span class="error__digit text-404" aria-hidden="true">4</span>
+      </div>
+      <div class="error__text">
+        <h1 class="error__title text-404-title">Страница не найдена</h1>
+        <a class="error__button button button--primary text-button" href="./">Вернуться на главную страницу</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

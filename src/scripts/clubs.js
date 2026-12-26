@@ -223,6 +223,19 @@
 
   /* ---- Открыть, закрыть, «отправить» ---- */
 
+  /* ---- Линия над кнопкой: только пока под кнопкой есть скрытые поля ---- */
+
+  const submitBar = submit.parentElement;
+  const lastField = consent.closest('label');
+  const updateSubmitLine = () => {
+    const isSettled = lastField.getBoundingClientRect().bottom <= submitBar.getBoundingClientRect().top + 1;
+    submitBar.classList.toggle('is-settled', isSettled);
+  };
+  form.addEventListener('scroll', updateSubmitLine, { passive: true });
+  // высота меняется от поворота экрана, ошибок в полях и числа недель в месяце
+  const resizes = new ResizeObserver(updateSubmitLine);
+  [form, ...form.children].forEach((node) => resizes.observe(node));
+
   const open = (table) => {
     form.reset();
     [name, phone].forEach((input) => showError(input, ''));
@@ -238,6 +251,7 @@
     update();
     popup.showModal();
     form.scrollTop = 0;
+    updateSubmitLine();
   };
 
   document.querySelectorAll('[data-table]').forEach((marker) => {

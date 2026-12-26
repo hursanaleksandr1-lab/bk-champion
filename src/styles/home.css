@@ -749,6 +749,11 @@
   height: round(51.2rem, 1px);
 }
 
+/* высота доходит до фото: снимок другой пропорции обрезается по центру */
+.gallery__item picture {
+  display: contents;
+}
+
 @media (max-width: 1203px) {
   .gallery__item {
     width: 63.5rem;
@@ -791,18 +796,6 @@
   align-items: start;
   margin-top: var(--space-block);
   padding-inline: var(--page-inset);
-}
-
-.faq__list {
-  position: relative;
-}
-
-.faq__list::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 1px;
-  background-color: var(--color-line-grey);
 }
 
 @media (max-width: 767px) {

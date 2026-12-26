@@ -1,0 +1,588 @@
+/*
+  school.css — «Школа»: первый экран, обучение, занятия, тренеры, ученики, запись.
+*/
+
+/* светлый блок примыкает к подвалу */
+.school {
+  padding-bottom: 0;
+}
+
+/* ---------- Первый экран ---------- */
+
+.page-hero {
+  --hero-height: round(65.7rem, 1px);
+  --page-hero-top: round(18.1rem, 1px);
+}
+
+.school-lead {
+  max-width: round(37rem, 1px);
+}
+
+.page-hero__button {
+  width: round(32.6rem, 1px);
+  margin: var(--space-button) auto 0;
+}
+
+@media (max-width: 1203px) {
+  .page-hero {
+    --hero-height: 40rem;
+    --page-hero-top: 12.1rem;
+  }
+
+  .school-lead {
+    max-width: 33.6rem;
+  }
+
+  .page-hero__button {
+    width: 36rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-hero {
+    --hero-height: 33.3rem;
+    --page-hero-top: 10.3rem;
+  }
+
+  .school-lead {
+    max-width: 33rem;
+  }
+
+  .page-hero__button {
+    width: auto;
+    max-width: 41.8rem;
+  }
+}
+
+/* ---------- Обучение ---------- */
+
+.training {
+  margin-top: round(10rem, 1px);
+}
+
+.training .section-head,
+.people .section-head {
+  padding-right: var(--page-inset);
+}
+
+.training__title {
+  max-width: 9em;
+}
+
+.training__lead {
+  max-width: 43em;
+  margin-top: var(--space-title-text);
+}
+
+.training__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-card-gap);
+  margin-top: var(--space-title);
+  padding-inline: var(--page-inset);
+}
+
+@media (max-width: 1203px) {
+  .training {
+    margin-top: 4rem;
+  }
+
+  .training__title {
+    max-width: 11em;
+  }
+
+  .training__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .training {
+    margin-top: 2rem;
+  }
+
+  .training .section-head,
+  .people .section-head {
+    padding-inline: var(--page-inset);
+  }
+}
+
+/* ---------- SchoolCard ----------
+   Шар прижат к низу, над ним запас: высота растёт по тексту, в ряду все по самой высокой. */
+
+.school-card {
+  display: flex;
+  flex-direction: column;
+  min-height: round(24.5rem, 1px);
+  padding: round(2.5rem, 1px) var(--space-card-pad) var(--space-card-pad);
+  background-color: var(--color-background-light);
+  color: var(--color-text-dark);
+}
+
+.school-card__text {
+  margin-block: var(--space-text) round(1.4rem, 1px);
+}
+
+.school-card__ball {
+  flex-shrink: 0;
+  width: var(--size-number-ball);
+  height: var(--size-number-ball);
+  margin-top: auto;
+  fill: var(--color-background-page);
+}
+
+.school-card__badge {
+  fill: var(--color-background-light);
+}
+
+@media (max-width: 1203px) {
+  .school-card {
+    min-height: 19.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .school-card {
+    flex: 1 0 28.5rem;
+  }
+}
+
+/* ---------- Индивидуальные занятия ---------- */
+
+.lessons {
+  margin-top: var(--space-block);
+  padding-inline: var(--page-inset);
+}
+
+.lessons__plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: var(--space-plate-pad);
+  background-color: var(--color-background-dark);
+}
+
+.lessons__media {
+  padding-right: round(8.3rem, 1px);
+}
+
+.lessons__photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 797 / 454;
+  object-fit: cover;
+}
+
+.lessons__lead {
+  max-width: 30em;
+  margin-top: var(--space-title-text);
+}
+
+.lessons__price {
+  margin-top: var(--space-text);
+}
+
+.lessons__button {
+  max-width: round(46.7rem, 1px);
+  margin-top: var(--space-button);
+}
+
+@media (max-width: 1203px) {
+  /* плашка от края до края экрана */
+  .lessons {
+    padding-inline: 0;
+  }
+
+  /* фото занимает всю высоту плашки, но само её не растягивает */
+  .lessons__media {
+    contain: size;
+    align-self: stretch;
+    min-height: 23.9rem;
+    padding-right: 0;
+  }
+
+  .lessons__photo {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .lessons__content {
+    padding-left: 2rem;
+  }
+
+  .lessons__title {
+    white-space: nowrap;
+  }
+
+  /* строка занимает всю колонку: точка ближе, чтобы не выйти за кнопку */
+  .lessons__title .title__dot {
+    margin-left: 0.2rem;
+  }
+
+  .lessons__lead {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .lessons__plate {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .lessons__media {
+    contain: none;
+    min-height: 0;
+  }
+
+  .lessons__photo {
+    height: auto;
+    aspect-ratio: 330 / 184;
+  }
+
+  .lessons__content {
+    padding-left: 0;
+  }
+
+  .lessons__title {
+    white-space: normal;
+  }
+
+  .lessons__title .title__dot {
+    margin-left: 0.6rem;
+  }
+
+  .lessons__button {
+    max-width: none;
+  }
+}
+
+/* ---------- Тренеры и ученики ---------- */
+
+.people {
+  margin-top: var(--space-block);
+}
+
+.people__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-card-gap);
+  margin-top: var(--space-title);
+  padding-inline: var(--page-inset);
+}
+
+/* ---------- Ленты: на планшете и мобильном от края до края экрана ---------- */
+
+@media (max-width: 1203px) {
+  .people__list {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .people__list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .training__list {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .training__list::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- PersonCard ----------
+   Фото и достижения лежат в одной ячейке, поэтому высота карточки по самой высокой стороне.
+   Смена плавная: одна сторона гаснет, затем проявляется другая, чтобы тексты не накладывались.
+   Под курсором карточка наклоняется: --tilt-x и --tilt-y от -1 до 1 и силу --tilt от 0 до 1
+   ставит school.js. Сама карточка стоит, наклоняется __body: иначе край уходил бы из-под курсора. */
+
+.person-card {
+  --fade-out: calc(var(--duration-menu) * 0.5);
+  --fade-in: var(--duration-menu);
+
+  position: relative;
+  display: grid;
+}
+
+.person-card__body {
+  display: grid;
+  min-width: 0;
+  background-color: var(--color-background-dark);
+}
+
+.person-card.is-tilting {
+  z-index: 1;
+  perspective: 120rem;
+}
+
+/* край под курсором выходит к зрителю */
+.person-card.is-tilting .person-card__body {
+  transform: rotateX(calc(var(--tilt-y) * 14deg)) rotateY(calc(var(--tilt-x) * -14deg));
+}
+
+/* фото лежит глубже карточки и едет за курсором, подпись ближе и отходит от него */
+.person-card.is-tilting .person-card__photo {
+  transform:
+    translate(calc(var(--tilt-x) * 4%), calc(var(--tilt-y) * 4%))
+    scale(calc(1 + var(--tilt) * 0.1));
+}
+
+.person-card.is-tilting .person-card__info {
+  transform: translate(calc(var(--tilt-x) * -0.8rem), calc(var(--tilt-y) * -0.8rem));
+}
+
+/* на тач-экранах наклона нет, нажатие видно по фону */
+@media (hover: none) {
+  .person-card__body {
+    transition: background-color var(--duration-hover) var(--ease);
+  }
+
+  .person-card:active .person-card__body {
+    background-color: var(--color-background-dark-hover);
+  }
+}
+
+.person-card__side {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: var(--space-photo-pad);
+}
+
+.person-card__side--back {
+  padding-top: calc(var(--space-photo-pad) + 5px);
+}
+
+.person-card__side--back,
+.person-card.is-open .person-card__side--front {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--fade-out) var(--ease),
+    visibility 0s var(--fade-out);
+}
+
+.person-card__side--front,
+.person-card.is-open .person-card__side--back {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--fade-in) var(--ease) var(--fade-out);
+}
+
+.person-card__frame {
+  aspect-ratio: 553.33 / 432.26;
+  overflow: hidden;
+}
+
+.person-card__frame picture {
+  display: contents;
+}
+
+.person-card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-card__info {
+  display: flex;
+  justify-content: space-between;
+  gap: round(3rem, 1px);
+  margin-top: var(--space-text);
+}
+
+/* подпись не ниже 71, чтобы карточки с короткой не были ниже соседних */
+.person-card__caption {
+  min-height: 71px;
+}
+
+.person-card__description {
+  max-width: 430px;
+  margin-top: round(1.1rem, 1px);
+}
+
+.person-card__arrow {
+  flex-shrink: 0;
+  width: var(--size-arrow);
+  height: var(--size-arrow);
+  fill: var(--color-accent-light);
+}
+
+.person-card__side--back .person-card__description,
+.person-card__achievements,
+.person-card__note {
+  margin-top: var(--space-text);
+}
+
+.person-card__note {
+  max-width: 26.8em;
+}
+
+.person-card__item {
+  position: relative;
+  padding-left: 1.5em;
+}
+
+.person-card__item::before {
+  content: "•";
+  position: absolute;
+  left: 0.5em;
+}
+
+.person-card__item--plain {
+  margin-block: 0.55em;
+  padding-left: 0;
+}
+
+.person-card__item--plain::before {
+  content: none;
+}
+
+/* кнопка на всю карточку */
+.person-card__toggle {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 1203px) {
+  .person-card {
+    flex: 1 0 29rem;
+  }
+
+  /* лента обрезает всё, что выходит за её край: в узком окне движется только содержимое */
+  .person-card.is-tilting .person-card__body {
+    transform: none;
+  }
+}
+
+@media (min-width: 1204px) {
+  .person-card__frame--wide {
+    aspect-ratio: 553.33 / 352.21;
+  }
+}
+
+/* ---------- Присоединяйтесь ----------
+   Кии: на десктопе по семь по бокам, на планшете по 28 сверху и снизу, на мобильном по 14. */
+
+.join {
+  position: relative;
+  min-height: round(52.6rem, 1px);
+  margin-top: var(--space-block);
+  padding: round(11.3rem, 1px) var(--page-inset) round(7.6rem, 1px);
+  background-color: var(--color-background-light);
+  color: var(--color-text-dark);
+  text-align: center;
+}
+
+.join__cues {
+  position: absolute;
+  bottom: 0;
+  left: var(--page-inset);
+  display: flex;
+  justify-content: space-between;
+  width: min(11.66vw, 22.4rem);
+  height: round(48.2rem, 1px);
+}
+
+.join__cue {
+  width: round(1.32rem, 1px);
+  height: 100%;
+}
+
+.join__title {
+  max-width: round(116rem, 1px);
+  margin-inline: auto;
+}
+
+.join__lead {
+  max-width: 22.6em;
+  margin: var(--space-title-text) auto 0;
+}
+
+.join__button {
+  /* как у кнопки магазина на главной; в макете 326 */
+  width: round(53.4rem, 1px);
+  margin: var(--space-button) auto 0;
+}
+
+@media (min-width: 1204px) {
+  .join {
+    padding-inline: calc(var(--page-inset) + round(19rem, 1px));
+  }
+
+  .join__cues--end {
+    right: var(--page-inset);
+    left: auto;
+  }
+
+  .join__cues--start .join__cue:nth-child(n + 8),
+  .join__cues--end .join__cue:nth-child(-n + 7),
+  .join__cues--end .join__cue:nth-child(n + 15) {
+    display: none;
+  }
+}
+
+@media (max-width: 1203px) {
+  .join {
+    padding-block: 16.7rem 15.2rem;
+  }
+
+  .join__cues {
+    right: var(--page-inset);
+    width: auto;
+    height: 13.16rem;
+  }
+
+  .join__cues--start {
+    top: 0;
+    bottom: auto;
+    transform: rotate(180deg);
+  }
+
+  .join__cue {
+    width: 0.47rem;
+  }
+
+  .join__title {
+    max-width: 53rem;
+  }
+
+  .join__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .join {
+    padding-block: 15.2rem 14.3rem;
+  }
+
+  .join__title {
+    padding-inline: 1rem;
+  }
+
+  .join__cues {
+    height: 12.3rem;
+  }
+
+  .join__cue {
+    width: 0.44rem;
+  }
+
+  .join__cue:nth-child(n + 15) {
+    display: none;
+  }
+
+  .join__button {
+    width: auto;
+    max-width: 41.8rem;
+  }
+}
