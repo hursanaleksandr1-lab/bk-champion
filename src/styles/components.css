@@ -1,0 +1,578 @@
+/*
+  components.css — компоненты, общие для нескольких страниц.
+  Имена и состояния — по design-system/components.md.
+  Наведение — только там, где есть курсор; на тач-экранах то же состояние при нажатии.
+  Дробные размеры на 1440 округляются до целых, как в макете: round(…, 1px).
+*/
+
+/* ---------- Logo ---------- */
+
+.logo {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- NavLink ---------- */
+
+.nav-link {
+  padding: round(1.5rem, 1px) round(1rem, 1px) round(1.4rem, 1px);
+  color: var(--color-text-gold-hover);
+  white-space: nowrap;
+  transition: color var(--duration-hover) var(--ease);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-text-light);
+  text-decoration: underline;
+}
+
+.nav-link:active {
+  color: var(--color-text-light);
+}
+
+@media (hover: hover) {
+  .nav-link:hover {
+    color: var(--color-text-light);
+  }
+}
+
+/* ---------- FooterLink ---------- */
+
+.footer-link {
+  height: round(2.2rem, 1px);
+  transition: color var(--duration-hover) var(--ease);
+  padding: round(0.5rem, 1px) 0 round(0.4rem, 1px);
+  color: var(--color-text-light);
+  white-space: nowrap;
+}
+
+.footer-link--muted {
+  color: var(--color-text-light-50);
+  cursor: default;
+}
+
+.footer-link:active {
+  color: var(--color-text-light);
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .footer-link:hover {
+    color: var(--color-text-light);
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 1203px) {
+  .footer-link {
+    height: 1.9rem;
+  }
+}
+
+/* ---------- SocialLink ---------- */
+
+.social-link {
+  width: var(--size-social);
+  height: var(--size-social);
+  border-radius: 50%;
+  background-color: var(--color-button-gold);
+  transition: background-color var(--duration-hover) var(--ease);
+}
+
+.social-link:active {
+  background-color: var(--color-button-gold-hover);
+}
+
+@media (hover: hover) {
+  .social-link:hover {
+    background-color: var(--color-button-gold-hover);
+  }
+}
+
+.social-link__icon {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-background-page);
+}
+
+/* ---------- Button ---------- */
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-button);
+  border-radius: 10rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.button--primary {
+  background-color: var(--color-button-gold);
+  transition: background-color var(--duration-hover) var(--ease);
+  color: var(--color-text-dark);
+}
+
+.button--primary:active {
+  background-color: var(--color-button-gold-hover);
+}
+
+@media (hover: hover) {
+  .button--primary:hover {
+    background-color: var(--color-button-gold-hover);
+  }
+}
+
+.button--compact {
+  height: round(3rem, 1px);
+  padding-inline: round(3rem, 1px);
+}
+
+/* ---------- ButtonMain ----------
+   Наконечник — рисунок в пропорции 75×50 от высоты кнопки. */
+
+.button-main {
+  --button-color: var(--color-button-gold);
+
+  display: flex;
+  height: var(--size-button);
+  color: var(--color-text-dark);
+  white-space: nowrap;
+}
+
+.button-main:active {
+  --button-color: var(--color-button-gold-hover);
+}
+
+@media (hover: hover) {
+  .button-main:hover {
+    --button-color: var(--color-button-gold-hover);
+  }
+}
+
+.button-main__body {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  padding-inline: round(6rem, 1px) round(3.4rem, 1px);
+  border-radius: 10rem 0 0 10rem;
+  background-color: var(--button-color);
+  transition: background-color var(--duration-hover) var(--ease);
+}
+
+.button-main__cap {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(var(--size-button) * 1.5);
+  height: 100%;
+}
+
+.button-main__cutout {
+  position: absolute;
+  top: 0;
+  /* заходит на тело кнопки, чтобы на стыке не было щели */
+  left: calc(var(--size-button) * -0.04);
+  width: calc(var(--size-button) * 0.68);
+  height: 100%;
+  fill: var(--button-color);
+  transition: fill var(--duration-hover) var(--ease);
+}
+
+.button-main__circle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--size-button);
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--button-color);
+  transition:
+    background-color var(--duration-hover) var(--ease),
+    transform var(--duration-hover) var(--ease);
+}
+
+.button-main:active .button-main__circle {
+  transform: translateX(8%);
+}
+
+@media (hover: hover) {
+  .button-main:hover .button-main__circle {
+    transform: translateX(8%);
+  }
+}
+
+.button-main__arrow {
+  width: 100%;
+  height: 100%;
+  fill: var(--color-text-dark);
+}
+
+@media (max-width: 1203px) {
+  .button-main__body {
+    padding-inline: 4.8rem 1.3rem;
+  }
+}
+
+/* ---------- Burger ---------- */
+
+.burger {
+  position: relative;
+  display: none;
+  width: 3rem;
+  height: 3rem;
+}
+
+/* область нажатия больше рисунка */
+.burger::after {
+  content: "";
+  position: absolute;
+  inset: -1rem;
+}
+
+.burger__line {
+  position: absolute;
+  top: 1.245rem;
+  left: 0;
+  width: 100%;
+  height: 0.51rem;
+  background-color: var(--color-accent-gold);
+}
+
+.burger__line:first-child {
+  top: 0.234rem;
+}
+
+.burger__line:last-child {
+  top: 2.255rem;
+}
+
+.burger[aria-expanded="true"] .burger__line {
+  top: 1.3045rem;
+  left: 0.033rem;
+  width: 2.934rem;
+  height: 0.391rem;
+  transform: rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger__line:nth-child(2) {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .burger__line:last-child {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: round(9rem, 1px);
+  padding-inline: var(--page-inset);
+}
+
+.header__logo {
+  width: 6.2rem;
+}
+
+.header__menu {
+  display: flex;
+  align-items: center;
+  gap: round(5.8rem, 1px);
+}
+
+.header__nav {
+  display: flex;
+  gap: round(2.5rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .header {
+    height: 8.74rem;
+  }
+
+  .header__menu {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  /* Меню открыто: шапка с крестиком остаётся на экране поверх него. */
+  .is-menu-open .header {
+    position: fixed;
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    height: 6.8rem;
+  }
+
+  .header__logo {
+    width: 5rem;
+  }
+}
+
+/* ---------- Меню: планшет и мобильный ---------- */
+
+.menu-popup {
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  background-color: var(--color-overlay-dark-70);
+  /* в Figma размытие фона 5,4, в CSS это половина */
+  -webkit-backdrop-filter: blur(2.7px);
+  backdrop-filter: blur(2.7px);
+  transition:
+    opacity var(--duration-menu) var(--ease),
+    visibility var(--duration-menu);
+}
+
+.is-menu-open .menu-popup {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (min-width: 1204px) {
+  .menu-popup {
+    display: none;
+  }
+}
+
+.is-menu-open {
+  overflow: hidden;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  width: 50%;
+  height: 100%;
+  margin-left: auto;
+  /* На экранах ниже 1024 верх и низ сжимаются вместе с высотой. */
+  padding: min(22.8rem, 22.266svh) var(--space-page) min(13.5rem, 13.184svh);
+  overflow-y: auto;
+  background-color: var(--color-background-dark);
+  transform: translateX(100%);
+  transition: transform var(--duration-menu) var(--ease);
+}
+
+.is-menu-open .menu {
+  transform: none;
+}
+
+.menu__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.menu__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4.9rem;
+  width: 100%;
+}
+
+.menu__contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.menu__social {
+  display: flex;
+  gap: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .menu {
+    width: 100%;
+    padding-block: 10.8rem 5rem;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: round(10.6rem, 1px);
+  padding-top: round(8.3rem, 1px);
+  background-color: var(--color-background-dark);
+}
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-inline: var(--page-inset);
+}
+
+.footer__brand {
+  display: grid;
+  grid-template-columns: round(16.08rem, 1px) 1fr;
+  grid-template-rows: round(5.2rem, 1px) auto;
+  column-gap: var(--space-text);
+  row-gap: round(2.4rem, 1px);
+  align-content: start;
+}
+
+.footer__logo {
+  grid-row: 1 / 3;
+}
+
+.footer__slogan {
+  align-self: end;
+  max-width: 31rem;
+}
+
+.footer__button {
+  justify-self: start;
+}
+
+.footer__columns {
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer__nav,
+.footer__contact-list,
+.footer__docs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: round(2rem, 1px);
+}
+
+.footer__contacts {
+  display: flex;
+  flex-direction: column;
+  gap: round(2.5rem, 1px);
+}
+
+.footer__socials {
+  display: flex;
+  gap: round(1.5rem, 1px);
+}
+
+/* Горстка стоит по центру и не тянется, лишнее по краям обрезается.
+   В рисунке сверху запас 5 единиц: один шар чуть выше своего ряда. */
+.footer__balls {
+  --balls-width: 192rem;
+
+  height: round(16.04rem, 1px);
+  overflow-x: clip;
+}
+
+.footer__balls-image {
+  width: var(--balls-width);
+  max-width: none;
+  height: auto;
+  margin: -0.5rem 0 0 calc(50% - var(--balls-width) / 2);
+}
+
+@media (max-width: 1203px) {
+  .footer {
+    gap: 2.4rem;
+    padding-top: 2.9rem;
+  }
+
+  .footer__main {
+    grid-template-columns: 1fr;
+    row-gap: 3.9rem;
+  }
+
+  .footer__brand {
+    grid-template-columns: 11.4rem 1fr;
+    grid-template-rows: 3.1rem auto;
+    row-gap: 1.6rem;
+  }
+
+  .footer__slogan {
+    max-width: 17rem;
+  }
+
+  .footer__button {
+    width: 33rem;
+  }
+
+  .footer__nav,
+  .footer__contact-list {
+    gap: 1.3rem;
+  }
+
+  .footer__contacts {
+    gap: 1.4rem;
+  }
+
+  .footer__docs {
+    gap: 0.5rem;
+  }
+
+  .footer__balls {
+    --balls-width: 76.8rem;
+
+    height: 22.94rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding-top: 2rem;
+  }
+
+  .footer__main {
+    row-gap: 2.9rem;
+  }
+
+  .footer__brand {
+    grid-template-columns: 8.8rem 1fr;
+    grid-template-rows: auto;
+    row-gap: 1.4rem;
+  }
+
+  .footer__logo {
+    grid-row: 1;
+  }
+
+  .footer__button {
+    grid-column: 1 / 3;
+    width: 100%;
+  }
+
+  .footer__columns {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 2.8rem;
+  }
+
+  .footer__docs {
+    grid-column: 1 / 3;
+  }
+
+  .footer__balls {
+    --balls-width: 36rem;
+
+    height: 9.8rem;
+  }
+
+  .footer__balls-image {
+    margin-top: -0.5rem;
+  }
+}

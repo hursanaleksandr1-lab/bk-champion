@@ -8,9 +8,108 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-26">
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-26c">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-26c">
+  <script src="scripts/global.js?v=2026-12-26c" defer></script>
 </head>
 <body>
+  <header class="header">
+    <a class="header__logo" href="./" aria-label="Чемпион, на главную">
+      <img class="logo" src="images/logo.svg" width="62" height="47" alt="">
+    </a>
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="nav-link text-nav" href="pages/about.html">О нас</a>
+        <a class="nav-link text-nav" href="pages/clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="pages/tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="pages/school.html">Школа</a>
+      </nav>
+      <a class="button button--primary button--compact text-button" href="pages/clubs.html">Забронировать</a>
+    </div>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </header>
+
+  <div class="menu-popup" id="menu" data-menu>
+    <div class="menu">
+      <nav class="menu__nav" aria-label="Мобильное меню">
+        <a class="nav-link text-nav" href="pages/about.html">О нас</a>
+        <a class="nav-link text-nav" href="pages/clubs.html">Клубы</a>
+        <a class="nav-link text-nav" href="pages/tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="pages/school.html">Школа</a>
+      </nav>
+      <div class="menu__bottom">
+        <a class="menu__button button button--primary text-button" href="pages/clubs.html">Забронировать стол</a>
+        <div class="menu__contacts">
+          <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+          <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          <!-- Адресов соцсетей пока нет: без ссылок, наведение работает. -->
+          <ul class="menu__social">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <main></main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a class="footer__logo" href="./" aria-label="Чемпион, на главную">
+          <picture>
+            <source media="(min-width: 1204px)" srcset="images/logo-large.svg">
+            <img class="logo" src="images/logo.svg" width="62" height="47" alt="">
+          </picture>
+        </a>
+        <p class="footer__slogan text-slogan">Там, где точность становится привычкой.</p>
+        <a class="footer__button button-main text-button" href="pages/clubs.html">
+          <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <svg class="button-main__cutout"><use href="images/icons.svg#button-cutout"/></svg>
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+      <div class="footer__columns">
+        <nav class="footer__nav" aria-label="Меню в подвале">
+          <a class="footer-link text-footer" href="pages/about.html">О нас</a>
+          <a class="footer-link text-footer" href="pages/tournaments.html">Турниры</a>
+          <a class="footer-link text-footer" href="pages/clubs.html">Клубы</a>
+          <a class="footer-link text-footer" href="pages/school.html">Школа</a>
+        </nav>
+        <div class="footer__contacts">
+          <div class="footer__contact-list">
+            <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+            <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          </div>
+          <ul class="footer__socials">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+        <!-- Документы не нажимаются, наведение работает (журнал, 26.12.2026). -->
+        <div class="footer__docs">
+          <span class="footer-link footer-link--muted text-footer">Политика конфиденциальности</span>
+          <span class="footer-link footer-link--muted text-footer">Пользовательское соглашение</span>
+          <span class="footer-link footer-link--muted text-footer">Информация об организации</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__balls" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/footer-balls-sm.svg">
+        <source media="(max-width: 1203px)" srcset="images/footer-balls-md.svg">
+        <img class="footer__balls-image" src="images/footer-balls-lg.svg" alt="">
+      </picture>
+    </div>
+  </footer>
 </body>
 </html>
