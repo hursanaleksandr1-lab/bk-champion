@@ -22,6 +22,7 @@
   const media = document.querySelector('[data-kitchen]');
   const slides = media.querySelector('[data-kitchen-slides]');
   const dots = [...media.querySelectorAll('[data-kitchen-dot]')];
+  if (dots.length < 2) return; // одно фото, листать нечего
   const isMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let isVisible = false;
   let isTouched = false;

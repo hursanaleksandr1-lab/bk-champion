@@ -148,6 +148,15 @@
   gap: round(clamp(15px, calc(15px + 5 * (100vw - 1440px) / 480), 20px), 1px);
 }
 
+/* В макете описание у большинства клубов чуть уже колонки */
+.club__text--table {
+  max-width: max(626px, 81.6rem);
+}
+
+.club__text--narrow {
+  max-width: max(626px, 80.5rem);
+}
+
 .club__contacts {
   display: flex;
   gap: round(8rem, 1px);
@@ -209,6 +218,11 @@
   .club__text {
     flex: 0 1 36.4rem;
     gap: 1.5rem;
+  }
+
+  .club__text--table p:not(:nth-child(2)),
+  .club__text--narrow p:not(:nth-child(2)) {
+    max-width: 35.1rem;
   }
 
   .club__contacts {
@@ -282,6 +296,57 @@
   }
 }
 
+/* Клубы с двумя и тремя ценами: своя сетка, остальное общее. */
+.price-table--2 {
+  --prices: 2;
+  --price-last: 34.45%;
+}
+
+.price-table--3 {
+  --prices: 3;
+  --price-last: 19%;
+}
+
+.price-table--2 .price-table__row,
+.price-table--3 .price-table__row {
+  grid-template-columns: repeat(var(--prices), minmax(0, 1fr)) var(--price-last);
+}
+
+/* строка, где цена будней и выходных стоят одна под другой */
+.price-table__row--double {
+  align-items: start;
+  height: auto;
+  padding-block: round(1.5rem, 1px) round(1.3rem, 1px);
+}
+
+.price-table__line {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+.price-table__line + .price-table__line {
+  margin-top: round(0.9rem, 1px);
+}
+
+.price-table--loose .price-table__line + .price-table__line {
+  margin-top: round(1.9rem, 1px);
+}
+
+@media (max-width: 1203px) {
+  .price-table--2,
+  .price-table--3 {
+    --price-last: minmax(0, 1fr);
+  }
+
+  .price-table__row--double {
+    padding-block: 1.6rem 1.5rem;
+  }
+
+  .price-table .price-table__line + .price-table__line {
+    margin-top: 0.8rem;
+  }
+}
+
 /* мобильный: короткое время и только числа, единица вынесена в подпись */
 @media (max-width: 767px) {
   .price-table__caption {
@@ -312,6 +377,15 @@
     height: 5.9rem;
     padding-block: 1.6rem;
   }
+
+  .price-table--2 .price-table__row,
+  .price-table--3 .price-table__row {
+    grid-template-columns: 5rem repeat(var(--prices), minmax(0, 1fr));
+  }
+
+  .price-table--2 .price-table__row--head {
+    height: 4.2rem;
+  }
 }
 
 /* ---------- Схема зала ---------- */
@@ -321,15 +395,17 @@
   scroll-margin-top: 2rem;
 }
 
+/* ширина и пропорции схемы у каждого клуба свои, без них размеры Московской */
 .hall-scheme {
   position: relative;
+  max-width: round(var(--scheme-width, 91rem), 1px);
   margin-top: round(1.4rem, 1px);
 }
 
 .hall-scheme__image {
   width: 100%;
   height: auto;
-  aspect-ratio: 910 / 509;
+  aspect-ratio: var(--ratio, 910 / 509);
 }
 
 .hall-scheme::after {
@@ -341,8 +417,22 @@
 }
 
 /* на 1204 и шире надписи есть на самой картинке */
-.hall-scheme__label {
+.hall-scheme__label,
+.hall-scheme__smoking {
   display: none;
+}
+
+/* Шоссе Нефтяников: на картинке надписей нет, они нужны на всех ширинах */
+.hall-scheme__label--always {
+  position: absolute;
+  inset: var(--lg);
+  display: block;
+  color: var(--color-text-dark);
+  pointer-events: none;
+}
+
+.hall-scheme__label--always.hall-scheme__label--light {
+  color: var(--color-text-light);
 }
 
 @media (max-width: 1203px) {
@@ -351,11 +441,12 @@
   }
 
   .hall-scheme {
+    max-width: none;
     margin-top: 1.2rem;
   }
 
   .hall-scheme__image {
-    aspect-ratio: 727.4 / 406;
+    aspect-ratio: var(--ratio, 727.4 / 406);
   }
 
   .hall-scheme__label {
@@ -376,15 +467,30 @@
     writing-mode: vertical-rl;
     rotate: 180deg;
   }
+
+  /* у восьми клубов на планшете та же картинка с надписями */
+  .hall-scheme__label--mobile {
+    display: none;
+  }
 }
 
 @media (max-width: 767px) {
   .hall-scheme__image {
-    aspect-ratio: 330.4 / 592;
+    aspect-ratio: var(--ratio-sm, 330.4 / 592);
   }
 
   .hall-scheme__label {
     inset: var(--sm);
+  }
+
+  .hall-scheme__smoking {
+    position: absolute;
+    inset: var(--sm);
+    display: block;
+    width: 2.95rem;
+    height: 1.93rem;
+    color: var(--color-text-light);
+    pointer-events: none;
   }
 }
 
@@ -494,6 +600,11 @@
   margin-top: var(--space-title-text);
 }
 
+/* у Ставропольской текст о баре длиннее и стоит шире */
+.kitchen__lead--wide {
+  max-width: round(62.5rem, 1px);
+}
+
 .kitchen__button {
   max-width: round(44rem, 1px);
   width: 100%;
@@ -516,6 +627,7 @@
   }
 
   .kitchen__lead,
+  .kitchen__lead--wide,
   .kitchen__button {
     max-width: none;
   }
@@ -624,8 +736,8 @@
     padding-inline: 1.8rem 0.6rem;
   }
 
-  .price-table__row {
-    grid-template-columns: 4.2rem repeat(4, minmax(0, 1fr));
+  .price-table .price-table__row {
+    grid-template-columns: 4.2rem repeat(var(--prices, 4), minmax(0, 1fr));
     column-gap: 0.5rem;
   }
 }

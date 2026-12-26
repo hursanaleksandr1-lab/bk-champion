@@ -1250,12 +1250,35 @@
 
 /* ---------- TableMarker ----------
    Нажимается вся область стола, на виду только значок в её углу.
-   Рамка области — доли схемы, своя на каждой раскладке: --lg, --md, --sm. */
+   Рамка области — доли схемы, своя на каждой раскладке: --lg, --md, --sm.
+   Контур по борту стола (--lg-table и так далее) — доли этой области. */
 
 .table-marker {
   position: absolute;
   inset: var(--lg);
+  outline: 0;
   text-align: left;
+}
+
+.table-marker::before {
+  content: "";
+  position: absolute;
+  inset: var(--lg-table);
+  border-radius: 4px;
+  outline: 2px solid var(--color-button-gold-hover);
+  opacity: 0;
+  transition: opacity var(--duration-hover) var(--ease);
+}
+
+.table-marker:focus-visible::before,
+.table-marker:active::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .table-marker:hover::before {
+    opacity: 1;
+  }
 }
 
 .table-marker__badge {
@@ -1291,7 +1314,11 @@
 
 @media (max-width: 1203px) {
   .table-marker {
-    inset: var(--md);
+    inset: var(--md, var(--lg));
+  }
+
+  .table-marker::before {
+    inset: var(--md-table, var(--lg-table));
   }
 
   .table-marker__badge--label {
@@ -1302,6 +1329,10 @@
 @media (max-width: 767px) {
   .table-marker {
     inset: var(--sm);
+  }
+
+  .table-marker::before {
+    inset: var(--sm-table);
   }
 }
 
@@ -1969,9 +2000,10 @@ html:has(.popup[open]) {
 }
 
 .food-menu__price {
+  display: flex; /* обычному тексту Safari занижает ширину, и «150/300 ₽» вылезает */
+  justify-content: flex-end;
   grid-column: 3;
   min-width: 3.4em;
-  text-align: right;
   white-space: nowrap;
 }
 

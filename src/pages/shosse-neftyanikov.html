@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Клуб на Шоссе Нефтяников, 40 | Чемпион</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles/global.css?v=2026-12-26-22">
+  <link rel="stylesheet" href="../styles/components.css?v=2026-12-26-22">
+  <link rel="stylesheet" href="../styles/clubs.css?v=2026-12-26-22">
+  <script src="../scripts/global.js?v=2026-12-26-22" defer></script>
+  <script src="../scripts/slider.js?v=2026-12-26-22" defer></script>
+  <script src="../scripts/clubs.js?v=2026-12-26-22" defer></script>
+  <script src="../scripts/footer-balls.js?v=2026-12-26-22" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="header__logo" href="../" aria-label="Чемпион, на главную">
+      <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+    </a>
+    <div class="header__menu">
+      <nav class="header__nav" aria-label="Основное меню">
+        <a class="nav-link text-nav" href="about.html">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html" aria-current="page">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="school.html">Школа</a>
+      </nav>
+      <a class="button button--primary button--compact text-button" href="#scheme">Забронировать</a>
+    </div>
+    <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+      <span class="burger__line"></span>
+    </button>
+  </header>
+
+  <div class="menu-popup" id="menu" data-menu>
+    <div class="menu">
+      <nav class="menu__nav" aria-label="Мобильное меню">
+        <a class="nav-link text-nav" href="about.html">О нас</a>
+        <a class="nav-link text-nav" href="clubs.html" aria-current="page">Клубы</a>
+        <a class="nav-link text-nav" href="tournaments.html">Турниры</a>
+        <a class="nav-link text-nav" href="school.html">Школа</a>
+      </nav>
+      <div class="menu__bottom">
+        <a class="menu__button button button--primary text-button" href="#scheme">Забронировать стол</a>
+        <div class="menu__contacts">
+          <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+          <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          <!-- Адресов соцсетей пока нет: без ссылок, наведение работает. -->
+          <ul class="menu__social">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <picture>
+        <source media="(max-width: 767px)" srcset="../images/clubs-hero-sm.webp" width="1080" height="999">
+        <source media="(max-width: 1203px)" srcset="../images/clubs-hero-md.webp" width="1537" height="800">
+        <img class="page-hero__bg" src="../images/clubs-hero-lg.webp" width="2499" height="583" alt="" fetchpriority="high">
+      </picture>
+      <h1 class="page-hero__title text-h1">Клубы</h1>
+      <p class="page-hero__lead text-body">Сеть бильярдных клубов Champion включает девять клубов, семь из которых расположены в Краснодаре.</p>
+    </section>
+
+    <section class="club">
+      <nav class="club-nav" aria-label="Выбор клуба">
+        <div class="club-nav__city">
+          <p class="club-nav__city-label text-body">Краснодар</p>
+          <ul class="club-nav__list" data-club-tabs>
+            <li><a class="filter-tab text-button" href="dimitrova.html">Димитрова, 75</a></li>
+            <li><a class="filter-tab text-button" href="uralskaya.html">Уральская, 156А</a></li>
+            <li><a class="filter-tab text-button" href="stavropolskaya.html">Ставропольская, 109/2</a></li>
+            <li><a class="filter-tab text-button" href="clubs.html">Московская, 122</a></li>
+            <li><a class="filter-tab text-button" href="zapolyarnaya.html">Заполярная, 39 ст3</a></li>
+            <li><a class="filter-tab text-button" href="zipovskaya.html">Зиповская, 36 к1</a></li>
+            <li><a class="filter-tab text-button" href="shosse-neftyanikov.html" aria-current="page">Шоссе Нефтяников, 40</a></li>
+          </ul>
+        </div>
+        <div class="club-nav__cities">
+          <div class="club-nav__city">
+            <p class="club-nav__city-label text-body">Аксай</p>
+            <ul><li><a class="filter-tab text-button" href="gulaeva.html">Гулаева, 81</a></li></ul>
+          </div>
+          <div class="club-nav__city">
+            <p class="club-nav__city-label text-body">Ростов-на-Дону</p>
+            <ul><li><a class="filter-tab text-button" href="malinovskogo.html">Малиновского, 50Б/92</a></li></ul>
+          </div>
+        </div>
+      </nav>
+
+      <div class="club__body">
+        <div class="club__info">
+          <h2 class="club__title text-h3">Шоссе нефтяников, 40</h2>
+          <div class="club__about">
+            <div class="club__text club__text--table">
+              <p class="text-body">Приглашаем Вас в бильярдный клуб «АБРАМОВ», место, где встречаются любители и профессионалы русского бильярда. У нас вы найдёте просторный общий зал и комфортные VIP комнаты, профессиональные столы, качественный сервис, вкусную кухню и бар. Идеальное место для отдыха с друзьями, тренировок и проведения турниров.</p>
+              <p class="text-body">Будем рады видеть Вас в нашем клубе!</p>
+            </div>
+            <div class="club__contacts">
+              <div class="club__address">
+                <p class="text-body">г. Краснодар, ул. Шоссе нефтяников, 40</p>
+                <a class="club__link text-link" href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A8%D0%BE%D1%81%D1%81%D0%B5%20%D0%9D%D0%B5%D1%84%D1%82%D1%8F%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2040" target="_blank" rel="noopener">Ссылка на Яндекс.Карты</a>
+                <a class="club__link text-link" href="https://2gis.ru/krasnodar/search/%D0%A8%D0%BE%D1%81%D1%81%D0%B5%20%D0%9D%D0%B5%D1%84%D1%82%D1%8F%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2040" target="_blank" rel="noopener">Ссылка на 2GIS</a>
+              </div>
+              <div class="club__address">
+                <a class="club__contact text-body" href="tel:+79676668998">+7 (967) 666 89-98</a>
+                <a class="club__contact text-body" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <p class="price-table__caption text-body" aria-hidden="true">Тарифы, руб/час</p>
+          <div class="price-table price-table--3" role="table" aria-label="Тарифы, рублей в час">
+            <div class="price-table__row price-table__row--head" role="row"><span class="price-table__cell text-body" role="columnheader"><span class="price-table__full">Тарифы</span><span class="price-table__short">Время</span></span><span class="price-table__cell text-body" role="columnheader"><span class="price-table__full">Общий зал (пн-чт)</span><span class="price-table__short">Общий зал пн–чт</span></span><span class="price-table__cell text-body" role="columnheader"><span class="price-table__full">Общий зал (пт-вс)</span><span class="price-table__short">Общий зал пт–вс</span></span><span class="price-table__cell text-body" role="columnheader">VIP зал</span></div>
+            <div class="price-table__row" role="row"><span class="price-table__cell text-body" role="rowheader"><span class="price-table__full">11:00 — 14:00</span><span class="price-table__short">11–14</span></span><span class="price-table__cell text-body" role="cell">300<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">300<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">1000<span class="price-table__full"> руб/час</span></span></div>
+            <div class="price-table__row" role="row"><span class="price-table__cell text-body" role="rowheader"><span class="price-table__full">14:00 — 17:00</span><span class="price-table__short">14–17</span></span><span class="price-table__cell text-body" role="cell">550<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">600<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">1000<span class="price-table__full"> руб/час</span></span></div>
+            <div class="price-table__row" role="row"><span class="price-table__cell text-body" role="rowheader"><span class="price-table__full">17:00 — 01:00</span><span class="price-table__short">17–01</span></span><span class="price-table__cell text-body" role="cell">750<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">850<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">1500<span class="price-table__full"> руб/час</span></span></div>
+            <div class="price-table__row" role="row"><span class="price-table__cell text-body" role="rowheader"><span class="price-table__full">01:00 — 11:00</span><span class="price-table__short">01–11</span></span><span class="price-table__cell text-body" role="cell">900<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">1000<span class="price-table__full"> руб/час</span></span><span class="price-table__cell text-body" role="cell">1800<span class="price-table__full"> руб/час</span></span></div>
+          </div>
+        </div>
+        <div class="club__scheme" id="scheme">
+          <h2 class="text-h4">Выберите стол на схеме зала</h2>
+          <div class="hall-scheme" style="--scheme-width: 91rem; --ratio: 910 / 393.5; --ratio-sm: 330 / 763.1">
+            <picture>
+              <source media="(max-width: 767px)" srcset="../images/scheme-shosse-neftyanikov-sm.webp" width="672" height="1554">
+              <img class="hall-scheme__image" src="../images/scheme-shosse-neftyanikov-lg.webp" width="1554" height="672" alt="Схема зала на Шоссе Нефтяников, 40">
+            </picture>
+            <span class="hall-scheme__label hall-scheme__label--always hall-scheme__label--light text-scheme" aria-hidden="true" style="--lg: 39.52% auto auto 4.81%; --md: 39.01% auto auto 3.98%; --sm: 7.17% auto auto 50.18%">Выход</span>
+            <span class="hall-scheme__label hall-scheme__label--always hall-scheme__label--light text-scheme" aria-hidden="true" style="--lg: 3.33% auto auto 88.60%; --md: 2.83% auto auto 88.26%; --sm: 89.15% auto auto 91.36%">WC</span>
+            <span class="hall-scheme__label hall-scheme__label--always hall-scheme__label--light text-scheme" aria-hidden="true" style="--lg: 27.85% auto auto 94.81%; --md: 27.35% auto auto 94.46%; --sm: 95.36% auto auto 66.85%">WC</span>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №1" data-table="стола №1" style="--lg: 7.12% 82.64% 75.10% 4.51%; --sm: 4.51% 7.12% 82.64% 75.09%; --lg-table: 14.5% 7.1% 6.8% 6.5%; --sm-table: 6.5% 14.6% 7.1% 6.9%"><span class="table-marker__badge text-scheme">1</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №2" data-table="стола №2" style="--lg: 7.12% 67.36% 75.10% 19.78%; --sm: 19.77% 7.12% 67.37% 75.09%; --lg-table: 14.7% 3.8% 8.0% 10.0%; --sm-table: 10.0% 14.7% 4.3% 8.1%"><span class="table-marker__badge text-scheme">2</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №3" data-table="стола №3" style="--lg: 7.12% 51.54% 75.10% 35.60%; --sm: 35.60% 7.12% 51.54% 75.09%; --lg-table: 14.7% 4.7% 8.0% 9.6%; --sm-table: 9.7% 14.7% 4.6% 8.1%"><span class="table-marker__badge text-scheme">3</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №4" data-table="стола №4" style="--lg: 31.51% 71.76% 39.26% 20.55%; --sm: 20.55% 31.52% 71.76% 39.27%; --lg-table: 9.2% 7.7% 2.5% 15.0%; --sm-table: 15.1% 8.7% 7.7% 2.4%"><span class="table-marker__badge text-scheme">4</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №5" data-table="стола №5" style="--lg: 31.51% 61.54% 39.26% 30.77%; --sm: 30.77% 31.52% 61.54% 39.27%; --lg-table: 9.1% 4.8% 2.4% 16.7%; --sm-table: 16.7% 9.2% 5.8% 2.4%"><span class="table-marker__badge text-scheme">5</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №6" data-table="стола №6" style="--lg: 39.64% 39.45% 40.53% 47.14%; --sm: 47.15% 39.64% 39.44% 40.55%; --lg-table: 15.8% 6.6% 13.8% 8.4%; --sm-table: 8.4% 15.8% 6.7% 13.7%"><span class="table-marker__badge text-scheme">6</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №7" data-table="стола №7" style="--lg: 67.85% 87.69% 3.43% 3.74%; --sm: 3.73% 67.85% 87.69% 3.42%; --lg-table: 7.7% 17.7% 3.0% 12.9%; --sm-table: 13.1% 8.3% 17.7% 2.4%"><span class="table-marker__badge text-scheme">7</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №8" data-table="стола №8" style="--lg: 67.85% 77.69% 3.43% 13.74%; --sm: 13.73% 67.85% 77.70% 3.42%; --lg-table: 8.3% 16.0% 2.4% 14.6%; --sm-table: 14.7% 8.3% 16.0% 2.4%"><span class="table-marker__badge text-scheme">8</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №9" data-table="стола №9" style="--lg: 67.85% 67.47% 3.43% 23.96%; --sm: 23.95% 67.85% 67.47% 3.42%; --lg-table: 8.3% 17.8% 2.4% 12.9%; --sm-table: 12.9% 8.3% 17.6% 2.4%"><span class="table-marker__badge text-scheme">9</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №10" data-table="стола №10" style="--lg: 67.85% 57.47% 3.43% 33.96%; --sm: 33.95% 67.85% 57.48% 3.42%; --lg-table: 8.3% 16.9% 3.0% 13.7%; --sm-table: 13.8% 8.3% 16.9% 3.0%"><span class="table-marker__badge text-scheme">10</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №11" data-table="стола №11" style="--lg: 67.85% 43.85% 3.43% 47.58%; --sm: 47.58% 67.85% 43.85% 3.42%; --lg-table: 8.3% 14.2% 3.0% 16.5%; --sm-table: 16.4% 8.3% 14.1% 3.0%"><span class="table-marker__badge text-scheme">11</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №12" data-table="стола №12" style="--lg: 67.85% 33.85% 3.43% 57.58%; --sm: 57.58% 67.85% 33.85% 3.42%; --lg-table: 8.3% 13.5% 2.4% 17.3%; --sm-table: 17.3% 8.3% 13.4% 3.0%"><span class="table-marker__badge text-scheme">12</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №13" data-table="стола №13" style="--lg: 67.85% 23.85% 3.43% 67.58%; --sm: 67.58% 67.85% 23.85% 3.42%; --lg-table: 8.3% 13.5% 3.0% 17.3%; --sm-table: 17.3% 8.3% 13.4% 3.0%"><span class="table-marker__badge text-scheme">13</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: стола №14" data-table="стола №14" style="--lg: 67.85% 13.85% 3.43% 77.58%; --sm: 77.59% 67.85% 13.84% 3.42%; --lg-table: 8.3% 12.5% 3.0% 18.0%; --sm-table: 18.1% 8.3% 13.6% 3.1%"><span class="table-marker__badge text-scheme">14</span></button>
+            <button class="table-marker" type="button" aria-label="Забронировать: VIP" data-table="VIP" style="--lg: 6.73% 21.49% 74.71% 64.11%; --sm: 64.12% 6.73% 21.48% 74.73%; --lg-table: 14.4% 14.9% 11.5% 10.1%; --sm-table: 10.0% 14.4% 13.5% 11.3%"><span class="table-marker__badge table-marker__badge--label text-scheme-s">VIP</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="section-head">
+        <h2 class="title text-h2"><span class="title__end">Галерея<span class="title__dot"></span></span></h2>
+      </div>
+      <div class="gallery__view slider" data-slider>
+        <ul class="gallery__list slider__list" data-slider-list>
+          <li class="gallery__item"><img class="gallery__photo" src="../images/shosse-neftyanikov-1.webp" width="1500" height="997" alt="Зал клуба на Шоссе Нефтяников" loading="lazy"></li>
+          <li class="gallery__item"><img class="gallery__photo" src="../images/shosse-neftyanikov-2.webp" width="997" height="1500" alt="Шары в треугольнике на бильярдном столе" loading="lazy"></li>
+          <li class="gallery__item"><img class="gallery__photo" src="../images/shosse-neftyanikov-3.webp" width="997" height="1500" alt="Барная стойка с зелёной подсветкой" loading="lazy"></li>
+          <li class="gallery__item"><img class="gallery__photo" src="../images/shosse-neftyanikov-4.webp" width="1500" height="997" alt="Ряд столов под длинными лампами" loading="lazy"></li>
+        </ul>
+        <div class="slider__arrows">
+          <button class="slider-arrow slider-arrow--prev" type="button" aria-label="Назад" data-slider-prev disabled><svg class="slider-arrow__icon" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#slider-arrow"/></svg></button>
+          <button class="slider-arrow" type="button" aria-label="Вперёд" data-slider-next><svg class="slider-arrow__icon" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#slider-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kitchen">
+      <div class="kitchen__plate">
+        <div class="kitchen__media" data-kitchen>
+          <ul class="kitchen__slides" data-kitchen-slides>
+            <li class="kitchen__slide"><img class="kitchen__photo" src="../images/kitchen-shosse-neftyanikov-1.webp" width="1248" height="681" alt="Хачапури по-аджарски" loading="lazy"></li>
+            <li class="kitchen__slide"><img class="kitchen__photo" src="../images/kitchen-shosse-neftyanikov-2.webp" width="1248" height="681" alt="Креветки темпура с салатом" loading="lazy"></li>
+            <li class="kitchen__slide"><img class="kitchen__photo" src="../images/kitchen-shosse-neftyanikov-3.webp" width="1248" height="681" alt="Рыба с овощами под сливочным соусом" loading="lazy"></li>
+          </ul>
+          <div class="pagination">
+            <button class="pagination__dot" type="button" aria-label="Фото 1" aria-current="true" data-kitchen-dot></button>
+            <button class="pagination__dot" type="button" aria-label="Фото 2" data-kitchen-dot></button>
+            <button class="pagination__dot" type="button" aria-label="Фото 3" data-kitchen-dot></button>
+          </div>
+        </div>
+        <div class="kitchen__content">
+          <h2 class="title text-h2">Наша <span class="title__end">кухня<span class="title__dot"></span></span></h2>
+          <p class="kitchen__lead text-body">Наш бильярдный клуб радует гостей не только атмосферой игры, но и вкусной кухней. Блюда европейской и кавказской кухни готовятся по-домашнему, с заботой, отличным вкусом и любовью к хорошей еде. Это отличное место, чтобы собраться с друзьями, приятно провести вечер и дополнить игру сытным ужином или аппетитными закусками.</p>
+          <button class="kitchen__button button button--primary text-button" type="button" aria-haspopup="dialog" data-food-open>Смотреть меню</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="map">
+      <div class="section-head">
+        <h2 class="title text-h2">Как нас <span class="title__end">найти<span class="title__dot"></span></span></h2>
+      </div>
+      <!-- Картинка вместо карты, живая карта позже (журнал, 26.12.2026). -->
+      <a class="map__link" href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B4%D0%B0%D1%80%2C%20%D0%A8%D0%BE%D1%81%D1%81%D0%B5%20%D0%9D%D0%B5%D1%84%D1%82%D1%8F%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%2040" target="_blank" rel="noopener" aria-label="Открыть в Яндекс Картах"><img class="map__image" src="../images/map.webp" width="1875" height="599" alt="Клуб на карте Краснодара" loading="lazy"></a>
+    </section>
+
+    <section class="booking">
+      <h2 class="booking__title text-h2">Готовы забронировать <span class="title__end">стол<span class="booking__mark">?</span></span></h2>
+      <p class="booking__lead text-body">Свяжитесь с нами по телефону или вернитесь к выбору стола, чтобы продолжить онлайн-бронирование.</p>
+      <div class="booking__buttons">
+        <a class="button-main button-main--up text-button" href="#scheme">
+          <span class="button-main__body"><span class="button-main__label">Вернуться к выбору стола</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <svg class="button-main__cutout"><use href="../images/icons.svg#button-cutout"/></svg>
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="button button--secondary text-button" href="tel:+79676668998">Позвонить сейчас</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a class="footer__logo" href="../" aria-label="Чемпион, на главную">
+          <picture>
+            <source media="(min-width: 1204px)" srcset="../images/logo-large.svg">
+            <img class="logo" src="../images/logo.svg" width="62" height="47" alt="">
+          </picture>
+        </a>
+        <p class="footer__slogan text-slogan">Там, где точность становится привычкой.</p>
+        <a class="footer__button button-main text-button" href="#scheme">
+          <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+          <span class="button-main__cap" aria-hidden="true">
+            <svg class="button-main__cutout"><use href="../images/icons.svg#button-cutout"/></svg>
+            <span class="button-main__circle"><svg class="button-main__arrow"><use href="../images/icons.svg#button-arrow"/></svg></span>
+          </span>
+        </a>
+      </div>
+      <div class="footer__columns">
+        <nav class="footer__nav" aria-label="Меню в подвале">
+          <a class="footer-link text-footer" href="about.html">О нас</a>
+          <a class="footer-link text-footer" href="tournaments.html">Турниры</a>
+          <a class="footer-link text-footer" href="clubs.html">Клубы</a>
+          <a class="footer-link text-footer" href="school.html">Школа</a>
+        </nav>
+        <div class="footer__contacts">
+          <div class="footer__contact-list">
+            <a class="footer-link text-footer" href="mailto:b.club.champion@gmail.com">b.club.champion@gmail.com</a>
+            <a class="footer-link text-footer" href="tel:+79649053522">+7 964 905 35 22</a>
+          </div>
+          <ul class="footer__socials">
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="Telegram"><use href="../images/icons.svg#telegram"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="WhatsApp"><use href="../images/icons.svg#whatsapp"/></svg></li>
+            <li class="social-link"><svg class="social-link__icon" role="img" aria-label="YouTube"><use href="../images/icons.svg#youtube"/></svg></li>
+          </ul>
+        </div>
+        <!-- Документы не нажимаются, наведение работает (журнал, 26.12.2026). -->
+        <div class="footer__docs">
+          <span class="footer-link footer-link--muted text-footer">Политика конфиденциальности</span>
+          <span class="footer-link footer-link--muted text-footer">Пользовательское соглашение</span>
+          <span class="footer-link footer-link--muted text-footer">Информация об организации</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__balls" data-balls aria-hidden="true"></div>
+  </footer>
+  <!-- Форма ничего никуда не отправляет (журнал, 26.12.2026). -->
+  <dialog class="popup" autofocus aria-labelledby="booking-title" data-booking>
+    <button class="close-button" type="button" aria-label="Закрыть" data-close><svg class="close-button__icon" viewBox="0 0 20 20" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#close"/></svg></button>
+    <form class="popup__content popup__content--form" novalidate data-booking-form>
+      <h2 class="popup__title text-h3" id="booking-title">Бронирование <span data-booking-table>стола</span></h2>
+      <p class="popup__hint text-body">Выберите дату и время</p>
+      <div class="popup__body">
+        <div class="popup__schedule">
+          <div class="calendar" data-calendar>
+            <div class="calendar__month">
+              <button class="chevron chevron--left" type="button" aria-label="Предыдущий месяц" data-month="-1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button>
+              <p class="calendar__month-label text-nav" aria-live="polite" data-month-label></p>
+              <button class="chevron chevron--right" type="button" aria-label="Следующий месяц" data-month="1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button>
+            </div>
+            <div class="calendar__weekdays" aria-hidden="true"><span class="calendar__weekday text-caption">ПН</span><span class="calendar__weekday text-caption">ВТ</span><span class="calendar__weekday text-caption">СР</span><span class="calendar__weekday text-caption">ЧТ</span><span class="calendar__weekday text-caption">ПТ</span><span class="calendar__weekday text-caption">СБ</span><span class="calendar__weekday text-caption">ВС</span></div>
+            <div class="calendar__dates" data-dates></div>
+          </div>
+          <div class="time-picker" role="group" aria-label="Время">
+            <span class="time-picker__label text-caption">с</span>
+            <span class="time-picker__time"><span class="time-spinner"><button class="chevron chevron--up" type="button" aria-label="Начало, часы: больше" data-time-step="fromHour 1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button><output class="time-spinner__value text-caption" data-time="fromHour">16</output><button class="chevron chevron--down" type="button" aria-label="Начало, часы: меньше" data-time-step="fromHour -1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button></span><span class="time-picker__colon text-caption">:</span><span class="time-spinner"><button class="chevron chevron--up" type="button" aria-label="Начало, минуты: больше" data-time-step="fromMinute 1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button><output class="time-spinner__value text-caption" data-time="fromMinute">30</output><button class="chevron chevron--down" type="button" aria-label="Начало, минуты: меньше" data-time-step="fromMinute -1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button></span></span>
+            <span class="time-picker__label text-caption">по</span>
+            <span class="time-picker__time"><span class="time-spinner"><button class="chevron chevron--up" type="button" aria-label="Конец, часы: больше" data-time-step="toHour 1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button><output class="time-spinner__value text-caption" data-time="toHour">21</output><button class="chevron chevron--down" type="button" aria-label="Конец, часы: меньше" data-time-step="toHour -1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button></span><span class="time-picker__colon text-caption">:</span><span class="time-spinner"><button class="chevron chevron--up" type="button" aria-label="Конец, минуты: больше" data-time-step="toMinute 1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button><output class="time-spinner__value text-caption" data-time="toMinute">00</output><button class="chevron chevron--down" type="button" aria-label="Конец, минуты: меньше" data-time-step="toMinute -1"><svg class="chevron__icon" viewBox="0 0 16 16" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#chevron"/></svg></button></span></span>
+          </div>
+        </div>
+        <div class="popup__fields">
+          <div class="popup__inputs">
+            <label class="input-field"><span class="visually-hidden">Имя</span><input class="input-field__control" type="text" name="name" placeholder="Имя" autocomplete="name" required><span class="input-field__error text-caption" role="alert"></span></label>
+            <label class="input-field"><span class="visually-hidden">Номер телефона</span><input class="input-field__control" type="tel" name="phone" placeholder="Номер телефона" autocomplete="tel" required><span class="input-field__error text-caption" role="alert"></span></label>
+            <label class="input-field"><span class="visually-hidden">Комментарий (не обязательно)</span><textarea class="input-field__control input-field__control--comment" name="comment" placeholder="Комментарий (не обязательно)"></textarea></label>
+          </div>
+          <label class="popup__consent">
+            <input class="checkbox" type="checkbox" name="consent" required>
+            <span class="popup__consent-text text-caption">Нажимая на кнопку «Отправить», подтверждаю своё согласие с <span class="popup__consent-doc">обработкой персональных данных</span> и положениями <span class="popup__consent-doc">политики конфиденциальности.</span></span>
+          </label>
+        </div>
+      </div>
+      <div class="popup__submit"><button class="button button--primary text-button" type="submit" disabled data-booking-submit>Отправить</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="popup" autofocus aria-labelledby="success-title" data-success>
+    <button class="close-button" type="button" aria-label="Закрыть" data-close><svg class="close-button__icon" viewBox="0 0 20 20" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#close"/></svg></button>
+    <div class="popup__content popup__content--success">
+      <h2 class="popup__title text-h3" id="success-title">Спасибо, <br class="popup__break">информация успешно отправлена</h2>
+      <p class="popup__lead text-body">Ожидайте звонка <br class="popup__break">для подтверждения бронирования</p>
+      <button class="popup__back button button--primary text-button" type="button" data-close>Вернуться на сайт</button>
+    </div>
+  </dialog>
+
+  <!-- Меню клуба из его файлов: вкладки по его страницам. -->
+  <dialog class="popup popup--food" autofocus aria-labelledby="food-title" data-food>
+    <button class="close-button" type="button" aria-label="Закрыть" data-close><svg class="close-button__icon" viewBox="0 0 20 20" aria-hidden="true"><use href="../images/icons.svg?v=2026-12-26-22#close"/></svg></button>
+    <div class="popup__content popup__content--food">
+      <h2 class="popup__title text-h3" id="food-title">Меню</h2>
+      <div class="popup__tabs" role="tablist" aria-label="Разделы меню"><button class="filter-tab text-button" type="button" role="tab" id="food-tab-1" aria-controls="food-1" aria-selected="true" data-food-tab>Кухня</button><button class="filter-tab text-button" type="button" role="tab" id="food-tab-2" aria-controls="food-2" aria-selected="false" tabindex=-1 data-food-tab>Бар</button></div>
+      <div class="food-menu" id="food-1" role="tabpanel" aria-labelledby="food-tab-1" tabindex="0" data-food-panel>
+        <div class="food-menu__columns">
+          <div class="food-menu__column">
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Холодные закуски</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Маслины</span><span class="food-menu__size">200 г</span><span class="food-menu__price">520 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Суджук</span><span class="food-menu__size">150 г</span><span class="food-menu__price">750 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Бастурма</span><span class="food-menu__size">150 г</span><span class="food-menu__price">870 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Чанах</span><span class="food-menu__size">150 г</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Соленья по-домашнему</span><span class="food-menu__size">300 г</span><span class="food-menu__price">700 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сырное плато</span><span class="food-menu__size">160/30/30 г</span><span class="food-menu__price">930 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Мясное плато</span><span class="food-menu__size">250/50 г</span><span class="food-menu__price">1050 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Овощное ассорти</span><span class="food-menu__size">450 г</span><span class="food-menu__price">650 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сало</span><span class="food-menu__size">100/200 г</span><span class="food-menu__price">150/300 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Салаты</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Салат с печёной свёклой и страчателлой</span><span class="food-menu__size">200 г</span><span class="food-menu__price">580 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Овощной</span><span class="food-menu__size">300 г</span><span class="food-menu__price">370 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Греческий</span><span class="food-menu__size">300 г</span><span class="food-menu__price">550 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Салат с хрустящей креветкой айоли</span><span class="food-menu__size">250 г</span><span class="food-menu__price">740 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Салат с лососем</span><span class="food-menu__size">250 г</span><span class="food-menu__price">800 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Цезарь с курицей</span><span class="food-menu__size">250 г</span><span class="food-menu__price">510 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Горячие закуски</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Луковые кольца</span><span class="food-menu__size">200 г</span><span class="food-menu__price">410 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Куриные крылья</span><span class="food-menu__size">250 г</span><span class="food-menu__price">520 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Креветки темпура</span><span class="food-menu__size">150 г</span><span class="food-menu__price">740 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Креветки в сливочно-чесночном соусе</span><span class="food-menu__size">250 г</span><span class="food-menu__price">750 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Наггетсы куриные</span><span class="food-menu__size">200 г</span><span class="food-menu__price">380 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сырные палочки</span><span class="food-menu__size">150 г</span><span class="food-menu__price">420 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Пивной сет</span><span class="food-menu__size">1000/30 г</span><span class="food-menu__price">1560 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Соусы в ассортименте</span><span class="food-menu__size">50 г</span><span class="food-menu__price">90 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Первые блюда</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Борщ с говядиной</span><span class="food-menu__size">390 г</span><span class="food-menu__price">510 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Суп-лапша</span><span class="food-menu__size">400 г</span><span class="food-menu__price">380 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Том-ям</span><span class="food-menu__size">400 г</span><span class="food-menu__price">730 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Горячие блюда</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Говядина по-грузински</span><span class="food-menu__size">330 г</span><span class="food-menu__price">610 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Аджахури со свиной шеей</span><span class="food-menu__size">350 г</span><span class="food-menu__price">490 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Бефстроганов куриный</span><span class="food-menu__size">350 г</span><span class="food-menu__price">480 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Гречотто с морепродуктами</span><span class="food-menu__size">300 г</span><span class="food-menu__price">560 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Паста карбонара</span><span class="food-menu__size">350 г</span><span class="food-menu__price">520 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Орзо со щеками</span><span class="food-menu__size">350 г</span><span class="food-menu__price">570 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Болоньезе</span><span class="food-menu__size">350 г</span><span class="food-menu__price">470 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Котлета по-киевски</span><span class="food-menu__size">350 г</span><span class="food-menu__price">530 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Фланк-стейк</span><span class="food-menu__size">250 г</span><span class="food-menu__price">1450 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Форель с овощами аль денте</span><span class="food-menu__size">380 г</span><span class="food-menu__price">1590 ₽</span></li>
+            </ul>
+          </section>
+          </div>
+          <div class="food-menu__column">
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Бургеры</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Гамбургер</span><span class="food-menu__size">240 г</span><span class="food-menu__price">390 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Жорбургер</span><span class="food-menu__size">420 г</span><span class="food-menu__price">650 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Абрамов Бургер</span><span class="food-menu__size">350 г</span><span class="food-menu__price">950 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Пицца</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Маргарита</span><span class="food-menu__size">30 см</span><span class="food-menu__price">650 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Пицца с морепродуктами</span><span class="food-menu__size">30 см</span><span class="food-menu__price">950 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Деревенская</span><span class="food-menu__size">30 см</span><span class="food-menu__price">750 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Мексиканская</span><span class="food-menu__size">30 см</span><span class="food-menu__price">750 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">4 сыра</span><span class="food-menu__size">30 см</span><span class="food-menu__price">750 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Чикен BBQ</span><span class="food-menu__size">30 см</span><span class="food-menu__price">750 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Мясная</span><span class="food-menu__size">30 см</span><span class="food-menu__price">950 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Хачапури по-аджарски</span><span class="food-menu__size">600 г</span><span class="food-menu__price">750 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Гарниры</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Овощи аль денте</span><span class="food-menu__size">170 г</span><span class="food-menu__price">240 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Картофель печёный</span><span class="food-menu__size">150 г</span><span class="food-menu__price">190 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Картофельное пюре</span><span class="food-menu__size">150 г</span><span class="food-menu__price">270 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Картофель фри</span><span class="food-menu__size">150 г</span><span class="food-menu__price">280 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Картофель по-деревенски</span><span class="food-menu__size">150 г</span><span class="food-menu__price">280 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Гречка</span><span class="food-menu__size">150 г</span><span class="food-menu__price">170 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Рис</span><span class="food-menu__size">150 г</span><span class="food-menu__price">170 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Хлеб</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Чиабатта</span><span class="food-menu__size">2 шт.</span><span class="food-menu__price">80 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Хлебная корзина</span><span class="food-menu__price">220 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Добавки</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Халапеньо</span><span class="food-menu__size">15 г</span><span class="food-menu__price">90 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Бекон</span><span class="food-menu__size">15 г</span><span class="food-menu__price">50 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Острый перец</span><span class="food-menu__size">15 г</span><span class="food-menu__price">50 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Шампиньоны</span><span class="food-menu__size">15 г</span><span class="food-menu__price">50 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Котлета говяжья</span><span class="food-menu__size">120 г</span><span class="food-menu__price">150 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Чеддер</span><span class="food-menu__size">20 г</span><span class="food-menu__price">50 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Десерты</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Фруктовое ассорти</span><span class="food-menu__size">700 г</span><span class="food-menu__price">800 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Шоколад Милка</span><span class="food-menu__price">360 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Шоколад Риттер Спорт</span><span class="food-menu__price">390 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Батончики в ассортименте</span><span class="food-menu__price">210 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Чизкейк классический</span><span class="food-menu__price">360 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Мороженое</span><span class="food-menu__size">1 шарик</span><span class="food-menu__price">100 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Топпинг на выбор<span class="food-menu__note text-caption">Арахис, шоколадная крошка, сироп, варенье</span></span><span class="food-menu__price">100 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Жвачка</span><span class="food-menu__price">90 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Вишневый крамбл с пломбиром</span><span class="food-menu__price">350 ₽</span></li>
+            </ul>
+          </section>
+          </div>
+        </div>
+      </div>
+      <div class="food-menu" id="food-2" role="tabpanel" aria-labelledby="food-tab-2" tabindex="0" hidden data-food-panel>
+        <div class="food-menu__columns">
+          <div class="food-menu__column">
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Вода</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Тбау негазированная</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">200 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Бжни газированная</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">200 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Боржоми газированная</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">300 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Ессентуки 4 газированная</span><span class="food-menu__size">450 мл</span><span class="food-menu__price">250 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Соки</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Компот домашний</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">260 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сок в ассортименте</span><span class="food-menu__size">1 л</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сок Иль Примо в ассортименте</span><span class="food-menu__size">200 мл</span><span class="food-menu__price">180 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Фреш в ассортименте</span><span class="food-menu__size">250 мл</span><span class="food-menu__price">450 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Безалкогольные напитки</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Кола с/б</span><span class="food-menu__size">330 мл</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Спрайт ж/б</span><span class="food-menu__size">330 мл</span><span class="food-menu__price">250 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Фанта ж/б</span><span class="food-menu__size">330 мл</span><span class="food-menu__price">250 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Лимонад Натахтари в ассортименте</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">350 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Энергетические напитки</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Энергетик Берн</span><span class="food-menu__size">450 мл</span><span class="food-menu__price">270 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Энергетик Адреналин</span><span class="food-menu__size">450 мл</span><span class="food-menu__price">280 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Энергетик Ред Булл</span><span class="food-menu__size">250 мл</span><span class="food-menu__price">290 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Тоник</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Тоник Рич</span><span class="food-menu__size">330 мл</span><span class="food-menu__price">250 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Авторские лимонады</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Манго-маракуйя</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Ягодный сет</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Щавель-лимон</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Малина-алоэ</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Киви-базилик</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Пина колада безалкогольный</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Мохито безалкогольный</span><span class="food-menu__size">400 мл/1 л</span><span class="food-menu__price">350/600 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Чай</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Чайник в ассортименте</span><span class="food-menu__size">1 л</span><span class="food-menu__price">380 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Фруктовый чайник</span><span class="food-menu__size">700 мл</span><span class="food-menu__price">580 ₽</span></li>
+            </ul>
+          </section>
+          </div>
+          <div class="food-menu__column">
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Кофе</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Американо</span><span class="food-menu__size">160 мл</span><span class="food-menu__price">260 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Эспрессо</span><span class="food-menu__size">50 мл</span><span class="food-menu__price">180 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Флэт уайт</span><span class="food-menu__size">250 мл</span><span class="food-menu__price">300 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Кофе по-восточному</span><span class="food-menu__size">50 мл</span><span class="food-menu__price">220 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Капучино</span><span class="food-menu__size">250 мл</span><span class="food-menu__price">320 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Латте</span><span class="food-menu__size">350 мл</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Раф с сиропом в ассортименте</span><span class="food-menu__size">250 мл</span><span class="food-menu__price">450 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Холодный кофе</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Эспрессо-тоник</span><span class="food-menu__size">400 мл</span><span class="food-menu__price">450 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Айс-латте</span><span class="food-menu__size">400 мл</span><span class="food-menu__price">450 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Бамбл кофе</span><span class="food-menu__size">400 мл</span><span class="food-menu__price">450 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Пивные напитки</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Гинесс</span><span class="food-menu__size">440 мл</span><span class="food-menu__price">550 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Гинесс безалкогольный</span><span class="food-menu__size">440 мл</span><span class="food-menu__price">550 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Корона Экстра</span><span class="food-menu__size">330 мл</span><span class="food-menu__price">450 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Корона Экстра безалкогольный</span><span class="food-menu__size">330 мл</span><span class="food-menu__price">400 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Шпатен</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Хугарден</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Францисканер</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">350 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Стелла Артуа безалкогольный</span><span class="food-menu__size">450 мл</span><span class="food-menu__price">280 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Стелла Артуа</span><span class="food-menu__size">450 мл</span><span class="food-menu__price">330 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Хадыженское</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">230 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Майкопское</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">230 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Козел светлый</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">290 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Феникс в ассортименте</span><span class="food-menu__size">500 мл</span><span class="food-menu__price">300 ₽</span></li>
+            </ul>
+          </section>
+          <section class="food-menu__section">
+            <h3 class="food-menu__title text-h4">Снеки</h3>
+            <ul class="food-menu__list">
+              <li class="food-menu__item text-body"><span class="food-menu__name">Арахис</span><span class="food-menu__size">100 г</span><span class="food-menu__price">230 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Фисташки</span><span class="food-menu__size">100 г</span><span class="food-menu__price">380 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сухарики</span><span class="food-menu__size">100 г</span><span class="food-menu__price">250 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сушёный кальмар</span><span class="food-menu__size">100 г</span><span class="food-menu__price">430 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Сырные бочонки</span><span class="food-menu__size">100 г</span><span class="food-menu__price">380 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Пряный миндаль</span><span class="food-menu__size">100 г</span><span class="food-menu__price">380 ₽</span></li>
+              <li class="food-menu__item text-body"><span class="food-menu__name">Пикантная кукуруза</span><span class="food-menu__size">100 г</span><span class="food-menu__price">350 ₽</span></li>
+            </ul>
+          </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
