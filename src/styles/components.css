@@ -1604,7 +1604,7 @@
   width: round(2rem, 1px);
   height: round(2rem, 1px);
   border: 2px solid var(--color-line-gold);
-  border-radius: 7px;
+  border-radius: 35%; /* 7 на 20: сжимается вместе с квадратом */
   appearance: none;
   cursor: pointer;
 }
@@ -1715,7 +1715,8 @@
   align-items: center;
   justify-content: center;
   gap: round(1rem, 1px);
-  height: round(9rem, 1px);
+  /* стрелки и числа на всех ширинах одного размера, плашка тоже */
+  height: 90px;
   border-radius: 25px;
   background-color: var(--color-background-dark);
 }
@@ -1746,7 +1747,7 @@
   justify-content: center;
   width: 30px;
   height: 30px;
-  margin-block: round(0.7rem, 1px);
+  margin-block: 7px;
 }
 
 /* ---------- Popup ----------
@@ -1828,19 +1829,24 @@ html:has(.popup[open]) {
   overscroll-behavior: contain;
 }
 
+/* колонки формы на 20% шире макета: 370 + 29 + 553 */
+.popup__content--form {
+  max-width: calc(95.2rem + 2 * var(--space-page));
+}
+
 .popup__title {
   text-align: center;
 }
 
 .popup__hint {
-  width: round(30.8rem, 1px);
+  width: round(37rem, 1px);
   margin-top: round(2.7rem, 1px);
   text-align: center;
 }
 
 .popup__body {
   display: grid;
-  grid-template-columns: round(30.8rem, 1px) minmax(0, 1fr);
+  grid-template-columns: round(37rem, 1px) minmax(0, 1fr);
   gap: round(2.9rem, 1px);
   margin-top: round(0.8rem, 1px);
 }
@@ -1900,7 +1906,34 @@ html:has(.popup[open]) {
 .popup__back {
   width: 100%;
   max-width: round(55.9rem, 1px);
-  margin-top: round(9.4rem, 1px);
+  margin-top: var(--space-title);
+}
+
+/* Что выбрал клиент: стол, дата, время. В макете нет, плашка как у календаря. */
+.booking-summary {
+  display: grid;
+  gap: var(--space-text);
+  width: 100%;
+  max-width: round(55.9rem, 1px);
+  margin-top: var(--space-title);
+  padding: round(2.5rem, 1px);
+  border-radius: 20px;
+  background-color: var(--color-background-dark);
+}
+
+.booking-summary__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.booking-summary__label {
+  color: var(--color-text-light-50);
+}
+
+.booking-summary__value {
+  text-align: right;
 }
 
 @media (min-width: 1204px) {
@@ -1954,7 +1987,11 @@ html:has(.popup[open]) {
 
   .popup__back {
     max-width: 42.2rem;
-    margin-top: 4.3rem;
+  }
+
+  .booking-summary {
+    max-width: 42.2rem;
+    padding: 2rem;
   }
 }
 
@@ -2005,7 +2042,8 @@ html:has(.popup[open]) {
     padding-bottom: 1.7rem;
   }
 
-  .popup__back {
+  .popup__back,
+  .booking-summary {
     max-width: none;
   }
 }

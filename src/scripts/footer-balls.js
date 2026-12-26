@@ -44,6 +44,12 @@
   const ROLL_DRAG = 1.3;
   const GRAB_STIFFNESS = 20; // насколько быстро шар догоняет палец
   const THROW = 0.85; // доля скорости руки, которая достаётся шару
+  /* Вращение берётся только из трения: чем сильнее прижат шар, тем больше
+     оно может его закрутить. Без этого предела шары в куче раскручиваются сами. */
+  const BALL_FRICTION = 0.06; // шар о шар: гладкие, почти не цепляются
+  const FLOOR_FRICTION = 0.2; // о пол: сперва скользит, потом катится
+  const MAX_SPIN = 10; // радиан в секунду, около полутора оборотов
+  const INERTIA = 2.5; // сплошной шар: насколько легче закрутить, чем сдвинуть
   const STEP = 1 / 240;
   const DRAG_START = 3; // px: простое нажатие кучу не будит
 
@@ -184,6 +190,10 @@
 
   /* ---------- Физика ---------- */
 
+  function clamp(value, limit) {
+    return Math.min(Math.max(value, -limit), limit);
+  }
+
   function limitSpeed(ball) {
     const max = MAX_SPEED * size;
     const speed = Math.hypot(ball.vx, ball.vy);
@@ -263,10 +273,16 @@
         b.vx += nx * impulse * weightB;
         b.vy += ny * impulse * weightB;
 
-        // касательный удар закручивает оба шара
-        const slide = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx;
-        a.spin += (slide / radius) * 0.05;
-        b.spin += (slide / radius) * 0.05;
+        // Трение гасит проскальзывание поверхностей и на этом останавливается.
+        const slip = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx - (a.spin + b.spin) * radius;
+        const limit = BALL_FRICTION * impulse;
+        const rub = clamp(slip / (2 + 2 * INERTIA), limit);
+        a.spin += (rub * INERTIA) / radius;
+        b.spin += (rub * INERTIA) / radius;
+        a.vx -= ny * rub * weightA;
+        a.vy += nx * rub * weightA;
+        b.vx += ny * rub * weightB;
+        b.vy -= nx * rub * weightB;
       }
     }
 
@@ -289,9 +305,12 @@
       } else if (ball.y >= bounds.height - radius) {
         if (ball.vy > 0) ball.vy = ball.vy > quiet ? ball.vy * -BOUNCE : 0;
         ball.vx *= 1 - ROLL_DRAG * STEP;
-        ball.spin += (ball.vx / radius - ball.spin) * 0.15; // катится, а не скользит
+        const grip = (FLOOR_FRICTION * GRAVITY * size * INERTIA * STEP) / radius;
+        ball.spin += clamp(ball.vx / radius - ball.spin, grip);
       }
-      ball.spin *= 1 - 0.8 * STEP;
+      // в руке шар не крутится
+      ball.spin *= 1 - (ball === grabbed ? 20 : 0.8) * STEP;
+      ball.spin = clamp(ball.spin, MAX_SPIN);
 
       // Медленный шар, зажатый соседями: скорость по настоящему сдвигу.
       // Так куча успокаивается, а не дрожит.
@@ -320,8 +339,8 @@
     balls.forEach(draw);
 
     // Почти не сдвинулись за полсекунды — останавливаем расчёт.
-    const isStill = balls.every((ball, i) =>
-      Math.hypot(ball.x - before[i][0], ball.y - before[i][1]) <= size * 0.08 * passed + 0.001);
+    const isStill = balls.every((ball, i) => Math.abs(ball.spin) < 0.3
+      && Math.hypot(ball.x - before[i][0], ball.y - before[i][1]) <= size * 0.08 * passed + 0.001);
     restTime = isStill && !grabbed ? restTime + passed : 0;
     if (restTime > 0.5) {
       balls.forEach((ball) => { ball.vx = 0; ball.vy = 0; ball.spin = 0; });

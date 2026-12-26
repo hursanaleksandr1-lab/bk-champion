@@ -136,6 +136,7 @@
   let month; // первое число открытого месяца
   let selected; // выбранный день
   let time;
+  let tableName;
 
   /* ---- Календарь ---- */
 
@@ -230,6 +231,7 @@
     month = new Date(today.getFullYear(), today.getMonth(), 1);
     selected = undefined;
     time = { ...startTime };
+    tableName = table;
     popup.querySelector('[data-booking-table]').textContent = table;
     renderMonth();
     renderTime();
@@ -242,9 +244,23 @@
     marker.addEventListener('click', () => open(marker.dataset.table));
   });
 
+  /* На экране успеха клиент видит, что именно выбрал. */
+  const showSummary = () => {
+    const day = selected.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+    const weekday = selected.toLocaleDateString('ru-RU', { weekday: 'long' });
+    const year = selected.getFullYear() === today.getFullYear() ? '' : ` ${selected.getFullYear()}`;
+    const [from, to] = ['from', 'to'].map((key) => `${pad(time[`${key}Hour`])}:${pad(time[`${key}Minute`])}`);
+    success.querySelector('[data-success-address]').textContent = document.querySelector('[data-club-address]')
+      .textContent.replace(/(г|ул)\. /g, '$1.\u00a0'); // «ул.» не отрывается от названия
+    success.querySelector('[data-success-table]').textContent = tableName.replace(/^стола /, '');
+    success.querySelector('[data-success-date]').textContent = `${day}${year}, ${weekday}`;
+    success.querySelector('[data-success-time]').textContent = `с ${from} до ${to}`;
+  };
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (submit.disabled) return;
+    showSummary();
     popup.close();
     success.showModal();
   });
