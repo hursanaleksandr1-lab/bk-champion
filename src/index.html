@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-26c">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-26c">
-  <script src="scripts/global.js?v=2026-12-26c" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-26d">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-26d">
+  <script src="scripts/global.js?v=2026-12-26d" defer></script>
+  <script src="scripts/footer-balls.js?v=2026-12-26g" defer></script>
 </head>
 <body>
   <header class="header">
@@ -103,13 +104,7 @@
         </div>
       </div>
     </div>
-    <div class="footer__balls" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 767px)" srcset="images/footer-balls-sm.svg">
-        <source media="(max-width: 1203px)" srcset="images/footer-balls-md.svg">
-        <img class="footer__balls-image" src="images/footer-balls-lg.svg" alt="">
-      </picture>
-    </div>
+    <div class="footer__balls" data-balls aria-hidden="true"></div>
   </footer>
 </body>
 </html>
