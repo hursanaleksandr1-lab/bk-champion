@@ -1,0 +1,376 @@
+/*
+  home.css — блоки главной страницы.
+  Дробные размеры на 1440 округляются до целых, как в макете: round(…, 1px).
+*/
+
+/* отступ последнего блока до подвала */
+main {
+  padding-bottom: var(--space-block);
+}
+
+/* ---------- Первый экран ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: round(108.9rem, 1px);
+}
+
+.hero__bg {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Мужчина стоит у левого края макета и при сжатии не уменьшается:
+   сжимаются логотип и текст (аннотация в Figma). */
+.hero__man {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: calc(var(--page-inset) - var(--space-page));
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+/* Колонки: место под мужчину, логотип, текст. */
+.hero__inner {
+  display: grid;
+  grid-template-columns: 48.05rem minmax(0, 404fr) minmax(0, 935.5fr);
+  align-items: center;
+  padding: round(35.9rem, 1px) var(--page-inset) 0;
+}
+
+.hero__logo {
+  grid-column: 2;
+  width: 100%;
+  height: auto;
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0 0 round(2.6rem, 1px) round(2.55rem, 1px);
+}
+
+.hero__title {
+  max-width: 10.6em;
+}
+
+.hero__lead {
+  max-width: 26.3em;
+  margin-top: var(--space-title-text);
+}
+
+.hero__button {
+  margin-top: var(--space-button);
+}
+
+/* 768: мужчина, логотип и начало текста закреплены слева. */
+@media (max-width: 1203px) {
+  .hero {
+    height: 51rem;
+  }
+
+  .hero__man {
+    left: -0.7rem;
+  }
+
+  .hero__inner {
+    display: block;
+    padding: 17.2rem var(--space-page) 0 40.4rem;
+  }
+
+  .hero__logo {
+    position: absolute;
+    top: 16.9rem;
+    left: 20.8rem;
+    width: 17.6rem;
+  }
+
+  .hero__content {
+    padding: 0;
+  }
+
+  .hero__title {
+    max-width: 32rem;
+  }
+
+  .hero__lead {
+    max-width: 25.7rem;
+  }
+
+  .hero__button {
+    width: 33rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    height: auto;
+  }
+
+  .hero__bg,
+  .hero__man {
+    height: 69.8rem;
+  }
+
+  .hero__man {
+    left: 0;
+  }
+
+  /* Затемнение поверх мужчины, под логотипом и текстом. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 69.8rem;
+    background-image: linear-gradient(to top, var(--color-background-page) 17.8%, transparent 39.9%);
+  }
+
+  /* Текст прижат к низу блока. */
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 70.8rem;
+    padding: 53.1rem var(--space-page) 0;
+  }
+
+  /* Логотип растёт вместе с экраном, но не заходит на заголовок. */
+  .hero__logo {
+    top: 29.05rem;
+    left: 50%;
+    width: min(44.444%, 22rem);
+  }
+
+  .hero__title,
+  .hero__lead {
+    max-width: none;
+  }
+
+  .hero .title__dot {
+    display: none;
+  }
+
+  .hero__button {
+    width: 100%;
+  }
+}
+
+/* ---------- О нас ---------- */
+
+.about {
+  margin-top: round(20rem, 1px);
+  padding-inline: var(--page-inset);
+}
+
+.about__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+}
+
+/* Линии заходят под шар, поэтому стоят в разметке раньше него. */
+.about__divider {
+  position: absolute;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-line-white-40);
+}
+
+.about__divider:nth-child(1) {
+  top: round(17.5rem, 1px);
+  width: 43.68%;
+}
+
+.about__divider:nth-child(2) {
+  top: round(38.5rem, 1px);
+  width: 42.03%;
+}
+
+.about__divider:nth-child(3) {
+  top: round(59.4rem, 1px);
+  width: 50.33%;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-text);
+  padding-top: round(2.8rem, 1px);
+}
+
+.about__lead {
+  max-width: 58.1rem;
+}
+
+.about__paragraph {
+  max-width: 26.7em;
+}
+
+.eight-ball {
+  position: relative;
+  width: round(59.5rem, 1px);
+  height: round(59.5rem, 1px);
+}
+
+.eight-ball__ball {
+  fill: var(--color-background-dark);
+}
+
+/* два тёмных тона рисунка: в палитре их нет (components.md, EightBall) */
+.eight-ball__inner {
+  fill: #3a3a3a;
+}
+
+.eight-ball__number {
+  fill: #020202;
+}
+
+.eight-ball__badge,
+.eight-ball__shine {
+  fill: var(--color-accent-light);
+}
+
+.about__stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: round(6.4rem, 1px);
+}
+
+.stat {
+  display: flex;
+  align-items: flex-start;
+  gap: round(0.8rem, 1px);
+}
+
+.stat__label {
+  padding-top: round(0.5rem, 1px);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stat__value {
+  /* межбуквенный минус после последней цифры в Figma не считается */
+  padding-right: 0.04em;
+  /* широкие цифры на бегу выступают влево, а не сдвигают подпись */
+  direction: rtl;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (min-width: 1204px) {
+  /* заголовок есть только на планшете и мобильном, на десктопе его читает диктор */
+  .about__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 1203px) {
+  .about {
+    margin-top: 4rem;
+  }
+
+  .about__title {
+    margin: 0 0 var(--space-title-text) 50%;
+  }
+
+  .about__divider {
+    display: none;
+  }
+
+  .about__text {
+    padding-top: 0;
+  }
+
+  .about__lead {
+    width: 28.4rem;
+  }
+
+  .about__paragraph {
+    max-width: 21.3rem;
+  }
+
+  .about__paragraph:last-child {
+    max-width: 24.1rem;
+  }
+
+  .eight-ball {
+    width: 24.4rem;
+    height: 24.4rem;
+  }
+
+  .about__stats {
+    gap: 4.8rem;
+  }
+
+  .stat {
+    gap: 0.6rem;
+  }
+
+  .stat__label {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .about {
+    margin-top: 7rem;
+  }
+
+  .about__title {
+    margin-left: 0;
+  }
+
+  .about__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .about__paragraph,
+  .about__paragraph:last-child {
+    max-width: none;
+  }
+
+  .eight-ball {
+    align-self: center;
+    width: 21.7rem;
+    height: 21.7rem;
+  }
+
+  .about__stats {
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  .stat {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .stat__label {
+    width: 16.1rem;
+    padding-top: 0.5rem;
+  }
+
+  .stat__value {
+    direction: ltr;
+    text-align: left;
+  }
+}

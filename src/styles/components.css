@@ -12,6 +12,30 @@
   height: auto;
 }
 
+/* ---------- Заголовок с точкой ---------- */
+
+/* Точка не отрывается от последнего слова. */
+.title__end {
+  white-space: nowrap;
+}
+
+.title__dot {
+  display: inline-block;
+  width: round(1.8rem, 1px);
+  height: round(1.8rem, 1px);
+  margin-left: calc(round(0.6rem, 1px) + 0.07em);
+  border-radius: 50%;
+  background-color: var(--color-accent-gold);
+}
+
+@media (max-width: 1203px) {
+  .title__dot {
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.6rem;
+  }
+}
+
 /* ---------- NavLink ---------- */
 
 .nav-link {
@@ -509,7 +533,7 @@
 
 @media (max-width: 1203px) {
   .footer {
-    padding-block: 2.9rem 25.34rem;
+    padding-block: 2.9rem 18.9rem;
   }
 
   .footer__main {

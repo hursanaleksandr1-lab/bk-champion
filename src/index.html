@@ -8,10 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="styles/global.css?v=2026-12-26d">
-  <link rel="stylesheet" href="styles/components.css?v=2026-12-26d">
-  <script src="scripts/global.js?v=2026-12-26d" defer></script>
-  <script src="scripts/footer-balls.js?v=2026-12-26g" defer></script>
+  <link rel="stylesheet" href="styles/global.css?v=2026-12-26q">
+  <link rel="stylesheet" href="styles/components.css?v=2026-12-26q">
+  <link rel="stylesheet" href="styles/home.css?v=2026-12-26q">
+  <script src="scripts/global.js?v=2026-12-26q" defer></script>
+  <script src="scripts/home.js?v=2026-12-26q" defer></script>
+  <script src="scripts/footer-balls.js?v=2026-12-26q" defer></script>
 </head>
 <body>
   <header class="header">
@@ -58,7 +60,73 @@
     </div>
   </div>
 
-  <main></main>
+  <main>
+    <section class="hero">
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/hero-bg-sm.webp" width="720" height="1396">
+        <img class="hero__bg" src="images/hero-bg-lg.webp" width="2688" height="1525" alt="">
+      </picture>
+      <picture>
+        <source media="(max-width: 767px)" srcset="images/hero-man-sm.webp" width="862" height="1396">
+        <source media="(max-width: 1203px)" srcset="images/hero-man-md.webp" width="1056" height="1378">
+        <img class="hero__man" src="images/hero-man-lg.webp" width="1081" height="1352" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero__inner">
+        <img class="hero__logo" src="images/hero-logo.svg" width="404" height="404" alt="Бильярдный клуб «Чемпион»">
+        <div class="hero__content">
+          <h1 class="hero__title title text-h2">Там, где точность становится <span class="title__end">привычкой<span class="title__dot"></span></span></h1>
+          <p class="hero__lead text-body">Предоставляем всё необходимое для комфортной игры в бильярд, включая оборудование и удобные условия.</p>
+          <a class="hero__button button-main text-button" href="pages/clubs.html">
+            <span class="button-main__body"><span class="button-main__label">Забронировать стол</span></span>
+            <span class="button-main__cap" aria-hidden="true">
+              <svg class="button-main__cutout"><use href="images/icons.svg#button-cutout"/></svg>
+              <span class="button-main__circle"><svg class="button-main__arrow"><use href="images/icons.svg#button-arrow"/></svg></span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="about">
+      <h2 class="about__title title text-h2">О нас<span class="title__dot"></span></h2>
+      <div class="about__body">
+        <span class="about__divider" aria-hidden="true"></span>
+        <span class="about__divider" aria-hidden="true"></span>
+        <span class="about__divider" aria-hidden="true"></span>
+        <div class="about__text">
+          <p class="about__lead text-h3">Уже 20 лет мы живём бильярдом и создаём клубы, в которые хочется возвращаться.</p>
+          <p class="about__paragraph text-body">Проводим турниры любого уровня, организуем корпоративные мероприятия и обеспечиваем судейство соревнований.</p>
+          <p class="about__paragraph text-body">Мы предлагаем обучение игре в бильярд для игроков любого уровня, от новичков до продвинутых, с профессиональными тренерами.</p>
+        </div>
+        <svg class="eight-ball" viewBox="0 0 595 595" aria-hidden="true" data-eight-ball>
+          <!-- кружок и блики одного цвета: где кружок заходит на блик, остаётся зазор -->
+          <mask id="eight-ball-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="595" height="595">
+            <rect width="595" height="595" fill="#fff"/>
+            <path d="M443.994 254.346C443.994 293.333 428.507 330.723 400.939 358.291C373.371 385.859 335.981 401.346 296.994 401.346C258.007 401.346 220.617 385.859 193.049 358.291C165.481 330.723 149.994 293.333 149.994 254.346C149.994 215.359 165.481 177.969 193.049 150.401C220.617 122.833 258.007 107.346 296.994 107.346C335.981 107.346 373.371 122.833 400.939 150.401C428.507 177.969 443.994 215.359 443.994 254.346Z" fill="#000" data-eight-ball-face/>
+          </mask>
+          <circle class="eight-ball__ball" cx="297.5" cy="297.5" r="297.5"/>
+          <path class="eight-ball__inner" d="M421.266 427.067C320.288 528.046 166.15 537.626 76.9894 448.466C-12.1709 359.306 -2.59028 205.168 98.3883 104.189C199.367 3.2105 353.505 -6.37011 442.665 82.7902C531.825 171.95 522.245 326.089 421.266 427.067Z"/>
+          <path class="eight-ball__shine" d="M280.748 35.0312C297.405 35.0312 313.676 36.6901 329.403 39.8492C322.727 39.3483 315.982 39.0927 309.178 39.0927C161.977 39.0927 42.6464 158.423 42.6464 305.624C42.6464 324.537 44.6161 342.989 48.3618 360.788C39.7221 335.698 35.0312 308.771 35.0312 280.748C35.0312 145.042 145.042 35.0312 280.748 35.0312Z" mask="url(#eight-ball-gap)"/>
+          <path class="eight-ball__badge" d="M423.406 254.346C423.406 287.873 410.088 320.026 386.381 343.733C362.674 367.440 330.521 380.758 296.994 380.758C263.467 380.758 231.314 367.440 207.607 343.733C183.900 320.026 170.582 287.873 170.582 254.346C170.582 220.819 183.900 188.666 207.607 164.959C231.314 141.252 263.467 127.934 296.994 127.934C330.521 127.934 362.674 141.252 386.381 164.959C410.088 188.666 423.406 220.819 423.406 254.346Z" data-eight-ball-face/>
+          <path class="eight-ball__number" d="M296.96 325.79C286.93 325.79 278.024 324.103 270.242 320.729C262.506 317.356 256.433 312.745 252.025 306.898C247.662 301.006 245.503 294.326 245.548 286.859C245.503 281.057 246.763 275.727 249.326 270.869C251.89 266.011 255.354 261.963 259.717 258.724C264.125 255.441 269.028 253.349 274.425 252.449V251.505C267.318 249.931 261.561 246.31 257.153 240.642C252.79 234.93 250.631 228.34 250.676 220.873C250.631 213.766 252.61 207.424 256.613 201.847C260.616 196.269 266.104 191.883 273.076 188.69C280.048 185.451 288.009 183.832 296.96 183.832C305.822 183.832 313.716 185.451 320.643 188.69C327.614 191.883 333.102 196.269 337.105 201.847C341.154 207.424 343.178 213.766 343.178 220.873C343.178 228.34 340.951 234.93 336.498 240.642C332.09 246.31 326.4 249.931 319.428 251.505V252.449C324.826 253.349 329.684 255.441 334.002 258.724C338.365 261.963 341.828 266.011 344.392 270.869C347.001 275.727 348.305 281.057 348.305 286.859C348.305 294.326 346.101 301.006 341.693 306.898C337.285 312.745 331.213 317.356 323.476 320.729C315.785 324.103 306.946 325.79 296.96 325.79ZM296.96 306.493C302.133 306.493 306.631 305.616 310.455 303.862C314.278 302.063 317.247 299.544 319.361 296.305C321.475 293.067 322.554 289.333 322.599 285.105C322.554 280.697 321.407 276.806 319.158 273.433C316.954 270.014 313.918 267.338 310.05 265.404C306.226 263.47 301.863 262.502 296.96 262.502C292.013 262.502 287.605 263.47 283.736 265.404C279.868 267.338 276.809 270.014 274.56 273.433C272.356 276.806 271.277 280.697 271.322 285.105C271.277 289.333 272.311 293.067 274.425 296.305C276.539 299.499 279.508 301.995 283.331 303.794C287.2 305.594 291.743 306.493 296.96 306.493ZM296.96 243.543C301.189 243.543 304.922 242.689 308.161 240.979C311.444 239.27 314.03 236.886 315.92 233.828C317.809 230.769 318.776 227.238 318.821 223.235C318.776 219.276 317.831 215.813 315.987 212.844C314.143 209.831 311.579 207.514 308.295 205.895C305.012 204.231 301.234 203.398 296.96 203.398C292.597 203.398 288.752 204.231 285.423 205.895C282.139 207.514 279.576 209.831 277.731 212.844C275.932 215.813 275.055 219.276 275.1 223.235C275.055 227.238 275.955 230.769 277.799 233.828C279.688 236.841 282.274 239.225 285.558 240.979C288.887 242.689 292.687 243.543 296.96 243.543Z" data-eight-ball-face/>
+          <path class="eight-ball__shine" d="M118.291 184.231C107.456 173.153 121.664 141.687 150.025 113.95C178.386 86.2131 210.16 72.708 220.994 83.7858C231.828 94.8636 217.62 126.329 189.259 154.066C160.899 181.804 129.125 195.309 118.291 184.231Z" mask="url(#eight-ball-gap)"/>
+        </svg>
+        <ul class="about__stats">
+          <li class="stat">
+            <span class="stat__label text-label">клубов в сети<br>Чемпион</span>
+            <span class="stat__value text-accent-l"><bdo dir="ltr" data-count>9</bdo></span>
+          </li>
+          <li class="stat">
+            <span class="stat__label text-label">турниров<br>в год</span>
+            <span class="stat__value text-accent-l"><bdo dir="ltr" data-count>45</bdo></span>
+          </li>
+          <li class="stat">
+            <span class="stat__label text-label">учеников</span>
+            <span class="stat__value text-accent-l"><bdo dir="ltr" data-count>30+</bdo></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="footer__main">
