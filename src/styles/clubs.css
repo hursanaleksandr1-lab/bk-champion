@@ -151,8 +151,8 @@
   text-underline-offset: 0.2em;
 }
 
-.club__link:active,
-.club__contact:active {
+.club__link:is(:active, .is-pressed),
+.club__contact:is(:active, .is-pressed) {
   color: var(--color-text-gold-hover);
 }
 

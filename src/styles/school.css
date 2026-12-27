@@ -326,7 +326,7 @@
 
 /* край под курсором выходит к зрителю */
 .person-card.is-tilting .person-card__body {
-  transform: rotateX(calc(var(--tilt-y) * 14deg)) rotateY(calc(var(--tilt-x) * -14deg));
+  transform: rotateX(calc(var(--tilt-y) * 11.2deg)) rotateY(calc(var(--tilt-x) * -11.2deg));
 }
 
 /* фото лежит глубже карточки и едет за курсором, подпись ближе и отходит от него */
@@ -346,7 +346,7 @@
     transition: background-color var(--duration-hover) var(--ease);
   }
 
-  .person-card:active .person-card__body {
+  .person-card:is(:active, .is-pressed) .person-card__body {
     background-color: var(--color-background-dark-hover);
   }
 }

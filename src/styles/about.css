@@ -82,7 +82,7 @@
   inset: -1.2rem;
 }
 
-.history__more:active {
+.history__more:is(:active, .is-pressed) {
   text-decoration-color: transparent;
 }
 

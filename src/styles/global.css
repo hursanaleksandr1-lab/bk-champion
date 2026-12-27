@@ -94,10 +94,11 @@
   --color-accent-grey-dark: #616161;
   --color-button-gold: #dbbb8a;
   --color-button-gold-hover: #faddb0;
-  --color-button-white-10: rgb(255 255 255 / 0.1);
+  --color-button-white-20: rgb(255 255 255 / 0.2);
   --color-status-error: #ff3b30;
   --color-overlay-dark-70: rgb(0 0 0 / 0.7);
   --color-overlay-gradient-50: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.5));
+  --color-overlay-header: linear-gradient(to bottom, rgb(0 0 0) 40%, rgb(0 0 0 / 0.75) 65%, rgb(0 0 0 / 0));
 
   /* 1204 и шире: значения 1920 / 1440, между ними масштаб */
   --font-h1: round(16rem, 1px);
@@ -551,4 +552,12 @@ ol {
 /* Несколько абзацев в одном тексте: промежуток из стиля Figma. */
 .text-body > p + p {
   margin-top: var(--paragraph-spacing-body);
+}
+
+/* ---------- Нажатие пальцем ----------
+   Класс ставит global.js. Вид нажатия описан у каждого элемента рядом с наведением;
+   включается он сразу, а гаснет плавно. */
+
+.is-pressed {
+  --duration-hover: 0ms;
 }
